@@ -1189,6 +1189,15 @@ main { flex: 1 0 auto; width: 100%; }
 .credits__link:hover { color: var(--accent); border-bottom-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .credits__link svg { width: 15px; height: 15px; flex: none; fill: currentColor; }
 .site-foot__tag { font-size: var(--t-small); color: var(--ink-3); }
+
+/* The credits are the front page's job: they say who made the shelf, once,
+   where you land. Inside a subject or a lecture they step aside so the reading
+   column is the only thing on screen. The arrow hint does the opposite - it
+   only appears where the arrows actually move you. */
+body[data-view="contents"] .site-foot,
+body[data-view="questions"] .site-foot { display: none; }
+body:not([data-view="home"]) .credits { display: none; }
+body:not([data-view="lecture"]) .site-foot__hint { display: none; }
 @media (max-width: 620px) {
   .site-foot__inner { align-items: flex-start; }
   .site-foot__hint { display: none; }
