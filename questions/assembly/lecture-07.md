@@ -471,6 +471,6 @@ The standard practice begins with PUSH BP and MOV BP,SP, which saves the caller'
 
 ## AUTHOR NOTES (OPTIONAL)
 
-- Notes for the Agent: the JBE row on the slide prints AF where the other unsigned rows use CF, and that discrepancy is recorded in the lecture's Needs Checking, so no question here depends on JBE's flag list.
+- Notes for the Agent: the JBE row on the slide prints AF where the other unsigned rows use CF, and no question here depends on JBE's flag list.
 - Source material used: Lecture 7, Short, Near and Far Jumps, Loops and Procedures, 27 slides.
 - Anything that needs verification: the stack trace slides keep SP at 003EH after the second push; the lecture flags this, and ORAL-003 only uses the first push's SP value.

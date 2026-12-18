@@ -403,4 +403,4 @@ The loader loads the executable into memory and resolves any incomplete offsets,
 
 - Notes for the Agent: this lecture has no questions slide, so every question here is built from the lecture's own definitions of the six phases, the two passes, the three files, linking and loading.
 - Source material used: Lecture 5, Assembling, Linking, and Executing Programs, 11 slides.
-- Anything that needs verification: the lecture's figure-only slides are credited to Peter Abel's book, which is recorded in the lecture's Needs Checking.
+- Anything that needs verification: the lecture's figure-only slides are credited to Peter Abel's book.

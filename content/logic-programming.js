@@ -482,15 +482,7 @@ window.SUBJECTS["logic-programming"] = {
           answer:
             "Because Prolog is a declarative language: a program is a set of facts and rules, and the engine decides how to use them. That is only possible because logic gives a precise language in which statements can be written and conclusions derived mechanically, which is what resolution and the later lectures do."
         }
-      ],
-      needsChecking: [
-        { text: "The lecture deck contains no questions from the professor, so the Professor's Questions & Answers section is not shown for this lecture.", where: "Whole deck, slides 1-22" },
-        { text: "Slide 16 shows the reasoning types as a cartoon with the labels \"General Rule → Specific Conclusion (Certain)\", \"Specific Observation → General Conclusion (Probabilistic)\" and \"Observation/Inference → Best Prediction (Probabilistic)\". The drawing is decorative; only the three labels and their direction are content.", where: "Slide 16" },
-        { text: "Slide 12 writes the second formalization as `Likes(Ahmed, X) → likes (Ali, X)` with a lower-case predicate name and a space before the bracket. The slide does not say whether that is intentional; it is reproduced here as written.", where: "Slide 12" },
-        { text: "The symbolic-logic example on slide 13 uses `⇒` while the rest of the deck uses `→`. The slide treats them as the same implication symbol.", where: "Slide 13" },
-        { text: "The applications slide for Databases shows only an illustration with no text, so the table records the application without a description.", where: "Slide 21" }
-      ],
-      recap: [
+      ],      recap: [
         "Imperative: WHAT and HOW intertwined. Declarative: WHAT separated from HOW.",
         "In declarative languages the runtime decides the order of execution, and state is minimized.",
         "A declarative variable stands for any value; an imperative variable is a location that changes.",
@@ -1151,17 +1143,7 @@ window.SUBJECTS["logic-programming"] = {
           answer:
             "A tautology is true in every interpretation, so every row of its table is T, like P ∨ ¬P. A self-contradiction is false in every interpretation, like P ∧ ¬P. A contingency is true in some and false in others, like P ∧ Q. Two formulas are logically equivalent when they have the same truth value in every assignment, and two formulas are consistent when at least one assignment makes both true, and inconsistent when no assignment does."
         }
-      ],
-      needsChecking: [
-        { text: "The lecture deck contains no questions from the professor, so the Professor's Questions & Answers section is not shown for this lecture.", where: "Whole deck, slides 1-36" },
-        { text: "The biconditional symbol on the connectives table (slide 4) and on the formalization slide (slide 11) does not extract from the PDF as text; it appears in the rendered slides as ↔ and is written that way here.", where: "Slides 4, 11, 16, 20" },
-        { text: "On slide 10 the check table contains the row `¬(qvr) ¬q → ¬¬p` marked not wff, and `(p&q)v(p¬&q)` marked not wff. The strings are reproduced exactly as the slide shows them; the slide does not explain each verdict, and `p & ¬p` is marked wff although it is a contradiction, which is correct because being a contradiction has nothing to do with being well formed.", where: "Slide 10" },
-        { text: "Slide 14 writes `p → q → r` as `((p → q) → r)`, which makes implication left-associative, while logic texts often treat chained implication as right-associative. The lecture's version is used here.", where: "Slide 14" },
-        { text: "Slide 23's consistency example `P ∨ Q and ¬(P ↔ ¬Q)` prints with a symbol that does not extract; the rendered slide shows a biconditional. The meaning of the example depends on it, so it is worth confirming with the doctor.", where: "Slide 23" },
-        { text: "Slide 30 calls the sign '|' the \"Sheffer stroke\" and slide 32 calls '↓' the \"Sheffer dagger\"; the dagger is normally called the Peirce arrow or NOR operator. The lecture's naming is kept.", where: "Slides 30, 32" },
-        { text: "Slide 33 defines only negation, conjunction, disjunction and implication with the dagger; there is no biconditional definition for NOR, so none is given here.", where: "Slide 33" }
-      ],
-      recap: [
+      ],      recap: [
         "Propositional logic treats whole statements as indivisible units; it is also called sentential logic.",
         "Five connectives: ¬ (NOT), ∧ (AND), ∨ (OR), → (IF...THEN), ↔ (IF AND ONLY IF).",
         "A WFF is built from statement letters by parentheses, negation and the binary connectives, and by nothing else.",
@@ -1675,16 +1657,7 @@ window.SUBJECTS["logic-programming"] = {
           answer: null
         }
       ],
-      professorNote: "The question is the exercise printed on the last slide of the deck. The lecture states that inference rules are validity-preserving and defines both methods, but it does not work this exercise out, so no answer is given here.",
-      needsChecking: [
-        { text: "The title slide of this deck gives the course code as [CS411P], while the other lecture decks give [CS313P]. The slide is reproduced as part of the source; the difference is worth confirming.", where: "Slide 1" },
-        { text: "Slide 11 is numbered 12 in the deck's own page counter, and slide 12 is numbered 13, so the printed numbers run one ahead of the slide order from that point. References in these notes use the slide order, not the printed number.", where: "Slides 11-12" },
-        { text: "The rules-of-inference overview slide (slide 8) shows nine rule names in a grid with icons; the icons are decorative and the names are reproduced as a list.", where: "Slide 8" },
-        { text: "The rules-of-replacement overview slide (slide 22) shows nine numbered items in a grid; the table that follows on slide 24 also includes Exportation, which is not in the nine-item grid. Both are reproduced.", where: "Slides 22-24" },
-        { text: "Slide 36 labels the indirect proof heading \"INDIRECT PROOF (CP)\", which appears to be a typo for IP; the content is indirect proof.", where: "Slide 36" },
-        { text: "Slide 34 numbers the indirect proof example slide as 37 and the conditional proof example as 34, so the printed page numbers are out of order in that region. Slide order is used here.", where: "Slides 32-37" }
-      ],
-      recap: [
+      professorNote: "The question is the exercise printed on the last slide of the deck. The lecture states that inference rules are validity-preserving and defines both methods, but it does not work this exercise out, so no answer is given here.",      recap: [
         "Natural deduction proves validity by small steps, each licensed by a named rule.",
         "MP: P → Q, P ∴ Q. MT: P → Q, ¬Q ∴ ¬P. DS: P ∨ Q, ¬P ∴ Q.",
         "Add., Simp. and Conj. build and break conjunctions and disjunctions.",
@@ -2258,7 +2231,7 @@ window.SUBJECTS["logic-programming"] = {
             {
               type: "note",
               title: "About line 13's justification",
-              text: "The slide prints the justification of line 13 as \"5,6 Conj\", which does not match the line numbers it joins: the two universal statements being conjoined are lines 11 and 12. The card above writes 11,12. The slide's numbering is recorded in Needs Checking.",
+              text: "The slide prints the justification of line 13 as \"5,6 Conj\", which does not match the line numbers it joins: the two universal statements being conjoined are lines 11 and 12. The card above writes 11,12. The slide's numbering is kept as printed.",
               source: "interpretation"
             }
           ]
@@ -2363,17 +2336,7 @@ window.SUBJECTS["logic-programming"] = {
           answer: null,
           note: "Printed on the lecture slides as a worked example, so the derivation appears in full above. Nothing in the deck states this as an exercise to solve."
         }
-      ],
-      needsChecking: [
-        { where: "Slide 21 (satisfaction table)", text: "The slide shows a full truth table for the formulas p(a) v p(b), ∀x[p(X) → q(X)] and ∃x q(X) over the universe {a, b}. The table is an image and its rows did not extract; the formulas and the idea of a satisfying interpretation are covered in the section above, but the table's individual rows need extraction from the PDF at high resolution if they are wanted verbatim." },
-        { where: "Slide 33 (example 1, line 13)", text: "The justification printed for line 13 is \"5,6 Conj\", which does not match the lines it joins (11 and 12). Written as 11,12 in the reconstruction. Also lines 5 and 8 carry no justification in the extraction; they are universal instantiations of line 1." },
-        { where: "Slide 33 (example 1, lines 6-10)", text: "The slide numbers lines 8, 9 and 10 with a stray \"{33\" marker in the extraction, and the simplification justifications for lines 6, 7, 9 and 10 are missing. They are reconstructable as simplifications of 5 and 8." },
-        { where: "Slide 30 (evaluation)", text: "The truth assignment for the evaluation example is given on the slide as a list of values (p(a): T, p(b): F, q(a,a): T, q(b,b): F, q(a,b): F, q(b,a): T). Values were read from the rendered slide; the extraction alone garbled them." },
-        { where: "Slide 24 (translation table)", text: "The row for \"Some integers are odd\" is printed in the deck as ∃X[1(X)∧O(X)], with the numeral 1 where the predicate I should be. Written as ∃X[I(X)∧O(X)] in the table above." },
-        { where: "Slides 30-31 (satisfaction)", text: "The slide uses both p and q as single-letter predicate names and also uses p(x), q(x,y) in the evaluation example; the two examples are separate and are presented separately above." },
-        { where: "Professor's questions", text: "This deck states no exercise for the student to solve; the two FOL proofs are printed as worked examples, with the derivations given in full on slides 33 and 36. Nothing was invented to fill the section." }
-      ],
-      recap: [
+      ],      recap: [
         "PL cannot represent internal structure, express quantifiers, model relations, and its truth tables explode; FOL fixes this with predicates and quantifiers.",
         "A predicate with variables is an atomic formula, and its arity is the number of arguments it takes.",
         "∀ behaves like a conjunction over the universe and pairs with →; ∃ behaves like a disjunction and pairs with &.",
@@ -2842,7 +2805,7 @@ window.SUBJECTS["logic-programming"] = {
           example:
             "In the lecture's example the initial set of support is `¬P₄`, the negation of the conclusion. One then does resolutions involving `¬P₄`, then possible resolutions involving the resulting resolvents, and so on.",
           connect:
-            "The third strategy, Davis-Putnam, is named on the strategies slide; its detail slides are an image and are recorded in Needs Checking.",
+            "The third strategy, Davis-Putnam, is named on the strategies slide; its detail slides are an image with no readable text.",
           blocks: [
             {
               type: "note",
@@ -2861,7 +2824,7 @@ window.SUBJECTS["logic-programming"] = {
           example:
             "No worked example from the deck is reproduced here, because the two DPP slides carry their content as an image that could not be read reliably.",
           connect:
-            "The gap is recorded in Needs Checking so it can be filled from the source PDF at high resolution.",
+            "The gap can be filled from the source PDF at high resolution.",
           blocks: [
             {
               type: "note",
@@ -2926,16 +2889,7 @@ window.SUBJECTS["logic-programming"] = {
           answer: null,
           note: "The lecture's unit-preference slide states this proof and its complete derivation; the set-of-support slide states the same problem and says to start from ¬P₄ and resolve only with clauses derived from it, without printing the derivation. It is left open here as the deck leaves it."
         }
-      ],
-      needsChecking: [
-        { where: "Slides 36-37 (Davis-Putnam)", text: "Both slides carry their content as an image with no extractable text, so the DPP procedure and its worked example are missing from this lecture's write-up. They need extraction from the PDF at high resolution and should be added as their own section." },
-        { where: "Slide 32 (unit preference example)", text: "The premise set and the derivation are legible only through OCR. The order of lines 8-13 was reconstructed from the resolvents; the justifications printed on the slide did not extract cleanly." },
-        { where: "Slide 33 (unit resolution incompleteness)", text: "The premises are printed as (q v r), (q v \"q) and (¬q v q) in the extraction; read as (q v ¬q) and (¬q v q). The point of the slide is that no unit clause exists." },
-        { where: "Slide 22 (validity checking)", text: "The slide's derivation of p → (q → p) is printed in several parallel columns and the extraction interleaves them. The version in this lecture follows the step order the columns share." },
-        { where: "Slide 5 (clausal form)", text: "The slide's examples extract with the leading negation rendered as an odd glyph (\"ap\", \"{Pp}\"). Read as ¬P and {¬P}." },
-        { where: "Professor's questions", text: "The deck states no exercise for the student to solve. The set-of-support slide names a proof without giving its derivation, which is recorded above as an open task, not as a set question." }
-      ],
-      recap: [
+      ],      recap: [
         "A literal is a letter or its negation; a clause is a set of literals; the empty clause { } is FALSE.",
         "Resolution needs CNF: only v, & and ¬, negation on letters only, an AND of ORs.",
         "Convert with I, then N, then D, then O: remove implications, push negations inward, distribute, read off clauses.",
@@ -3531,16 +3485,7 @@ window.SUBJECTS["logic-programming"] = {
           answer: null,
           note: "Slide 35 prints the derivation with the unifiers left as fill-in-the-blank cells; the filled version is reconstructed above from the lines the slide gives. Recorded here as the deck's only exercise-style item."
         }
-      ],
-      needsChecking: [
-        { where: "Slide 29 (resolvent)", text: "The slide shows {P(X,Y)} and {¬P(c,b)} resolving to { } with the unifier {X←c, Y←b}, but its caption says unification is impossible because one literal is positive and the other negative. The caption contradicts the derivation printed beside it; the derivation is followed here and the caption is recorded as inconsistent." },
-        { where: "Slide 23 (FOL to CNF example)", text: "The INSEADOR table lists step E as ∀x p(X,a), which is a Skolem constant for y. Correct as printed; noted because the row is easy to misread as a function." },
-        { where: "Slide 26 (predicate resolution rule)", text: "The rule is printed as an image with the substitution σ outside the closing brace; read as applying σ to the whole resolvent, which is the standard form." },
-        { where: "Slide 33 (negated goal)", text: "The negated goal of ∀x[p(X) ⇒ r(X)] is shown as two clauses {P(a)} and {¬r(a)} without the intermediate conversion being printed. The two clauses are what the refutation needs; the conversion is not shown on the slide." },
-        { where: "Slide 34-35 (Art, Jon)", text: "Both slides are titled Propositional Resolution although they present predicate resolution examples. The title is recorded as printed on the deck." },
-        { where: "Professor's questions", text: "No exercise is set for the student. Slide 35's fill-in-the-blank is the only exercise-style item and is recorded above with its answer reconstructed from the printed lines." }
-      ],
-      recap: [
+      ],      recap: [
         "Relational resolution is sound and complete for relational logic; affirming the consequent is unsound, and modus ponens alone is incomplete.",
         "A substitution is a finite mapping of variables to terms, with a domain and a range.",
         "A pure substitution's range contains none of its domain variables, so it is idempotent; composition builds one substitution from two, and composable means the first domain and second range are disjoint.",
@@ -3699,7 +3644,7 @@ window.SUBJECTS["logic-programming"] = {
               title: "Derivation and caption, as printed",
               code:
                 "{P(X, Y)}\n{¬P(c, b)}\n------------------\n{}\n\nUnifier: {X ← c, Y ← b}\n\nCaption as printed:\n\"P(X, Y) and ¬P(c, b) are negations of each other. For the unification to\nwork, we'd need to find a substitution that makes these literals the same,\nwhich is impossible because one is positive (P) and the other is negative\n(¬P).\"",
-              caption: "The derivation is correct; the caption contradicts it. Recorded as printed and flagged in Needs Checking.",
+              caption: "The derivation is correct; the caption contradicts it. Both are recorded as printed.",
               source: "lecture"
             }
           ]
@@ -4038,20 +3983,7 @@ window.SUBJECTS["logic-programming"] = {
         }
       ],
       professorNote:
-        "The deck prints this derivation twice: once with lines 5 and 6 left blank, and again on its last four slides with the unifiers filled in and highlighted. The answer above is the deck's own completed version, transcribed from that later slide.",
-      needsChecking: [
-        "**The whole chapter is printed twice.** This deck (Chapter -6- Predicate Resolution, 39 slides, printed pages 207-244) and Lecture 6 (Chapter -6- Prepositional Resolution, 35 slides, printed pages 172-205) carry the same chapter. The duplication is recorded in both lectures. This lecture leads with the procedure and the proofs and cross-references Lecture 6 for substitution, purity, composition, the unifier and the eight CNF steps rather than repeating them.",
-        "**Slide 29 (the {P(X,Y)} / {¬P(c,b)} slide)**: the derivation resolves to {} under {X←c, Y←b}, which is correct, while its caption says the unification is impossible because one literal is positive and the other negative. The derivation is followed here and the caption is recorded as the deck's error. The same slide with the same fault appears in Lecture 6.",
-        "**Slides 31-32 (two pairs at once)**: the failed attempt writes {} and the corrected slide gives two resolvents. The deck's closing sentence on slide 32 mixes the two: it says the second resolvent results in an empty clause, indicating a contradiction, and hence no solution can be derived. That sentence describes a further step, not the two resolvents printed above it; the two resolvents are recorded here and the sentence is not relied on.",
-        "**Slide 28 (constants that do not match)**: the slide's last bullet is cut off mid-sentence, ending at \"the literals that should be resolved\". It is transcribed as printed with the ellipsis.",
-        "**Slides 36-39 (the last four slides)**: these are repeats of slides 35, 34, 33 and 32 with the unifier cells filled in and highlighted. They are not new material, but they are the only place in either deck where the unifiers for the goal(Z) proof are printed, so they are recorded as the answer key in section 11.",
-        "**Slide 20 (Alls out)**: labelled \"Step 4: Alls out\" in the heading while its text says \"In the fifth step (Alls out)\". It is the fifth of the eight steps. Recorded as printed.",
-        "**Slides 23-25 (the three FOL-to-CNF examples)**: the marginal step markers (I, M, S, O, D, ...) do not extract as text, and the slides repeat each intermediate formula several times down the page as a build animation. The final clause set of each example is clear and is what the lecture uses.",
-        "**Slide numbering**: the deck's printed page numbers run 207 to 244, continuing Lecture 6's 172 to 205. Slide references above are deck slide order, 1 to 39.",
-        "**Professor's questions**: the only exercise-style item is the fill-in-the-blank derivation on slides 35-36, recorded above with the deck's own completed answer. No other exercise is set.",
-        "**Figures**: every figure on this deck is a derivation table or a clause listing, rebuilt here as tables, code blocks and one SVG refutation graph drawn from the deck's own line numbers. Nothing was left for extraction from the PDF."
-      ],
-      recap: [
+        "The deck prints this derivation twice: once with lines 5 and 6 left blank, and again on its last four slides with the unifiers filled in and highlighted. The answer above is the deck's own completed version, transcribed from that later slide.",      recap: [
         "This is the same chapter as Lecture 6 printed a second time: read Lecture 6 first for substitution, unification and the eight CNF steps, and use this lecture for practice.",
         "The predicate resolution rule cancels one complementary pair after a unifier makes the two literals identical, and applies that substitution to the whole resolvent.",
         "A resolution step is four steps: the resolution process, unification, performing resolution, and the empty clause.",
@@ -4638,16 +4570,7 @@ window.SUBJECTS["logic-programming"] = {
           answer: null,
           note: "The deck prints the answer X = ali, Y = ahmed without working the rule. The derivation is left for the student; the rule body is printed on the same slide."
         }
-      ],
-      needsChecking: [
-        { where: "Slides 15 and 18, 16 and 19, 17 and 20", text: "The Prolog installation instructions and the program-sections table are each printed twice, and the clauses slide appears twice, with the second copy's page numbers shifted. The duplication is in the deck, not in this write-up." },
-        { where: "Slide 35 and 37", text: "The fill-in-the-blank male(X) slide is printed twice with the same content. Recorded once above." },
-        { where: "Slide 4 (four categories)", text: "The rule example is printed as {¬father(X,Y), parent(X,Y)}, which reads as \"parent if father\". The literal count is what the slide is teaching; the direction of the implication is as printed." },
-        { where: "Slide 12 (resolution example)", text: "The slide's three premises are printed as ¬P ∨ Q, ¬Q ∨ R and P, and the proof resolves to R without a negated goal. Prolog's set-of-support discipline on the previous slide would add ¬R as a goal; the slide's two-step version is reproduced as printed." },
-        { where: "Slide 31-32 (operators)", text: "The logical operators slide lists not equal as <>, while the rule examples on the clauses slides use \\= for inequality. Both appear in the deck; both are recorded above as printed." },
-        { where: "Professor's questions", text: "The deck sets no exercise for the student. The brother query on the last slides is printed with its answer and no derivation, which is recorded above as an open question rather than a set exercise." }
-      ],
-      recap: [
+      ],      recap: [
         "A Horn clause has at most one positive literal; by literal count the categories are fact 1/0, negated goal 0/n, null clause 0/0 and rule 1/n.",
         "Named after Alfred Horn; every Horn clause can be written as an implication by ¬A ∨ ¬B ∨ D ≡ (A ∧ B) → D.",
         "The resolvent of two Horn clauses is a Horn clause, because at most one positive literal can survive.",
@@ -5240,18 +5163,7 @@ window.SUBJECTS["logic-programming"] = {
           answer:
             "The not-predicate, not or \\+, is negation as failure, not classical negation: not(G) succeeds if G fails and fails if G succeeds. Prolog tests it by attempting G. With an unbound variable, G such as dog(X) succeeds for some binding, so \\+ dog(X) fails and the binding is discarded; negation can never enumerate what is not in the database. The variable must be instantiated first, as in \\+ dog(tom), which answers true, or the candidates must be collected first with findall, as in findall(X, dog(X), Dogs), \\+ member(spike, Dogs), which answers false because only spike exists."
         }
-      ],
-      needsChecking: [
-        { where: "Slides 53 and 54, both titled ( CUT )", text: "The two slides define the red cut differently. Slide 53 says a red cut is used when the logic of the program demands the cut, to prevent consideration of alternate sub-goals. Slide 54 says a red cut is used to enforce control logic and does change the set of solutions or the declarative meaning of the program, and its heading line prints \"A green cut: A red cut:\" on a single line, so the green cut's definition is lost on that copy. Both wordings are recorded above; slide 54's version is the one that matches the green/red distinction." },
-        { where: "Slide 57 (internal vs external goal)", text: "The internal goal is defined as \"called from within a clause (from the goal section)\". Those are two different places in a Prolog program, the body of a clause and the goal section, and the slides that follow use the goal section. Recorded as printed." },
-        { where: "Slides 58 to 61 (the num/Letter/Print program)", text: "The predicates section declares Letter(char), with a capital L, while the clause body calls letter(Y), lowercase. Prolog is case sensitive, so as printed these are two different predicates. Reproduced exactly as the slides print it." },
-        { where: "Slide 60 (external goal output)", text: "The output box lists four solutions and then a fifth line, X = 10, Y = a, which repeats the first binding. It reads as the prompt's first answer rather than a fifth solution, and the lecture labels the slide all possible solutions, of which there are four. Recorded above as four solutions." },
-        { where: "Slides 52 and 55 (the two print_all_colors programs)", text: "The fail version's printed output ends with true., because the stopper is the bare fact print_all_colors. The cut version on slide 55 uses a different stopper, print_all_colors :- writeln('Finished printing all colors.'), !., followed by a third clause that should never run, and its output ends with that sentence instead of true. Two different programs with the same name; each is recorded as printed." },
-        { where: "Slide 45 (printed page numbers)", text: "This deck's printed page numbers run 45 to 63 on a 21-page file, continuing the numbering of the previous chapter, and its cover reads Chapter -8- while the file name gives it as Lecture 9. Slide numbers in this write-up are the deck's slide order." },
-        { where: "Slide 2 (outline)", text: "The outline carries a handwritten annotation that does not extract as text and is not part of the typed content. The five typed topics, unification, backtracking, internal goal, external goal and not-predicate, are covered above." },
-        { where: "Professor's questions", text: "The deck sets no exercise for the student. The unbound-variable question on slide 63 (\"Why?\" beside \\+ dog(X)) is answered on the same slide, so it is recorded as lecture content rather than as an open question." }
-      ],
-      recap: [
+      ],      recap: [
         "Unification is the matching engine: it makes two terms identical by binding variables, and it is structural, not assignment or equality.",
         "Prolog matches predicate name, arity and argument types, searches the clauses from the top, binds free variables, and backtracks for more solutions.",
         "The three rules: atoms and numbers unify only if identical; a variable unifies with anything; structures unify if functor, arity and every argument unify.",
@@ -5918,20 +5830,7 @@ window.SUBJECTS["logic-programming"] = {
             "X = [1,1,2,2,3,3,4,4]. The destination pattern `[H,H|T2]` places each element of the source into the result twice, in order.",
           note: "The deck prints this answer on the slide."
         }
-      ],
-      needsChecking: [
-        { where: "Slides 4 and 6, and slides 5 and 7", text: "The definition of recursion with its four key characteristics, and the definition of recursion in Prolog, are each printed twice on consecutive slides with identical text. Recorded once above." },
-        { where: "Slides 9 and 10 (factorial formula)", text: "The piecewise definition is printed as a brace expression that extracts as `{ factorial(n) = { 1, if n = 0 , n × factorial(n-1), if n > 0 }`, with a stray comma before the second case. Reproduced above as the two clean cases." },
-        { where: "Slide 11 (stack over-flow problem)", text: "The trace table's last four rows are unindented relative to the call stack, and the slide mixes the non-tail trace with the conclusion about tail recursion optimization on the same page. The trace itself is consistent: F3 = 1, F2 = 1, F1 = 2, F = 6." },
-        { where: "Slide 14 (tail recursion stack growth)", text: "The slide prints three identical `RETURN: Result = 6` lines, one per level. They are the returns of the three frames, all carrying the same already-computed value, not three different results. Recorded as printed." },
-        { where: "Slide 19 (list head and tail)", text: "The slide carries its own internal page number 16 in the corner, alongside the deck's printed 83, because it is a captured page from the source book. Its content is unaffected." },
-        { where: "Slide 24 (copy trace)", text: "The tracing column shows the destination list at each level rather than the final value, so the first row reads `copy([1,2,3,4],[]) X=[]` although the goal's answer is X=[1,2,3,4]. The column is a running state, not the query's answer, and the answer box on the same slide gives X=[1,2,3,4] with 1 solution." },
-        { where: "Slide 25 (analyze the program)", text: "The two versions differ only in whether the base case clause is commented out; both use the same destination pattern `[H,H|T2]`. The printed answers, No Solution and X=[1,1,2,2,3,3,4,4], are recorded above as the deck gives them." },
-        { where: "Slide 29 (medical diagnosis)", text: "The program runs off the bottom of the slide: `has_fever` is cut off after `Temp >= 38.0.` and the remaining symptom predicates, such as has_cough and has_headache, are not shown at all. Only the code visible on the slide is reproduced above, and the missing symptom predicates are treated as declared elsewhere." },
-        { where: "Slide 27 (findall)", text: "The predicates section declares `Person(symbol, integer)` with a capital P, while the goal calls `person(_, Age)` in lowercase. As with the earlier chapter's Letter/letter, Prolog would treat these as different predicates; reproduced as printed." },
-        { where: "Professor's questions", text: "The deck sets one exercise, the analyze-the-program slide, and prints its answers. It is recorded above with the answers and the reason. No other exercise is set." }
-      ],
-      recap: [
+      ],      recap: [
         "Prolog repeats by backtracking (fail, cut) or by recursion (non-tail, tail); there is no loop construct.",
         "A recursive predicate needs self-reference, problem reduction, a termination guarantee and result composition.",
         "Every recursive predicate has a base case, solved directly, and a recursive case that reduces the problem and moves toward it.",
@@ -6651,21 +6550,7 @@ window.SUBJECTS["logic-programming"] = {
             "The domain is file = myfile and the goal is write(\"hi.....\"), openwrite(myfile, \"example.txt\"), writedevice(myfile), write(\"there!\"), closfile(myfile). The first write happens before any file is open and before the device is switched, so it goes to the current output device, the screen, printing hi...... openwrite links the symbolic name myfile to the OS file example.txt, writedevice(myfile) makes that the current output device, and the second write therefore lands in the file, which ends up holding there!. closfile closes it. The lesson is that opening a file does not redirect output by itself; writedevice does that.",
           source: "lecture"
         }
-      ],
-      needsChecking: [
-        "**Slide 109 (frontoken flows)**: the first flow is printed as `(l,o,o)` with a lowercase L where an `i` belongs; read as `(i,o,o)`. The other four are printed cleanly.",
-        "**Slides 111 and 112 (the two predicate tables)**: the flow column separates letters with dots, e.g. `(i.i)` and `(i,i)` mixed; this write-up uses commas throughout.",
-        "**Slide 110 (token convert trace)**: the middle and last boxes both bind `X` rather than the recursive variable `T`, and the input is `\"Good morning\"` with a lowercase m while the result shows `\"Morning\"` with a capital. Both are transcribed as printed; the trace boxes and the result's capital are the slide's own.",
-        "**Slide 106 (character convert trace)**: the second and third boxes repeat the annotation `X = [...]` where the recursive call's variable is `T`; transcribed as printed.",
-        "**Slide 113 (file example)**: the goal spells the closing predicate `closfile(myfile)` while the table on slide 112 spells it `closefile(X)`. Recorded as printed; the table's spelling is the correct predicate name.",
-        "**Slide 100 (key features, teachers database)**: the clauses include `person(omr, \"NLP\", 45).`, where the second argument is a subject rather than the name field the domain `person(string, string, integer)` implies, and `courses(\"Al\", 180, 100).` is spelled with a capital I in one printing and with `sting` in the domain line on slide 102. Transcribed as printed.",
-        "**Slide 100**: the goal prints `Save(DB2, subjects).` with a capital S while the predicate is `save`. Transcribed as printed.",
-        "**Outline slide (slide 2)**: the annotations on the outline do not extract as text; the outline's own wording was read from the rendered page and is not quoted anywhere in this write-up.",
-        "**Slide numbering**: the deck's printed page numbers run 94 to 114 while the deck's slide order is 1 to 22, continuing the previous chapter's numbering. Slide references above are deck slide order.",
-        "**No professor's questions on this deck**: no slide prints an exercise with a model answer, so no Professor's Questions section is included.",
-        "**Figure extraction**: every figure on this deck was rebuilt as SVG from the slide's own boxes, arrows and labels. Nothing was left for extraction from the PDF."
-      ],
-      recap: [
+      ],      recap: [
         "A Prolog database is facts and rules rather than tables and rows; its strengths are knowledge representation, logical inference and pattern matching.",
         "Facts are the basic data units, rules define relationships such as grandparent, and queries extract information, including conjunctions across predicates.",
         "asserta and assertz add facts at runtime before or after the existing ones, optionally naming the database; retract removes one matching fact and retractall removes them all.",

@@ -451,4 +451,4 @@ ADD has three because its operand pairs are too different for one encoding: R/M 
 
 - Notes for the Agent: this lecture set has no questions slide, so the questions are built from its encodings and tables. The worked byte strings are the ones printed on the slides.
 - Source material used: Lecture 8, Machine Language, 25 slides.
-- Anything that needs verification: the s bit in ADD's immediate form and the meaning of AC are not explained on the slides; they are recorded in the lecture's Needs Checking and only used here as the slides use them.
+- Anything that needs verification: the s bit in ADD's immediate form and the meaning of AC are not explained on the slides; and they are only used here as the slides use them.

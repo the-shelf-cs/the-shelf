@@ -4,12 +4,12 @@ A static study site for Computer Science students. Every subject is a book on a 
 
 Four subjects are included:
 
-- **Software Engineering** — 4 lectures
+- **Software Engineering** — 8 lectures
 - **Assembly Language** — 8 lectures
 - **Logic Programming** — 11 lectures
 - **Computer Networks** — 8 lectures
 
-31 lectures and 644 practice questions in total.
+35 lectures and 732 practice questions in total.
 
 ## Open it locally
 

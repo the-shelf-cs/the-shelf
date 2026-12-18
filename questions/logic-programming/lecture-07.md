@@ -512,6 +512,6 @@ To ask about Jon's parent the deck negates the question p(Z, jon), giving {¬P(Z
 ## AUTHOR NOTES (OPTIONAL)
 
 - This deck is the same chapter as Lecture 6, so the questions deliberately test what its own slides emphasise: the four-step procedure, the two failure modes, the four proofs, and the filled-in answer key at the end. Foundations that Lecture 6 owns (substitution, purity, composition, the eight CNF steps) are not tested here.
-- TF-003 follows the deck's derivation, not its caption: the slide resolves {P(X,Y)} with {¬P(c,b)} to {} under {X←c, Y←b} and then adds a caption claiming unification is impossible. The caption is the deck's error and is recorded in the lecture's Needs Checking, where the same fault is noted for Lecture 6.
+- TF-003 follows the deck's derivation, not its caption: the slide resolves {P(X,Y)} with {¬P(c,b)} to {} under {X←c, Y←b} and then adds a caption claiming unification is impossible. The caption is the deck's error; the same fault is noted on Lecture 6's slide 29.
 - MCQ-010 and ORAL-006 cover the four extra slides (36-39) that Lecture 6 does not have.
 - The fill-in-the-blank derivation on slides 35-36 is recorded in the lecture's Professor's Questions section with the deck's own completed answer from slide 36.

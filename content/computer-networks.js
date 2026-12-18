@@ -701,30 +701,7 @@ window.SUBJECTS["computer-networks"] = {
      "answer": "The answer is not available in the provided lecture materials. The slide asks whether the presentation and session services are needed, having said that the Internet stack omits those layers and that they must be implemented in the application if required."
     }
    ],
-   "professorNote": "These are the questions printed on the slides, kept in their own wording. Where a slide poses a question without answering it, the answer above says so rather than inventing one.",
-   "needsChecking": [
-    {
-     "text": "The probability 0.0004 on the packet-switching versus circuit-switching slide is stated without a derivation; the slide itself defers it to a homework problem in probability.",
-     "where": "Chapter 1, slide 35"
-    },
-    {
-     "text": "Two slides in the sequence (routing and forwarding) contain only an animation, with no text beyond the single word on the slide. There is nothing to explain from them beyond the definitions given on slide 27.",
-     "where": "Chapter 1, slides 28 and 29"
-    },
-    {
-     "text": "The throughput slide for the multi-connection scenario writes the per-connection throughput as min(Rc, Rs, R/10) without stating the assumption behind the fair share of the backbone link.",
-     "where": "Chapter 1, slide 58"
-    },
-    {
-     "text": "The satellite figure quotes up to under 100 Mbps downlink (Starlink) and 270 ms end-to-end delay for geostationary satellites; the two figures refer to different systems, and the slide does not separate them.",
-     "where": "Chapter 1, slide 24"
-    },
-    {
-     "text": "The TDM diagram shows a fixed number of slots per frame but the slide does not state the frame size or the number of slots, so no numerical example can be built from the diagram alone.",
-     "where": "Chapter 1, slide 34"
-    }
-   ],
-   "recap": [
+   "professorNote": "These are the questions printed on the slides, kept in their own wording. Where a slide poses a question without answering it, the answer above says so rather than inventing one.",   "recap": [
     "Nuts and bolts: hosts at the edge, packet switches and links in the core, networks owned by ISPs.",
     "Services view: the Internet is infrastructure plus a programming interface for applications.",
     "A protocol defines message format, order, and the actions taken on send and on receipt.",
@@ -1493,30 +1470,7 @@ window.SUBJECTS["computer-networks"] = {
      "answer": "The answer is not available in the provided lecture materials. This question belongs to the transport-layer deck (Chapter 3) rather than this one, and the fairness discussion there is the place it is answered."
     }
    ],
-   "professorNote": "These are the questions printed on the slides, in their own wording. Where a slide asks a question and does not answer it, the answer above says so instead of inventing one.",
-   "needsChecking": [
-    {
-     "text": "The slide's non-persistent HTTP response-time figure is drawn on a different page from the formula, and the formula 2RTT + file transmission time counts the file transmission after the second RTT; the diagram's own arrows show the transmission starting at the same time as the second RTT's return, so the two are slightly out of step.",
-     "where": "Chapter 2, slides 22 to 24"
-    },
-    {
-     "text": "The caching example's end-to-end delay with a cache is written as 0.6 (2.01) + 0.4 (~msecs) = ~1.2 secs; the 2.01 is not derived on the slide (it is the 2 second RTT plus the access-link transmission), and the cache-hit delay is given only as '~msecs'.",
-     "where": "Chapter 2, slide 47"
-    },
-    {
-     "text": "The slide says third-party tracking cookies are 'to be disabled in Chrome browser in 2023'. That is a statement about a browser's future plan made when the deck was written, and it is not a fact about the slides' content.",
-     "where": "Chapter 2, slide 40"
-    },
-    {
-     "text": "The Akamai map slide (Chapter 2, slide 102) carries a page footer from the transport chapter ('Transport Layer: 3-102') and a source credit line but no readable data; it is described in the text rather than reproduced as a figure.",
-     "where": "Chapter 2, slide 102"
-    },
-    {
-     "text": "The DASH slides ask when to request a chunk, at what rate, and from where, but state the three questions without giving a scheduling rule; the answer given in this lecture is the slide's own summary line, 'streaming video = encoding + DASH + playout buffering'.",
-     "where": "Chapter 2, slides 98 and 99"
-    }
-   ],
-   "recap": [
+   "professorNote": "These are the questions printed on the slides, in their own wording. Where a slide asks a question and does not answer it, the answer above says so instead of inventing one.",   "recap": [
     "Applications run only on end systems; the core forwards packets and runs no user code.",
     "A process is identified by IP address plus port number; the socket is the door to the transport layer.",
     "An application protocol defines message types, syntax, semantics and the rules of exchange.",
@@ -2124,34 +2078,7 @@ window.SUBJECTS["computer-networks"] = {
      "answer": "The socket buffer fills, and without flow control the next arriving segment would be dropped. TCP prevents that with flow control: the receiver advertises its free buffer space in rwnd, and the sender limits unacknowledged in-flight data to that value, which guarantees the receive buffer does not overflow."
     }
    ],
-   "professorNote": "These are the questions printed on the slides, in their own wording, including the ones the slide answers in a box beside them. Where a slide asks and does not answer, the answer says so.",
-   "needsChecking": [
-    {
-     "text": "This deck is a set of slide images with no text layer, so every label in this lecture was read from the rendered slides; where a diagram label was too small to read confidently it is described in general terms rather than quoted.",
-     "where": "Whole deck"
-    },
-    {
-     "text": "Slides 14 to 21 are an animation of demultiplexing with almost no text on the individual frames; only the frames that carry text are used here.",
-     "where": "Chapter 3, slides 14 to 21"
-    },
-    {
-     "text": "The TCP receiver ACK-generation table is printed as an image whose cells are not legible in the deck; the lecture therefore states the rule in words (cumulative ACK of the next byte expected) rather than reproducing the table.",
-     "where": "Chapter 3, slide 90"
-    },
-    {
-     "text": "The CUBIC slides print the page number as 3-13 twice, so the two slides cannot be told apart by footer; they are cited as slides 130 and 131 by position.",
-     "where": "Chapter 3, slides 130 and 131"
-    },
-    {
-     "text": "The ECN slide refers to an \"FCE bit\" set by the destination; the bit is the ECE bit in the TCP header (the slides' own TCP segment figure labels the field C, E). The lecture uses ECE.",
-     "where": "Chapter 3, slide 136"
-    },
-    {
-     "text": "The human three-way handshake slide contains a title and a picture but no text that explains the exchange, so it is not described in detail here.",
-     "where": "Chapter 3, slide 107"
-    }
-   ],
-   "recap": [
+   "professorNote": "These are the questions printed on the slides, in their own wording, including the ones the slide answers in a box beside them. Where a slide asks and does not answer, the answer says so.",   "recap": [
     "The transport layer delivers between processes; the network layer delivers between hosts.",
     "UDP demultiplexes on the destination port only; TCP uses the 4-tuple.",
     "UDP has an 8-byte header and a weak one's complement checksum.",
@@ -2627,30 +2554,7 @@ window.SUBJECTS["computer-networks"] = {
      "answer": "Buffering is required, because datagrams arrive from the fabric faster than the link's transmission rate. The result is queueing delay and loss due to output port buffer overflow, and the router's drop policy and scheduling discipline decide which datagrams are affected."
     }
    ],
-   "professorNote": "These are the questions printed on the slides, in their own wording. Where the slide answers in a box beside the question, the answer above is the slide's.",
-   "needsChecking": [
-    {
-     "text": "This deck is a set of slide images with no text layer, and several slides in the addressing sequence carry only a diagram; every label in this lecture was read from the rendered slides.",
-     "where": "Whole deck"
-    },
-    {
-     "text": "The buffer-sizing slide prints the recent recommendation as RTT times C divided by the square root of N, but the formula is set as a stacked fraction that OCRs badly; the lecture states it in words rather than reproducing the layout.",
-     "where": "Chapter 4, slide 33"
-    },
-    {
-     "text": "Two consecutive slides both print the footer 4-3 (input port queuing and output port queuing), so they cannot be told apart by footer; they are cited as slides 30 and 31 by position.",
-     "where": "Chapter 4, slides 30 and 31"
-    },
-    {
-     "text": "Slides 40, 41 and 43 to 50 have no text layer at all; the subnet and addressing figures on them were read from the rendered pages.",
-     "where": "Chapter 4, slides 40 to 50"
-    },
-    {
-     "text": "The DHCP slide's four-message exchange marks the discover and offer messages as optional, citing RFC 2131 for skipping them when a client reuses a previous address; the slides do not say when a client is allowed to skip only the offer.",
-     "where": "Chapter 4, slide 55"
-    }
-   ],
-   "recap": [
+   "professorNote": "These are the questions printed on the slides, in their own wording. Where the slide answers in a box beside the question, the answer above is the slide's.",   "recap": [
     "The data plane forwards locally in nanoseconds; the control plane computes paths in milliseconds.",
     "The Internet's network service model is best effort: no bandwidth, loss, order or timing guarantees.",
     "An input port matches header fields to an output port; destination-based forwarding matches the destination IP.",
@@ -3875,34 +3779,7 @@ window.SUBJECTS["computer-networks"] = {
      "answer": "The two main frame types are Ethernet and Token Ring. Ethernet frames come in four types, the most popular being the one the IEEE 802.3 standards describe, with a preamble, destination and source addresses, a type or length field, 46 to 1500 bytes of data and a frame check sequence; 802.3 inserts an 802.2 LLC header where older Ethernet has a type field. Token Ring is IEEE 802.5, with token passing as its access method, 4 and 16 Mbps data rates, a star topology on twisted pair and differential Manchester encoding."
     }
    ],
-   "professorNote": "This deck prints numbered descriptions rather than question-and-answer slides, so the questions above are the questions those numbered descriptions answer, and every answer is the slide's own wording.",
-   "needsChecking": [
-    {
-     "text": "The DHCP slide lists the four phases as \"1. Discover 2. Observe 3. Request 4. Authorize\", but the figure on the next slide labels the four messages DHCP DISCOVER, DHCP OFFER, DHCP REQUEST and DHCP Ack. The standard expansion of DORA is Discover, Offer, Request, Acknowledge, so the words Observe and Authorize on the text slide do not match the figure.",
-     "where": "Chapter 5, slides 133 and 134"
-    },
-    {
-     "text": "The TFTP slide says TFTP \"uses the User Datagram Protocol (UDP) and Transmission Control Protocol (TCP)\"; TFTP is defined over UDP only, and the slide gives no source for the TCP claim.",
-     "where": "Chapter 5, slide 140"
-    },
-    {
-     "text": "Point 4 of the UDP description says the sender's IP address \"is also included in the datagram\"; the address is in the IP header that carries the datagram, not in the eight-byte UDP header the same slide draws. The two statements are only consistent if the datagram is read as the whole IP packet.",
-     "where": "Chapter 5, slides 112 to 113"
-    },
-    {
-     "text": "The ARP description on the second ARP slide says ARP \"operates at the data link layer\", while the same deck places address resolution between the network and data link layers and lists ARP in the network interface layer of the TCP/IP suite. The slide does not settle which layer owns it.",
-     "where": "Chapter 5, slides 121 and 152"
-    },
-    {
-     "text": "The FDDI slide gives both a range of 200 kilometres and a figure of 500 stations at 2 kilometres, without saying which limit applies to what; the two numbers are not explained together.",
-     "where": "Chapter 5, slide 137"
-    },
-    {
-     "text": "Several pages of this deck are scanned images with a poor text layer, and the OCR of the diagram labels is unreliable; every number in this lecture was checked against the rendered page, and where a label could not be read confidently it is described rather than quoted. The IPX, X.25 and ATM figures in particular carry labels too small to quote.",
-     "where": "Whole deck"
-    }
-   ],
-   "recap": [
+   "professorNote": "This deck prints numbered descriptions rather than question-and-answer slides, so the questions above are the questions those numbered descriptions answer, and every answer is the slide's own wording.",   "recap": [
     "A protocol is rules for syntax, semantics and timing; a stack is protocols plus the interfaces between the layers.",
     "OSI's seven layers map onto four TCP/IP layers, with presentation and session folded into the application layer.",
     "ARP goes from IP address to MAC address by broadcast and reply, and caches the answer; RARP goes the other way at boot.",
@@ -4851,30 +4728,7 @@ window.SUBJECTS["computer-networks"] = {
      "answer": "The ISP is granted 65,536 addresses in 190.100.0.0/16. Group 1 takes 64 blocks of 256, which is 16,384; group 2 takes 128 blocks of 128, 16,384; group 3 takes 128 blocks of 64, 8,192. Allocated is 40,960, so 24,576 addresses remain available."
     }
    ],
-   "professorNote": "This deck prints numbered descriptions and worked examples rather than question-and-answer slides, so the questions above are the questions its own examples and statements answer, and every answer is the slide's working and wording.",
-   "needsChecking": [
-    {
-     "text": "The private address table on the NAT slide is badly degraded in the scan: the three rows read 10.0.0.0 to 10.255.255.255 with 2^24, 172.16.0.0 to 172.31.255.255 with 2^20, and 192.168.0.0 to 192.168.255.255 with 2^16, but the printed totals in the right-hand column are partly unreadable and one reads 192.168.253.253 rather than 192.168.255.255.",
-     "where": "Chapter 7, slide 201"
-    },
-    {
-     "text": "The IPv6 abbreviation examples are printed in a font whose letter O and digit 0 are indistinguishable in the scan, so the groups shown as FFFO here may be FFF0 on the original slide.",
-     "where": "Chapter 7, slides 203 and 204"
-    },
-    {
-     "text": "The IPv6 expansion example 0:15::1:12:1213 is printed with a count of the missing groups that the scan renders as a garbled line; expanding it by the rule on the same slide gives two all-zero groups, which is what this lecture states.",
-     "where": "Chapter 7, slide 204"
-    },
-    {
-     "text": "The class D and class E rows of the blocks table give a single block of 268,435,456 addresses with no number-of-blocks value printed, so the table in this lecture shows 1 where the slide is blank.",
-     "where": "Chapter 7, slide 188"
-    },
-    {
-     "text": "The bitwise examples on slides 192 to 194 print the second operand and the results in a font that loses digits in the scan; the values used here were recomputed from the operation being demonstrated and agree with the dotted-decimal shortcuts the same slides give.",
-     "where": "Chapter 7, slides 192 to 194"
-    }
-   ],
-   "recap": [
+   "professorNote": "This deck prints numbered descriptions and worked examples rather than question-and-answer slides, so the questions above are the questions its own examples and statements answer, and every answer is the slide's working and wording.",   "recap": [
     "A MAC address is 48 bits: a 24-bit OUI that names the manufacturer plus 24 vendor-assigned bits.",
     "An IP address is 32 bits split into a network prefix and a host suffix, and the class decides where the split falls.",
     "The class comes from the first four bits, or from the first number: A 0 to 127, B 128 to 191, C 192 to 223, D 224 to 239, E 240 to 255.",
@@ -5490,30 +5344,7 @@ window.SUBJECTS["computer-networks"] = {
      "answer": "It uses hop-by-hop routing. In a large-scale system there are too many connections between devices, and they change frequently, so it is impossible to know how all the devices are connected. That is why a single device cannot predetermine the complete path of each packet, as a small system's central device can."
     }
    ],
-   "professorNote": "This deck prints numbered descriptions rather than question-and-answer slides, so the questions above are the questions its own statements answer, and every answer is the slide's wording.",
-   "needsChecking": [
-    {
-     "text": "This chapter's deck is text only: there is no topology diagram, no algorithm trace and no table of metrics anywhere in the 13 pages, so the tables in this lecture were built from the slides' prose rather than from a figure.",
-     "where": "Whole deck"
-    },
-    {
-     "text": "The text layer of this deck is badly degraded and several passages are not recoverable: the distance vector description of what a node sends is garbled in the middle (\"the node sends information from point A to point B through a route\"), and the twenty-line summary has whole lines whose numbers and words are missing (for example the line before \"Distance Vector protocols like RIP\"). The sense has been reconstructed from the surrounding sentences and is marked as interpretation where it is a reading rather than a quotation.",
-     "where": "Chapter 8, slides 209, 211 and 214"
-    },
-    {
-     "text": "The slide calls path vector routing \"trajectory vector routing\" in one paragraph and \"route vector routing\" in another; both are the same scheme, and the lecture uses path vector, the name the section heading gives.",
-     "where": "Chapter 8, slides 214 and 215"
-    },
-    {
-     "text": "The opening slide's list of network types ends in a garbled clause about roads and highways, and the sentence about bridges is cut off mid-word; the reading given here is the one the rest of the paragraph supports.",
-     "where": "Chapter 8, slides 207 and 208"
-    },
-    {
-     "text": "The deck mentions BGP as the exterior gateway protocol but never describes it, and the path vector section never names it; this lecture keeps to what the slides say rather than filling the gap.",
-     "where": "Chapter 8, slides 211 and 215"
-    }
-   ],
-   "recap": [
+   "professorNote": "This deck prints numbered descriptions rather than question-and-answer slides, so the questions above are the questions its own statements answer, and every answer is the slide's wording.",   "recap": [
     "Routing is the high-level choice of route; forwarding is moving a packet from one interface to another, and both work from the routing table.",
     "Delivery is unicast, anycast, multicast, geocast or broadcast, and unicast is what the Internet mostly does.",
     "Static tables are built by hand and suit small networks; dynamic protocols build them automatically and dominate the Internet.",
@@ -5901,34 +5732,7 @@ window.SUBJECTS["computer-networks"] = {
      "answer": "Fast Ethernet supports 100 Mbps and is the newer standard developed to enable a higher transmission speed, requiring more expensive concentrators, hubs and network interface cards. Gigabit Ethernet supports 1 Gbps and is mainly used for backbones on a network at this time, with workstation and server connections expected in future, over fibre optic cable or copper such as 1000BaseTX."
     }
    ],
-   "professorNote": "This deck prints numbered descriptions rather than question-and-answer slides, so the questions above are the questions its own statements answer, and every answer is the slide's wording.",
-   "needsChecking": [
-    {
-     "text": "The slide that introduces the two standards says \"An example of a LAN that operates using the CSMA / CD method and one Ethernet MAC operated by a control token is Token Ring\", which runs the two methods together. Token Ring uses token passing, not CSMA/CD; the sentence appears to be two clauses that lost their separation in the text layer.",
-     "where": "Chapter 9, slide 221"
-    },
-    {
-     "text": "One slide refers to Ethernet as \"Ethernet / IEEE 803.2\", which is a typo for 802.3.",
-     "where": "Chapter 9, slide 222"
-    },
-    {
-     "text": "The CSMA/CD flowchart is printed twice, once with Portuguese labels (\"O bus esta livre?\", \"Enviar e escutar 1 bit\", \"Abortar processo de envio\") and once in English. Only the English version is used as a figure here.",
-     "where": "Chapter 9, slides 224 and 225"
-    },
-    {
-     "text": "The Fast Ethernet slide's cable requirement is printed as \"the five pairs of braided fiber optic cable\", which does not match any standard fibre or copper Ethernet medium; the wording is reproduced rather than corrected, and the sentence about schools ends with an editorial remark (\"which is just weird\") that is not part of the technical content.",
-     "where": "Chapter 9, slide 226"
-    },
-    {
-     "text": "The Gigabit Ethernet slide says the 1000BaseTX formal standard is expected in 1999, which dates the deck; the slide gives no later standard, so the lecture does not add one.",
-     "where": "Chapter 9, slide 226"
-    },
-    {
-     "text": "The opening slide's description of the shared medium is badly degraded in the text layer (\"operate using one network of high-speed transmission of shared bits\") and has been read as one shared high-speed medium carrying the frames of all stations.",
-     "where": "Chapter 9, slide 220"
-    }
-   ],
-   "recap": [
+   "professorNote": "This deck prints numbered descriptions rather than question-and-answer slides, so the questions above are the questions its own statements answer, and every answer is the slide's wording.",   "recap": [
     "The IEEE's 802 series holds all the LAN standards, and each MAC method fixes a maximum station count and a maximum medium length.",
     "Ethernet is 802.3 with CSMA/CD, Token Ring is 802.5 with token passing, and Ethernet won because CSMA/CD scales to higher bit rates.",
     "802.3 runs on coax, twisted pair and fibre, and 802.11 is its wireless counterpart.",

@@ -147,10 +147,6 @@
       if (typeof t === "string") n += words(t);
       else n += words(t.question || t.q || t.text) + words(t.answer || t.a);
     });
-    if (typeof lec.needsChecking === "string") n += words(lec.needsChecking);
-    (Array.isArray(lec.needsChecking) ? lec.needsChecking : []).forEach(function (t) {
-      n += typeof t === "string" ? words(t) : words(t.text) + words(t.where);
-    });
     (lec.recap || []).forEach(function (t) { n += words(t); });
     return n;
   }
@@ -201,8 +197,6 @@
       professor: "Professor's Questions & Answers",
       professorLede: "The professor's own questions, worded exactly as asked, answered from this lecture only.",
       answerMissing: "The answer is not available in the provided lecture materials.",
-      needs: "Needs Checking",
-      noIssues: "No issues identified.",
       recap: "Quick Revision",
       contents: "Contents", onThisPage: "On this page",
       prevLecture: "Previous lecture", nextLecture: "Next lecture",
@@ -251,8 +245,6 @@
       professor: "أسئلة الدكتور والإجابات",
       professorLede: "أسئلة الدكتور بنصها كما وردت، وإجاباتها من المحاضرة فقط.",
       answerMissing: "الإجابة غير متوفرة في مواد المحاضرة المقدمة.",
-      needs: "تحتاج مراجعة",
-      noIssues: "لا توجد مشاكل.",
       recap: "مراجعة سريعة",
       contents: "المحتويات", onThisPage: "في هذه الصفحة",
       prevLecture: "المحاضرة السابقة", nextLecture: "المحاضرة التالية",
@@ -664,10 +656,6 @@
         tocTargets.push({ id: "professor", label: L.professor });
       }
     }
-    if (hasNeeds(lec.needsChecking)) {
-      article.appendChild(buildNeeds(lec.needsChecking, L));
-      tocTargets.push({ id: "needs-checking", label: L.needs });
-    }
     if (lec.recap && lec.recap.length) {
       article.appendChild(buildRecap(lec.recap, L));
       tocTargets.push({ id: "recap", label: L.recap });
@@ -731,7 +719,7 @@
 
       /* scroll-triggered reveals, only when animation is available */
       if (anim && window.IntersectionObserver) {
-        var blocks = article.querySelectorAll(".sec, .keyterms, .oral, .prof, .needs, .recap, .figure");
+        var blocks = article.querySelectorAll(".sec, .keyterms, .oral, .prof, .recap, .figure");
         gsap.set(blocks, { opacity: 0, y: 14 });
         io = new IntersectionObserver(function (entries) {
           var show = [];
@@ -1156,43 +1144,6 @@
       ol,
       note ? h("p", { class: "prof__note", text: note }) : null
     ]);
-  }
-
-  /* ------------------------------------------------------------ needs check */
-
-  function hasNeeds(v) {
-    if (v === null || v === undefined || v === false) return false;
-    if (typeof v === "string") return v.trim() !== "";
-    return true;
-  }
-
-  function buildNeeds(v, L) {
-    var items = typeof v === "string" ? [v] : (Array.isArray(v) ? v : []);
-    var ul = h("ul", { class: "needs__list" });
-    var flat = function (t) { return String(t).trim().toLowerCase().replace(/[.!\u061F]+$/, ""); };
-    var saysNone = items.length === 1 && typeof items[0] === "string" &&
-      flat(items[0]) === flat(L.noIssues);
-    if (!items.length || saysNone) {
-      ul.appendChild(h("li", { class: "needs__none", text: L.noIssues }));
-      items = [];
-    }
-    items.forEach(function (it) {
-      if (typeof it === "string") { ul.appendChild(h("li", { html: inline(it) })); return; }
-      ul.appendChild(h("li", {}, [
-        h("span", { html: inline(it.text || "") }),
-        it.where ? h("span", { class: "needs__where", text: it.where }) : null
-      ]));
-    });
-    /* Collapsed by default: the notes are for later, not part of the reading. */
-    var box = h("details", { class: "needs", id: "needs-checking" });
-    var sum = h("summary", { class: "needs__title" }, [
-      h("span", { class: "needs__chev", "aria-hidden": "true" }, [svgArrow("right")]),
-      h("span", { text: L.needs }),
-      h("span", { class: "needs__n", text: String(items.length) })
-    ]);
-    box.appendChild(sum);
-    box.appendChild(ul);
-    return box;
   }
 
   function buildRecap(items, L) {

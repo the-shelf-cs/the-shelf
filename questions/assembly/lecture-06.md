@@ -475,4 +475,4 @@ In the register-based addressing modes the segment is fixed by the register used
 
 - Notes for the Agent: this lecture has no questions slide, so the questions come from its own instruction forms, flag lists, addressing modes and the three programs.
 - Source material used: Lecture 6, Data Transfer Instructions and Addressing Modes, 34 slides.
-- Anything that needs verification: several slide-level defects (the stray RET beside DIV, the MOV ES examples, the missing addresses on two examples, the 2020-2021 header) are recorded in the lecture's Needs Checking, and no question here depends on them.
+- Anything that needs verification: several slide-level defects (the stray RET beside DIV, the MOV ES examples, the missing addresses on two examples, the 2020-2021 header) and no question here depends on them.

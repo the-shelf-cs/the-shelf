@@ -524,5 +524,5 @@ Answer extraction adds a goal literal carrying the asked variable to the negated
 ## AUTHOR NOTES (OPTIONAL)
 
 - Items cover soundness and completeness, substitution and its properties, composition, unification, the eight CNF steps with Skolemization, predicate resolution and its one-pair restriction, and answer extraction.
-- Slide 29's caption contradicts its own derivation; the questions follow the printed derivation. See the lecture's Needs Checking.
+- Slide 29's caption contradicts its own derivation; the questions follow the printed derivation.
 - Slide 35's fill-in-the-blank derivation is the deck's only exercise-style item; no question depends on cells the slide leaves blank.

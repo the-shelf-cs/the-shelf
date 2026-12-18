@@ -10,7 +10,7 @@ Section 2 requires a Content Inventory before writing and a comparison against i
 
 1. Before writing, list every section and heading, concept, definition, term, formula, code example, diagram, figure, table and professor's question in the source material.
 2. Write the lecture.
-3. Go back over the list and mark each item as explained, reconstructed, or listed in Needs Checking.
+3. Go back over the list and mark each item as explained, reconstructed, or still unresolved in your own notes.
 4. Keep the inventory in your own notes. It does not go in the content file: the site has no field for it and never shows it to the reader.
 
 The Final Quality Control list in section 17 works the same way. It is a check you run before delivering the lecture, not a section of the page.
@@ -427,7 +427,6 @@ Written by the site, not part of the spec. The field names and a full template a
 | 10 | Professor's Questions & Answers | `professorQuestions[]` with `question` and `answer` |
 | 11 | Complete coverage | Not a field. The inventory check covers it. |
 | 12 | Source fidelity | `source` on any block: `"lecture"`, `"interpretation"` or `"extra"`, plus an optional `sourceNote` |
-| 13 | Needs Checking | `needsChecking`, an array of items, or the string `"No issues identified."` |
 | 14 | Language | `dir: "rtl"` for Arabic lectures; the section labels follow the language |
 | 15 | Quick Revision | `recap[]`, 5 to 8 points |
 | 16 | Long lectures | One part is one lecture: split into `lectures[]` and keep the order |
@@ -436,6 +435,6 @@ Written by the site, not part of the spec. The field names and a full template a
 
 ## Three things the site does for you
 
-- The section titles are fixed in the page, so they always match the spec: The Big Picture, Say It in the Oral, Professor's Questions & Answers, Needs Checking, Quick Revision. You never retype them.
+- The section titles are fixed in the page, so they always match the spec: The Big Picture, Say It in the Oral, Professor's Questions & Answers, Quick Revision. You never retype them.
 - A question in `professorQuestions` with no answer prints the sentence the spec requires: "The answer is not available in the provided lecture materials."
 - Source labels are per block. Any block can carry `source` and an optional `sourceNote`. Nothing is labelled by default, so a block with no label reads as the lecture itself.

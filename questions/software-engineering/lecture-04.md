@@ -495,4 +495,4 @@ Regression testing is running all your tests after every change, and it is testi
 
 - Notes for the Agent: no question depends on the JUnit example, because the expected result of the second test case is ambiguous in the file.
 - Source material used: software_testing.pdf, slides 3 to 36.
-- Anything that needs verification: none beyond the JUnit second test case, which is listed in the lecture's Needs Checking.
+- Anything that needs verification: none beyond the JUnit second test case, whose expected result is ambiguous in the file.

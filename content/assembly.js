@@ -159,7 +159,7 @@ window.SUBJECTS["assembly"] = {
               "type": "note",
               "title": "Two slides with no readable text",
               "source": "interpretation",
-              "text": "The lecture carries two further **Why Assembly in 2026?** slides that are pictures only. Their content cannot be read from the file, so nothing is claimed about them here. See Needs Checking."
+              "text": "The lecture carries two further **Why Assembly in 2026?** slides that are pictures only. Their content cannot be read from the file, so nothing is claimed about them here."
             }
           ]
         },
@@ -527,26 +527,7 @@ window.SUBJECTS["assembly"] = {
           "answer": "2 words. Storing 0529H takes two bytes, and with a word size of one byte that is two words: 29 at the lower address 04A26 and 05 at 04A27."
         }
       ],
-      "professorNote": "These three questions are the ones written on the slides, with the answers the slides give.",
-      "needsChecking": [
-        {
-          "text": "The slide titled Course outlines / Course Text Book has no book named on it. The textbook for the course is not stated anywhere in the file.",
-          "where": "Lecture 1, slide 3"
-        },
-        {
-          "text": "Two slides titled Why Assembly in 2026? are pictures only, with no readable text in the PDF. Nothing is claimed about their content here.",
-          "where": "Lecture 1, slides 10 and 11"
-        },
-        {
-          "text": "The lecture states Word size = 1 byte for the 8086, and the memory arithmetic follows from it, but the 8086's word is normally described as 16 bits. The slides use word to mean one addressable byte, which is the reading kept throughout this page.",
-          "where": "Lecture 1, slide 21 and the memory-size formula slide"
-        },
-        {
-          "text": "The address-width line on the formula slide is written as a circled 20 followed by words = 20 bits, which is a compressed way of writing log2(2^20) = 20. The formula block here writes the step out in full.",
-          "where": "Lecture 1, slides 18 and 19"
-        }
-      ],
-      "recap": [
+      "professorNote": "These three questions are the ones written on the slides, with the answers the slides give.",      "recap": [
         "Assembly is low-level and machine specific: one assembly instruction is one machine instruction, translated by the assembler.",
         "A compiler turns high-level language into assembly; the assembler turns assembly into machine language.",
         "The 8086 has 16-bit registers, a 16-bit data bus, 1MB of memory, and a word size of 1 byte on these slides.",
@@ -1124,22 +1105,7 @@ window.SUBJECTS["assembly"] = {
           "answer": "05C06, and IP increments by 3. The instruction mov AL,[0016] is three bytes long, so IP advances by 3 from 05C03 to 05C06."
         }
       ],
-      "professorNote": "The fourth question is written on the slide as a question with two numbered answers, 05C06 and 3; both are correct and answer two different parts of the same sentence.",
-      "needsChecking": [
-        {
-          "text": "The slide asking What is meaning of SP=0? gives no answer, so the answer here is derived from the lecture's own PUSH and downward-growth rules rather than quoted.",
-          "where": "Lecture 2, slide 28"
-        },
-        {
-          "text": "The paragraph-boundary rule is written as divisible by decimal 16, or hex 10, which is the same thing said twice; the example 038E0H = 038EH = 038E[0]H is followed exactly.",
-          "where": "Lecture 2, slide 7"
-        },
-        {
-          "text": "The question on 28F30H asks for one segment:offset value; the lecture does not state which split it wants, so 28F3:0000 is given as the split that follows from the paragraph rule, with the alternatives noted.",
-          "where": "Lecture 2, slide 9"
-        }
-      ],
-      "recap": [
+      "professorNote": "The fourth question is written on the slide as a question with two numbered answers, 05C06 and 3; both are correct and answer two different parts of the same sentence.",      "recap": [
         "A segment starts on a paragraph boundary, so its address ends in a hex zero that is not stored in the segment register.",
         "Absolute address = segment start + offset, for example 038E0H + 0032H = 03912H.",
         "Register families: segment CS DS SS ES, pointer IP SP BP, general AX BX CX DX, index SI DI, plus the flag register.",
@@ -2311,34 +2277,7 @@ window.SUBJECTS["assembly"] = {
           "answer": null
         }
       ],
-      "professorNote": "The first question is written on the INT definition slide, next to the explanation of INT X. The second is an annotation the professor wrote on the D DS:200 screen, where every byte reads 00; the slide does not give an answer.",
-      "needsChecking": [
-        {
-          "text": "The equipment status word D426 is printed with a bit table and a set of labels, and the two do not agree on bit 0. The table shows bit 0 as 0, while the label says diskette drive is present = 1, and bits 2-3 read 01, which the same slide says means two diskette devices. The table here reproduces the printed bits and marks the disagreement rather than picking one reading.",
-          "where": "Lecture 3, slides 12, 13 and 14 (BIOS data area, 40[0]H)"
-        },
-        {
-          "text": "The D DS:200 screen carries a handwritten box reading ?why beside the line at 073F:0210, and the lecture never returns to it. The all-zero bytes are explained here as untouched memory, which is a reading, not something the slide states.",
-          "where": "Lecture 3, slide 11 (Debug Display Command, D DS:200)"
-        },
-        {
-          "text": "The slide titled Your Working environment, the one that begins Type:, is a title with no text of its own, and the command it refers to is only legible inside the screenshot on the next slide. The annotations could be any chars and Location of debug.exe point at parts of that command line, but the general form of the mount command is only written out in the DOSBox help text on the following slide.",
-          "where": "Lecture 3, slides 6, 8 and 9"
-        },
-        {
-          "text": "The slide with the sentence There are different types of INT operations appears twice in a row with identical text, and one trace screen is repeated as well. Nothing is missing; the duplication is in the file.",
-          "where": "Lecture 3, slides 27 and 28, and slides 20 and 21"
-        },
-        {
-          "text": "On the keyboard slide the returned value is AX=1E41 and only AL is labelled. The slide names INT 21H with AH=01H as an alternative that also returns the result in AL, but never demonstrates it, and it does not say what the 1E in AH is. The small screenshot of a converter beside the result is partly garbled and was not used.",
-          "where": "Lecture 3, slide 34 (Accept chars from keyboard)"
-        },
-        {
-          "text": "The same source line JMP 100 is encoded as EBEE in the hand-typed program and as E9F7FE when the assembler produces it at 200. Both reach offset 100, but the lecture does not explain why the length differs, and the breakpoint form G=200 206 is used without being defined.",
-          "where": "Lecture 3, slides 16 to 22 and slide 24"
-        }
-      ],
-      "recap": [
+      "professorNote": "The first question is written on the INT definition slide, next to the explanation of INT X. The second is an annotation the professor wrote on the D DS:200 screen, where every byte reads 00; the slide does not give an answer.",      "recap": [
         "DEBUG views memory, enters programs in memory and traces their execution, all in hexadecimal, one instruction at a time.",
         "Ten commands (A assemble, D display, E enter, G go, H hex arithmetic, N name, P proceed, R registers, T trace, U unassemble) under four rules: case does not matter, every number is hex, spaces only separate parameters, addresses are segment:offset.",
         "A dump line has three parts: the address of its first byte, sixteen bytes in hex, and the same sixteen bytes as ASCII.",
@@ -3270,7 +3209,7 @@ window.SUBJECTS["assembly"] = {
           "define": "The slide titled **Q** holds a complete program in a file called `exam.asm`, headed `TITLE Assembly Mid-term exam 2017`: a `.MODEL SMALL` program with a 64-byte stack, three data items (`DATA1 DB 25`, `DATA2 DB 280`, `DATA3 DW ?`), and a procedure that loads DS, adds the first two items and stores the sum in the third before terminating. The slide gives the program and no question with it.",
           "explain": "Read it as the shape of a full program written with simplified directives, which is what the lecture has just taught: title, model, stack, data, code, procedure, DS setup, work, exit, ENDP, END. That shape is correct. What the program contains is a different matter: it is an exam program, and several of its lines would be rejected by the assembler exactly as they are printed.",
           "example": "The work of the program is three lines: `MOV AX, DATA1` puts 25 in AX, `ADD AX, DATA2` adds the second item, and `MOV DATA3, AX` stores the result in the word reserved for it. Everything else is setup and exit.",
-          "connect": "This program uses every directive the lecture has covered, from `.MODEL SMALL` to `END MAIN`, which is why it sits at the end: it is the lecture's syntax in one page. The lines that would not assemble are listed in Needs Checking rather than corrected here, as the spec requires.",
+          "connect": "This program uses every directive the lecture has covered, from `.MODEL SMALL` to `END MAIN`, which is why it sits at the end: it is the lecture's syntax in one page. The lines that would not assemble are shown exactly as the lecture prints them and are not corrected here.",
           "blocks": [
             {
               "type": "code",
@@ -3346,7 +3285,7 @@ window.SUBJECTS["assembly"] = {
               ],
               "caption": "The exam program line by line, described rather than corrected.",
               "source": "interpretation",
-              "sourceNote": "The listing itself is the lecture's. This table describes what each line is meant to do; the defects are in Needs Checking."
+              "sourceNote": "The listing itself is the lecture's. This table describes what each line is meant to do, including the lines the lecture prints with defects."
             }
           ]
         }
@@ -3450,11 +3389,11 @@ window.SUBJECTS["assembly"] = {
         },
         {
           "question": "........ is the optional file used by assembler to see which instructions reference which data items.",
-          "answer": "Marked on the slide: **C) PROG.CRP**. The file named is the cross-reference listing. The slide marks it without explanation, and its spelling is discussed in Needs Checking."
+          "answer": "Marked on the slide: **C) PROG.CRP**. The file named is the cross-reference listing. The slide marks it without explanation; the file named looks like a mistyped PROG.CRF, the cross-reference file, and the spelling is kept as printed."
         },
         {
           "question": "........ and ........ are invalid items defined in a data segment.",
-          "answer": "Marked on the slide: **A) $50 and D) 23AC**. By the identifier rules on slide 6 a digit may not be the first character, which rules out 23AC; the marking of $50 is discussed in Needs Checking."
+          "answer": "Marked on the slide: **A) $50 and D) 23AC**. By the identifier rules on slide 6 a digit may not be the first character, which rules out 23AC; the identifier rules on slide 6 allow $ as a character, so the marking of $50 is not explained anywhere in the lecture."
         },
         {
           "question": "If X is defined in a data segment with X DB 82 and the following instruction is executed MOV AL,X then the value in AL will be ........",
@@ -3525,50 +3464,7 @@ window.SUBJECTS["assembly"] = {
           "answer": "Marked on the slide: **A) 64-bit**. RAX is the 64-bit form of the accumulator, while AX is the 16-bit form the rest of the course works with."
         }
       ],
-      "professorNote": "The last three slides of the file are the only questions the lecture provides: a slide titled Q that holds the program exam.asm with no question written on it, and two slides titled Midterm holding the twenty questions above, with the chosen answers circled in red on the slides.",
-      "needsChecking": [
-        {
-          "text": "The slide titled Q holds a complete program, exam.asm, and no question at all. It is not clear what the professor asked about it; the only questions in the file are on the two Midterm slides that follow.",
-          "where": "Lecture 4, slide 35"
-        },
-        {
-          "text": "The exam.asm program on the Q slide would not assemble as printed. Line 6, DATA2 DB 280, puts 280 in a byte, which holds at most 255. Line 10, MOV AX, data, writes data without the @ of the predefined symbol @data. Line 15, MOV FX, 4C00H, names a register FX that does not exist. Line 9, MAIN PROC, has no FAR, although END MAIN on line 18 names the procedure designated as FAR. The lines are transcribed as printed and not corrected, as the spec requires.",
-          "where": "Lecture 4, slide 35"
-        },
-        {
-          "text": "On the Put all together slide the segment is named DataSeq, where every other slide and the usual spelling is DataSeg, and the data segment is opened and closed with nothing inside it. The ASSUME names only DS and CS, although the ASSUME slide gives the form ASSUME SS: stackname, DS: datasegname, CS: codesegname, and no stack segment is declared anywhere in the program. The word Hellow in the title is kept as printed.",
-          "where": "Lecture 4, slide 23"
-        },
-        {
-          "text": "The PROC slide says FAR will be changed to NEAR without saying when, why or by what.",
-          "where": "Lecture 4, slide 19"
-        },
-        {
-          "text": "On the side-by-side slide, the simplified listing strikes through MAIN PROC FAR but keeps MAIN ENDP and END MAIN, and .STARTUP is drawn as a box rather than written out. The slide does not show what .STARTUP literally generates, so the matching of .STARTUP to the ASSUME and the two MOV instructions is read from the boxes.",
-          "where": "Lecture 4, slide 29"
-        },
-        {
-          "text": "The model table lists five models, and the slide then prints .MODEL Tiny underneath it without a row of its own and without its limits.",
-          "where": "Lecture 4, slide 25"
-        },
-        {
-          "text": "The SEGMENT template slide is repeated five times, with one parameter explained on each copy, and the two bullets about the 1024-byte default stack and overriding the code segment name appear on two slides in a row. Nothing is missing; the repetition is in the file.",
-          "where": "Lecture 4, slides 11 to 17 and slides 26 and 27"
-        },
-        {
-          "text": "The last two string examples print a space after the opening quote, \" Sara's Computer\" and ' Sara\"s Computer', and the space would become part of the string if the line were assembled as printed.",
-          "where": "Lecture 4, slide 32"
-        },
-        {
-          "text": "On the comments slide the second ; calculate ratio is printed on a line of its own below the instruction rather than at the end of it, so it is not clear whether the slide means a full-line comment twice or a trailing comment on line 100.",
-          "where": "Lecture 4, slide 3"
-        },
-        {
-          "text": "The midterm answer to question 2 is printed as PROG.CRP, which looks like a mistyped PROG.CRF, the cross-reference file; the spelling is kept as printed. Question 3 circles both A) $50 and D) 23AC as invalid data items, but the identifier rules on slide 6 allow $ as a character and only forbid a digit as the first character, so the marking of $50 is not explained anywhere in the lecture. Question 12 asks for the address of the next instruction while the computation it marks is the address CS:IP points at.",
-          "where": "Lecture 4, slides 36 and 37"
-        }
-      ],
-      "recap": [
+      "professorNote": "The last three slides of the file are the only questions the lecture provides: a slide titled Q that holds the program exam.asm with no question written on it, and two slides titled Midterm holding the twenty questions above, with the chosen answers circled in red on the slides.",      "recap": [
         "An assembler translates assembly language into machine code; this lecture is the syntax it requires: comments, reserved words, identifiers, statements, directives and data.",
         "A statement has four fields: [identifier] Operation [operand(s)] [; comment]. The operation is either an instruction, which becomes machine code, or a directive, which generates none.",
         "A comment starts with a semicolon and generates no machine code; reserved words are the instructions, directives, operators and predefined symbols such as @data that you may not reuse as names.",
@@ -3902,26 +3798,7 @@ window.SUBJECTS["assembly"] = {
         }
       ],
       "professorQuestions": [],
-      "professorNote": "This lecture's slides carry no question from the professor; every slide is a figure or a bullet list.",
-      "needsChecking": [
-        {
-          "text": "The figures on every slide are credited to IBM PC Assembly Language and Programming by Peter Abel and are pictures, not text. The flow diagram, the six-phase diagram and the tables were reconstructed from what the pictures show; the exact line weights and layout of the book's originals are not reproduced.",
-          "where": "Lecture 5, slides 2 to 10"
-        },
-        {
-          "text": "On the Compiler slide the red word Assembler is drawn beside the figure with its arrow pointing at the Linker row, although in the rest of the lecture the assembler is the phase that produces object code, which is the Compiler row of this figure. The slide does not say what the arrow is meant to mark.",
-          "where": "Lecture 5, slide 2"
-        },
-        {
-          "text": "The .STACK 64 directive is annotated with the offsets 00000 to 0003F, so the 64 is read as 64 decimal, which is 40H bytes. The lecture does not state whether the size is decimal or hexadecimal.",
-          "where": "Lecture 5, slides 4 and 5"
-        },
-        {
-          "text": "The cover slide's course header reads First Semester 2020-2021 although the file is the 2023 version of the lecture, and its email address differs from the one on the Lecture 4 cover. Nothing in the content depends on either.",
-          "where": "Lecture 5, slide 1"
-        }
-      ],
-      "recap": [
+      "professorNote": "This lecture's slides carry no question from the professor; every slide is a figure or a bullet list.",      "recap": [
         "Six phases: editor, preprocessor, compiler (the assembler in this course), linker, loader, and the CPU executing each instruction.",
         "The files: prog.asm from the editor, prog.obj from the assembler with optional prog.lst and prog.crf, prog.exe from the linker with optional prog.lib and prog.map.",
         "First pass: build the symbol table of names and labels with their relative offsets in the segment, and determine how many bytes each instruction takes.",
@@ -5154,54 +5031,7 @@ window.SUBJECTS["assembly"] = {
         }
       ],
       "professorQuestions": [],
-      "professorNote": "The slide set for this lecture ends with the program that prints 1 to 100 and has no question slide, so there is nothing here quoted from the professor. The two questions printed on the INC/DEC slide, `INC FFH?` and `DEC 00H?`, are answered in that section above.",
-      "needsChecking": [
-        {
-          "text": "The slide headed 8086 Instruction Set is a screenshot of a web page (electronics.dit.ie, titled Complete 8086 instruction set) showing a list of instruction names as links. Nothing on it is readable as content beyond the names, and the lecture does not return to it, so it may be a reference for private study rather than something to learn from the slides.",
-          "where": "Slide 12"
-        },
-        {
-          "text": "The DIV example ends with `RET` although no procedure surrounds it, and the slide's flag box lists C Z S O P A as if DIV set them. The example reads as a fragment of a procedure rather than a complete program.",
-          "where": "Slide 13"
-        },
-        {
-          "text": "The six-error slide includes `MOV ES,225` and `MOV ES,DS` among the illegal moves, which is consistent with the slide's purpose, but the slide does not say what is wrong with each line, so the reasons given above are mine.",
-          "where": "Slide 5"
-        },
-        {
-          "text": "On the indirect addressing slide, `MOV BYTE PTR [DI],25` and `ADD [BP],CL` use DI and BP without any earlier line giving them an address, and the same is true of BX in `MOV [BX],CL` beyond the LEA on the line above. They are examples of form, not a runnable sequence.",
-          "where": "Slide 17"
-        },
-        {
-          "text": "The arithmetic slide prints `ADD EBX,WORDD`, which mixes a 32-bit register with a word declared as `DW`. By the same size rule the lecture applies to MOV, the assembler would reject that line or need an explicit size, and the slide does not comment on it.",
-          "where": "Slide 10"
-        },
-        {
-          "text": "The INC/DEC slide names OF, SF and ZF as the flags affected but says nothing about CF, PF or AF. The statement above that INC and DEC leave CF alone comes from the instruction's behaviour, not from the slide.",
-          "where": "Slide 9"
-        },
-        {
-          "text": "The slide headed Register Addressing prints three lines, two of which reach memory (`MOV DX,WORD_MEM` and `MOV WORD_MEM,CX`), so only `MOV AX,DX` actually demonstrates the mode being described.",
-          "where": "Slide 12"
-        },
-        {
-          "text": "The ODD_EVEN program prints the typed character because INT 21H with AH = 01H echoes it, then calls NEW_LINE, so the input appears on its own line in the output window. The program also never clears AH before `DIV BL`, so AX holds whatever the read left in its top half; dividing by 2 makes the remainder the last bit of the character either way, which is why the parity test still answers correctly.",
-          "where": "Slides 22 to 24"
-        },
-        {
-          "text": "The program that prints 1 to 100 is titled as printing from 1, but NUM starts at 0 and the test is `JBE 100`, so 0 is printed first. The asterisks left in the buffer are printed along with the digits, which the slide's own output window shows.",
-          "where": "Slides 28 to 30"
-        },
-        {
-          "text": "The lecture is filed as 2021 but its cover reads First Semester 2020-2021, the same year-label pattern as the other files in the folder. The lecture number in the filename is what fixes its place in the order.",
-          "where": "Cover slide"
-        },
-        {
-          "text": "Two spellings on the slides are kept as printed: `Hellow World` in the first program's data and title, and `TABEL` with one L in the direct-offset declarations.",
-          "where": "Slides 11 and 16"
-        }
-      ],
-      "recap": [
+      "professorNote": "The slide set for this lecture ends with the program that prints 1 to 100 and has no question slide, so there is nothing here quoted from the professor. The two questions printed on the INC/DEC slide, `INC FFH?` and `DEC 00H?`, are answered in that section above.",      "recap": [
         "MOV moves data from the second operand's address to the first's, both operands must agree in size, and memory to memory is not allowed; MOVSX and MOVZX exist from the 80386 on to solve the size problem.",
         "XCHG swaps two operands and allows only one of them to be memory; LEA loads an offset address rather than the data at it, which is what makes indirect addressing and loops possible.",
         "INC and DEC change an operand by 1 and affect OF, SF and ZF, which is why DEC with JNZ is the countdown loop; ADD and SUB affect six flags, covering both the signed and the unsigned view of the result.",
@@ -5478,7 +5308,7 @@ window.SUBJECTS["assembly"] = {
               ],
               "caption": "Jumps based on unsigned data, as the slide lists them.",
               "source": "lecture",
-              "sourceNote": "Slide 11. The slide's JBE row lists AF, CF; CF and ZF is the correct pair for JBE and is flagged in Needs Checking."
+              "sourceNote": "Slide 11. The slide's JBE row lists AF, CF; CF and ZF is the correct pair for JBE."
             }
           ]
         },
@@ -6028,50 +5858,7 @@ window.SUBJECTS["assembly"] = {
         }
       ],
       "professorQuestions": [],
-      "professorNote": "This lecture's slides contain no question slide, so there is nothing here quoted from the professor. The questions the slides do pose are the two worked examples of stack arithmetic: `0040 - 0002 = 3E` on the CALL slides, and the offsets BP+6 and BP+4 on the parameter slides.",
-      "needsChecking": [
-        {
-          "text": "The unsigned conditional-jump table lists the flags tested by JBE/JNA as AF and CF. JBE tests CF and ZF; AF is not one of the flags it reads. The other five rows of that table are correct.",
-          "where": "Slide 11"
-        },
-        {
-          "text": "The CALL slides keep SP = 003EH on the pages where the stack picture already shows two words, at 003E and 003C. After the second call SP should be 003CH, since each call decrements it by two, and the slide's own arithmetic on the previous page works the first push out as 0040 - 0002 = 3E.",
-          "where": "Slides 18 to 21"
-        },
-        {
-          "text": "The listing prints `INT21H` without a space between the instruction and its operand, on the nested-call program slide.",
-          "where": "Slide 16"
-        },
-        {
-          "text": "The C# panel beside the assembly listing is an analogy for calling a procedure, not part of the assembly program and not explained on the slide.",
-          "where": "Slide 16"
-        },
-        {
-          "text": "The by-value and by-reference stack versions both use `RET 4` after pushing two word arguments, which is consistent, but no slide says what the 4 means. The explanation that it adds 4 to SP is mine.",
-          "where": "Slides 23 and 25"
-        },
-        {
-          "text": "The standard prologue and epilogue slide uses PUSHA and POPA, which were introduced with the 80186 and are not part of the 8086 instruction set the earlier lectures work with.",
-          "where": "Slide 26"
-        },
-        {
-          "text": "The parameter slides name MULTIPLICAND and MULTIPLIER without showing their declarations, so the size of the operands has to be inferred from the `MUL WORD PTR` in the by-value version.",
-          "where": "Slides 22 to 25"
-        },
-        {
-          "text": "The LOOP slide says the instruction implicitly decrements CX by 1 but does not say whether the decrement happens before or after the flag test. The order matters, since a count of zero would otherwise run 65536 times.",
-          "where": "Slide 8"
-        },
-        {
-          "text": "The final slide is the title BOOLEN OPERATIONS with Self Study!! across it and no content, so the Boolean instructions are named in this lecture but not taught in it.",
-          "where": "Slide 27"
-        },
-        {
-          "text": "The lecture is filed as 2025 but its cover reads First Semester 2020-2021, the same year label as the other files in the folder. The lecture number in the filename fixes its place in the order.",
-          "where": "Cover slide"
-        }
-      ],
-      "recap": [
+      "professorNote": "This lecture's slides contain no question slide, so there is nothing here quoted from the professor. The questions the slides do pose are the two worked examples of stack arithmetic: `0040 - 0002 = 3E` on the CALL slides, and the offsets BP+6 and BP+4 on the parameter slides.",      "recap": [
         "An address inside an instruction has a size, and the size sets the reach: short is one byte and -128 to 127, near is two bytes and -32768 to 32767, and both stay in the segment; far is four bytes and names another segment.",
         "JMP can be any of the three sizes, a conditional jump short or near (.386+) but never far, LOOP short only, and CALL near or far but never short.",
         "A jump to a label above it goes backwards and can be encoded at once; a jump to a label below it goes forwards and needs the assembler's second pass to fill in the distance.",
@@ -6793,50 +6580,7 @@ window.SUBJECTS["assembly"] = {
         }
       ],
       "professorQuestions": [],
-      "professorNote": "This lecture's slide set ends with the INC encoding example and contains no questions slide, so there are no questions to reproduce verbatim.",
-      "needsChecking": [
-        {
-          "text": "Table 4-4's row for R/M = 110 reads SS:[BP] with an asterisk note pointing to a special addressing mode in the text. On its own the table would mislead, because with MOD = 00 that code means direct addressing instead, and the lecture only shows that four slides later with MOV [1000H],DL.",
-          "where": "Slide 7, Table 4-4; slide 19"
-        },
-        {
-          "text": "The slides present Table 4-4 as the addressing modes for the R/M field without saying that the table only applies when MOD is not 11. The dependence is implied by Table 4-1 but never stated.",
-          "where": "Slides 5 and 7"
-        },
-        {
-          "text": "The ADD slide's immediate-to-R/M template, 100000 s W, uses an s bit that the slides never explain; the reader is left to infer that it chooses the size of the constant.",
-          "where": "Slide 23"
-        },
-        {
-          "text": "The ADD accumulator template is printed as seven bits plus W, which reads 0000010W, and the slides never say that AC means the accumulator.",
-          "where": "Slides 23 and 24"
-        },
-        {
-          "text": "The INC slide shows the general two-byte template and INC AL = FE C0, but Lecture 6 gave one-byte INC register forms such as 40H to 47H. The slides do not reconcile the two.",
-          "where": "Slide 25"
-        },
-        {
-          "text": "The slide labelled MOV Num,DL encodes MOV [1000H],DL, so the label and the example use different names for the same operand.",
-          "where": "Slide 19"
-        },
-        {
-          "text": "Table 4-6 lists FS and GS, which are not 8086 segment registers; the table is the one used for later processors as well.",
-          "where": "Slide 21"
-        },
-        {
-          "text": "The lecture states that instructions run from 1 to as many as 13 bytes and that there are over 100,000 variations with no complete list, but every worked example is between two and six bytes, so the long end of the range is never shown.",
-          "where": "Slide 2"
-        },
-        {
-          "text": "Figure 4-1(a) is referenced by number only; the figure itself is drawn on the slide without its textbook caption, so the exact wording of the original figure cannot be confirmed from the slides.",
-          "where": "Slide 3"
-        },
-        {
-          "text": "This lecture set carries no questions slide, unlike the earlier lectures, so the Professor's Questions section here is empty by necessity rather than by choice.",
-          "where": "Whole slide set, 25 slides"
-        }
-      ],
-      "recap": [
+      "professorNote": "This lecture's slide set ends with the INC encoding example and contains no questions slide, so there are no questions to reproduce verbatim.",      "recap": [
         "Machine language is the microprocessor's own binary code; on the 8086 through 80286 instructions take the 16-bit form of Figure 4-1(a) and run from 1 to 13 bytes, with over 100,000 variations and no complete list.",
         "The four fields are opcode (1-2 bytes), MOD-REG-R/M (0-1), displacement (0-1) and immediate (0-2); a field that is not needed is left out, which is why the length varies.",
         "D chooses the direction of the data flow (1 = to REG from R/M, 0 = from REG to R/M) and W chooses the size (1 = word and above, 0 = byte).",

@@ -471,6 +471,6 @@ Data is defined as [name] Dn expression, where the directive fixes how many byte
 
 ## AUTHOR NOTES (OPTIONAL)
 
-- Notes for the Agent: the exam questions on the slides (marked answers included) are the source for MCQ-003 to MCQ-010 and TF-001. Where the slide's own wording is ambiguous it is recorded in the lecture's Needs Checking rather than copied into a question.
+- Notes for the Agent: the exam questions on the slides (marked answers included) are the source for MCQ-003 to MCQ-010 and TF-001. Where the slide's own wording is ambiguous, no question copies it word for word.
 - Source material used: Lecture 4, Requirements for Coding in Assembly Language, 37 slides, including the twenty questions on the Q slide.
-- Anything that needs verification: the slide marks PROG.CRP as the cross-reference file; that spelling is flagged in the lecture's Needs Checking, so no question here depends on it.
+- Anything that needs verification: the slide marks PROG.CRP as the cross-reference file; that spelling looks like a mistyped PROG.CRF, so no question here depends on it.

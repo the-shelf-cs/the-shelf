@@ -1,28 +1,2683 @@
 /* ==========================================================================
    SOFTWARE ENGINEERING
-   Four lectures, in the professor's order. Written to the rules in
+   Eight lectures, in the professor's order. Written to the rules in
    AUTHORING.md. Slide numbers are the PDF page numbers, counting the title
    page as page 1.
 
-     Lecture 1  software_engineering_week5.pdf    62 slides
-     Lecture 2  Software_Engineering_Week6.pdf    64 slides
-     Lecture 3  Architecture design.pdf           53 slides
-     Lecture 4  software_testing.pdf              37 slides
+     Lecture 1  Lecture 1 - Software Engineering.pdf     42 slides
+     Lecture 2  Software_Engineering_Week2_Amal_Lec.pdf  48 slides
+     Lecture 3  Software_Engineering_Week3_Amal_Lec.pdf  42 slides
+     Lecture 4  Lecture 4 - Software Engineering.pdf     82 slides
+     Lecture 5  software_engineering_week5.pdf           62 slides
+     Lecture 6  Software_Engineering_Week6.pdf           64 slides
+     Lecture 7  Architecture design.pdf                  53 slides
+     Lecture 8  software_testing.pdf                     37 slides
    ========================================================================== */
 window.SUBJECTS = window.SUBJECTS || {};
 
 window.SUBJECTS["software-engineering"] = {
   slug: "software-engineering",
   title: "Software Engineering",
-  subtitle: "Requirements, business models, architecture, testing.",
+  subtitle: "Introduction, processes, agile, requirements, business models, architecture, testing.",
   kicker: "Faculty of Computers and Information",
   accent: "#8a5a2b",
   description:
-    "Four lectures from the Software Engineering course: how requirements are written, checked and kept under control, the business model canvas and the models that put a system in context, architectural design and its patterns, and verification, validation and testing. Each lecture follows the professor's slide order and keeps his wording for his own questions.",
+    "Eight lectures from the Software Engineering course: what software engineering is, the software process models, agile development with Extreme Programming and Scrum, requirements engineering from types and elicitation to specification, how requirements are written, checked and kept under control, the business model canvas and the models that put a system in context, architectural design and its patterns, and verification, validation and testing. Each lecture follows the professor's slide order and keeps his wording for his own questions.",
   order: 1,
 
   lectures: [
     /* ================================================================ 1 */
+    {
+      "title": "Introduction to Software Engineering",
+      "summary": "What software and software engineering are, the attributes of good software, application types, ethics, the four process activities, and the three case studies.",
+      "bigPicture": "This lecture opens the course. It defines software and software engineering, lists what makes software good, shows how many kinds of system there are, and introduces the professional and ethical side of the work. It then walks through the four activities every software process contains and closes with three case studies, the insulin pump, Mentcare and the weather station, that the course uses again later. It matters because every later chapter, processes, agile, requirements, modelling and architecture, builds on these definitions and these examples.",
+      "sections": [
+        {
+          "heading": "Course outline and topics covered",
+          "define": "The **course outline** on slide 2 lists the chapters of the course in the professor's order: Chapter 1 Introduction, Chapter 2 Software Processes, Chapter 3 Agile Software Development, Chapter 4 Requirements Engineering, Chapter 6 Business Model, Chapter 5 System Modeling, Chapter 6 Architectural Design, and Chapter 7 Design and Implementation.",
+          "explain": "This lecture is Chapter 1. Slide 4 lists its three topics: **professional software development** (what is meant by software engineering), **software engineering ethics** (a brief introduction to the ethical issues that affect software engineering), and **case studies** (an introduction to three examples that are used in later chapters).",
+          "example": "The outline gives the course a fixed path: processes first, then agile methods, then requirements, then modelling and architecture, then design and implementation. This lecture only sets up the vocabulary for that path.",
+          "connect": "It is the entry point of the whole course, so nothing comes before it. The three topics on slide 4 become the three parts of the lecture below.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Chapter",
+                "Title in the outline (slide 2)"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Introduction"
+                ],
+                [
+                  "2",
+                  "Software Processes"
+                ],
+                [
+                  "3",
+                  "Agile Software Development"
+                ],
+                [
+                  "4",
+                  "Requirements Engineering"
+                ],
+                [
+                  "6",
+                  "Business Model"
+                ],
+                [
+                  "5",
+                  "System Modeling"
+                ],
+                [
+                  "6",
+                  "Architectural Design"
+                ],
+                [
+                  "7",
+                  "Design and Implementation"
+                ]
+              ],
+              "caption": "The outline exactly as slide 2 numbers it."
+            },
+            {
+              "type": "note",
+              "title": "Two chapter numbers",
+              "source": "interpretation",
+              "text": "The outline numbers Chapter 6 twice, as Business Model and as Architectural Design, and it lists Chapter 5 System Modeling after Chapter 6 Business Model. It is copied as printed and not renumbered."
+            }
+          ]
+        },
+        {
+          "heading": "What software engineering is",
+          "define": "**Software engineering** is an engineering discipline that is concerned with all aspects of software production, from the early stages of system specification through to maintaining the system after it has gone into use.",
+          "explain": "Slide 6 splits the definition in two. **Engineering discipline** means using appropriate theories and methods to solve problems, bearing in mind organizational and financial constraints. **All aspects of software production** means not just the technical process of development, but also project management and the development of tools, methods and so on to support software production.",
+          "example": "A team that only writes code is doing programming. A team that also plans the budget, chooses a method, builds tools to support the work and keeps the system running after release is doing software engineering in the sense of this slide.",
+          "connect": "This is the base definition. The next section defines the thing being engineered, software itself."
+        },
+        {
+          "heading": "What is software, and generic versus bespoke products",
+          "define": "**Software** is computer programs and associated documentation. Software products may be developed for a particular customer or for a general market. A **generic** product is developed to be sold to a range of different customers. A **bespoke (custom)** product is developed for a single customer according to their specification.",
+          "explain": "Slide 7 shows the definition as a picture of a computer plus a stack of books: programs plus documentation. Slide 8 gives the two product kinds. Generic products are stand-alone systems marketed and sold to any customer who wishes to buy them, for example PC software such as graphics programs and project management tools, and software for specific markets such as appointments systems for dentists. Customized products are commissioned by a specific customer to meet their own needs, for example embedded control systems, air traffic control software and traffic monitoring systems.",
+          "example": "A graphics program sold in a shop is generic. The software of an air traffic control centre, written to that centre's requirements, is customized.",
+          "connect": "The difference matters most for who owns the specification, which is the next section.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Kind",
+                "Meaning",
+                "Examples on slide 8"
+              ],
+              "rows": [
+                [
+                  "Generic products",
+                  "Stand-alone systems marketed and sold to any customer who wishes to buy them.",
+                  "PC software such as graphics programs and project management tools; software for specific markets such as appointments systems for dentists."
+                ],
+                [
+                  "Customized products",
+                  "Software commissioned by a specific customer to meet their own needs.",
+                  "Embedded control systems, air traffic control software, traffic monitoring systems."
+                ]
+              ],
+              "caption": "Slides 7 and 8. Slide 7 calls the second kind bespoke (custom); slide 8 calls it customized."
+            }
+          ]
+        },
+        {
+          "heading": "Who owns the product specification",
+          "define": "The **specification** is the statement of what the software should do. For **generic products** it is owned by the software developer, and decisions on software change are made by the developer. For **customized products** it is owned by the customer for the software, and the customer makes the decisions on the software changes that are required.",
+          "explain": "Ownership decides who controls change. A developer of a generic product decides alone what to add or alter. In a customized product the developer builds what the customer's specification says and the customer approves changes.",
+          "example": "If a dentist's appointment package needs a new report, the developer who sells it to many dentists decides whether to add it. If a customer's own air traffic system needs a new report, the customer decides.",
+          "connect": "This follows from the two product kinds in the previous section and explains why requirements work is treated so carefully in the later chapters."
+        },
+        {
+          "heading": "Essential attributes of good software",
+          "define": "The slides name four essential attributes of good software: **maintainability**, **dependability and security**, **efficiency**, and **acceptability**.",
+          "explain": "Maintainability: software should be written so that it can evolve to meet the changing needs of customers. This is a critical attribute because software change is an inevitable requirement of a changing business environment. Dependability and security: dependability includes reliability, security and safety, and malicious users should not be able to access or damage the system. Efficiency: software should not make wasteful use of system resources such as memory and processor cycles, so efficiency includes responsiveness, processing time and memory utilisation. Acceptability: software must be acceptable to the type of users for which it is designed, which means it must be understandable, usable and compatible with other systems that they use.",
+          "example": "A system that is correct today but written so that nobody can change it fails the first attribute. A system that works but can be damaged by a malicious user fails the second.",
+          "connect": "Slide 34 later repeats the same idea in the FAQ: good software delivers the required functionality and performance and is maintainable, dependable and usable.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Product characteristic",
+                "Description"
+              ],
+              "rows": [
+                [
+                  "Maintainability",
+                  "Software should be written in such a way so that it can evolve to meet the changing needs of customers. This is a critical attribute because software change is an inevitable requirement of a changing business environment."
+                ],
+                [
+                  "Dependability and security",
+                  "Software dependability includes a range of characteristics including reliability, security and safety. Malicious users should not be able to access or damage the system."
+                ],
+                [
+                  "Efficiency",
+                  "Software should not make wasteful use of system resources such as memory and processor cycles. Efficiency therefore includes responsiveness, processing time, memory utilisation, etc."
+                ],
+                [
+                  "Acceptability",
+                  "Software must be acceptable to the type of users for which it is designed. This means that it must be understandable, usable and compatible with other systems that they use."
+                ]
+              ],
+              "caption": "Slides 10 and 11, in the professor's wording."
+            }
+          ]
+        },
+        {
+          "heading": "Software engineering diversity and application types",
+          "define": "**Software engineering diversity** is the fact that there are many different types of software system and no universal set of software techniques is applicable to all of them.",
+          "explain": "The methods and tools used depend on the type of application being developed, the requirements of the customer and the background of the development team. Slides 13 and 14 list six application types: stand-alone applications, interactive transaction-based applications, embedded control systems, entertainment systems, data collection systems, and systems of systems.",
+          "example": "An e-commerce web site is an interactive transaction-based application. The software inside an insulin pump is an embedded control system. A weather station that sends readings to another system is a data collection system.",
+          "connect": "Diversity is the reason the next section can only give principles that hold for every type, not one method for all.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Application type",
+                "Slide's description"
+              ],
+              "rows": [
+                [
+                  "Stand-alone applications",
+                  "Application systems that run on a local computer, such as a PC. They include all necessary functionality and do not need to be connected to a network."
+                ],
+                [
+                  "Interactive transaction-based applications",
+                  "Applications that execute on a remote computer and are accessed by users from their own PCs or terminals. These include web applications such as e-commerce applications."
+                ],
+                [
+                  "Embedded control systems",
+                  "Software control systems that control and manage hardware devices. Numerically, there are probably more embedded systems than any other type of system."
+                ],
+                [
+                  "Entertainment systems",
+                  "Systems that are primarily for personal use and which are intended to entertain the user."
+                ],
+                [
+                  "Data collection systems",
+                  "Systems that collect data from their environment using a set of sensors and send that data to other systems for processing."
+                ],
+                [
+                  "Systems of systems",
+                  "Systems that are composed of a number of other software systems. Some of these may be generic software products, such as an ERP system."
+                ]
+              ],
+              "caption": "Slides 13 and 14."
+            }
+          ]
+        },
+        {
+          "heading": "Software engineering fundamentals",
+          "define": "The **fundamentals** are the principles that apply to all types of software system, irrespective of the development techniques used.",
+          "explain": "Slide 15 gives four. Systems should be developed using a managed and understood development process, and different processes are used for different types of software. Dependability and performance are important for all types of system. Understanding and managing the software specification and requirements, what the software should do, are important. Where appropriate, you should reuse software that has already been developed rather than write new software.",
+          "example": "A game and a safety-critical controller use different processes, but both need a managed process, and both need their requirements understood.",
+          "connect": "This answers the diversity problem of the previous section: techniques differ, but these four principles do not.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": true,
+              "items": [
+                "Develop with a managed and understood development process.",
+                "Dependability and performance are important for all types of system.",
+                "Understand and manage the software specification and requirements.",
+                "Reuse software that already exists, where appropriate."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Software engineering ethics and professional responsibility",
+          "define": "**Software engineering ethics** is the idea that software engineering involves wider responsibilities than simply the application of technical skills.",
+          "explain": "Slide 17 says engineers must behave in an honest and ethically responsible way if they are to be respected as professionals, and that ethical behaviour is more than upholding the law: it involves following a set of principles that are morally correct. Slides 18 and 19 list four **issues of professional responsibility**. **Confidentiality**: respect the confidentiality of employers or clients whether or not a formal agreement has been signed. **Competence**: do not misrepresent your level of competence and do not knowingly accept work outside it. **Intellectual property rights**: know the local laws on patents, copyright and so on, and protect the intellectual property of employers and clients. **Computer misuse**: do not use technical skills to misuse other people's computers, which ranges from relatively trivial, such as game playing on an employer's machine, to extremely serious, such as dissemination of viruses.",
+          "example": "An engineer who copies a client's private data to a personal laptop breaks confidentiality even if no contract says so. An engineer who accepts a task in a field they do not know breaks the competence rule.",
+          "connect": "This is the second of the lecture's three topics. It stands apart from the technical sections that follow, which return to the software process.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Issue",
+                "What engineers should do"
+              ],
+              "rows": [
+                [
+                  "Confidentiality",
+                  "Normally respect the confidentiality of employers or clients, irrespective of whether or not a formal confidentiality agreement has been signed."
+                ],
+                [
+                  "Competence",
+                  "Not misrepresent their level of competence. Not knowingly accept work which is outwith their competence."
+                ],
+                [
+                  "Intellectual property rights",
+                  "Be aware of local laws governing the use of intellectual property such as patents and copyright, and ensure the intellectual property of employers and clients is protected."
+                ],
+                [
+                  "Computer misuse",
+                  "Not use technical skills to misuse other people's computers. Misuse ranges from trivial (game playing on an employer's machine) to extremely serious (dissemination of viruses)."
+                ]
+              ],
+              "caption": "Slides 18 and 19."
+            }
+          ]
+        },
+        {
+          "heading": "The four software process activities",
+          "define": "A **software process** is a set of activities whose goal is the development or evolution of software. The generic activities in all software processes are **software specification**, **software development**, **software validation** and **software evolution**.",
+          "explain": "Slide 20 defines each. Specification: customers and engineers define the software to be produced and the constraints on its operation. Development: the software is designed and programmed. Validation: the software is checked to ensure that it is what the customer requires. Evolution: the software is modified to reflect changing customer and market requirements. Slides 21, 24, 29 and 32 are divider slides that introduce each activity in turn: specification, design and implementation, validation, evolution.",
+          "example": "For a clinic system: specification is agreeing what the system must do, development is building it, validation is checking it against what the clinic wanted, and evolution is changing it when the clinic's rules change.",
+          "connect": "These four activities are the frame for the next four sections, which take them in order.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": true,
+              "items": [
+                "**Software specification:** customers and engineers define the software and the constraints on its operation.",
+                "**Software development:** the software is designed and programmed.",
+                "**Software validation:** the software is checked to ensure it is what the customer requires.",
+                "**Software evolution:** the software is modified to reflect changing customer and market requirements."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Software specification and the requirements engineering process",
+          "define": "**Software specification** is the process of establishing what services are required and the constraints on the system's operation and development.",
+          "explain": "Slide 22 lists the **requirements engineering process** with three activities: **requirements elicitation and analysis**, which asks what the system stakeholders require or expect from the system; **requirements specification**, which defines the requirements in detail; and **requirements validation**, which checks the validity of the requirements. Slide 23 draws the process as a diagram.",
+          "example": "In the diagram, elicitation and analysis produces system descriptions and feeds specification. Specification produces user and system requirements and feeds validation, and validation sends work back to specification. The system descriptions, the user and system requirements and validation all lead into the requirements document.",
+          "connect": "This is the first of the four activities. Chapter 4 of the course takes it up in full detail.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 23 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-05/fig-01.png\" alt=\"The requirements engineering process: requirements elicitation and analysis, requirements specification and requirements validation, with arrows between them, and system descriptions and user and system requirements both leading to the requirements document\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The requirements engineering process as slide 23 draws it. Elicitation and analysis leads to system descriptions and to requirements specification. Specification leads to validation and to user and system requirements. Return arrows run from specification back to elicitation and from validation back to specification. System descriptions, user and system requirements and validation all lead into the requirements document."
+            }
+          ]
+        },
+        {
+          "heading": "Software design and implementation",
+          "define": "**Software design and implementation** is the process of converting the system specification into an executable system. **Software design** designs a software structure that realises the specification. **Implementation** translates that structure into an executable program.",
+          "explain": "Slide 25 says the two activities are closely related and may be interleaved. Slide 27 lists four **design activities**: architectural design, database design, interface design, and component selection and design. Slide 28 adds that the software is implemented either by developing a program or programs or by configuring an application system, that programming is an individual activity with no standard process, and that **debugging** is the activity of finding program faults and correcting them.",
+          "example": "A banking program needs an overall structure (architectural design), tables for accounts (database design), the agreed contract between its parts (interface design) and a choice between reusing a library or writing a component (component selection and design).",
+          "connect": "Design takes the specification from the previous section as its input. Its output is what slide 26 shows, four specifications that implementation then turns into code.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 26 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-05/fig-02.png\" alt=\"A general model of the design process: platform information, requirements specification and data description feed the design activities architectural design, interface design, component design and database design, which produce system architecture, database specification, interface specification and component specification\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "A general model of the design process, slide 26. Three inputs, platform information, requirements specification and data description, feed four design activities, and the activities produce four outputs."
+            },
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Design activity",
+                "What it does (slide 27)"
+              ],
+              "rows": [
+                [
+                  "Architectural design",
+                  "Identifies the overall structure of the system, the principal components (subsystems or modules), their relationships and how they are distributed."
+                ],
+                [
+                  "Database design",
+                  "Designs the system data structures and how these are to be represented in a database."
+                ],
+                [
+                  "Interface design",
+                  "Defines the interfaces between system components."
+                ],
+                [
+                  "Component selection and design",
+                  "Searches for reusable components. If unavailable, designs how it will operate."
+                ]
+              ],
+              "caption": "Slide 27."
+            }
+          ]
+        },
+        {
+          "heading": "Software validation and the testing stages",
+          "define": "**Verification and validation (V & V)** is intended to show that a system conforms to its specification and meets the requirements of the system customer.",
+          "explain": "It involves checking and review processes and system testing. **System testing** involves executing the system with test cases that are derived from the specification of the real data to be processed. Testing is the most commonly used V & V activity (slide 30). Slide 31 gives three **testing stages**: **component testing**, where individual components are tested independently and may be functions or objects; **system testing**, which tests the system as a whole; and **customer testing (acceptance testing)**, which tests with customer data to check that the system meets the customer's needs.",
+          "example": "A function that adds two prices is tested alone first (component testing), then the whole shopping cart is tested (system testing), then the customer runs it with real orders (acceptance testing).",
+          "connect": "Validation checks the work of the design and implementation section against the specification from the specification section, which closes the loop between them.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": true,
+              "items": [
+                "**Component testing:** individual components are tested independently; components may be functions or objects.",
+                "**System testing:** testing of the system as a whole.",
+                "**Customer testing (acceptance testing):** testing with customer data to check that the system meets the customer's needs."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Software evolution",
+          "define": "**Software evolution** is changing the system in response to changing customer needs.",
+          "explain": "Slide 33 states that software change is inevitable and gives five reasons: new requirements emerge when the software is used, the business environment changes, errors must be repaired, new computers and equipment are added to the system, and the performance or reliability of the system may have to be improved.",
+          "example": "A shop adds a new payment method. The software must change, even though it was complete when delivered.",
+          "connect": "This explains why maintainability, the first essential attribute, is called critical.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": false,
+              "items": [
+                "New requirements emerge when the software is used.",
+                "The business environment changes.",
+                "Errors must be repaired.",
+                "New computers and equipment are added to the system.",
+                "The performance or reliability of the system may have to be improved."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Frequently asked questions about software engineering",
+          "define": "The **frequently asked questions** on slides 34 and 35 are the professor's summary of the lecture as nine question and answer pairs.",
+          "explain": "The answers repeat earlier sections: software, attributes of good software, the definition of software engineering, and the four fundamental activities. They add five new points: the difference from computer science, the difference from system engineering, the key challenges, the costs, and the best techniques.",
+          "example": "The answer on costs says roughly 60% of software costs are development costs and 40% are testing costs, and that for custom software, evolution costs often exceed development costs.",
+          "connect": "This section collects the whole lecture in one table before the case studies begin.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Question",
+                "Answer on the slides"
+              ],
+              "rows": [
+                [
+                  "What is software?",
+                  "Computer programs and associated documentation. Software products may be developed for a particular customer or may be developed for a general market."
+                ],
+                [
+                  "What are the attributes of good software?",
+                  "Good software should deliver the required functionality and performance to the user and should be maintainable, dependable and usable."
+                ],
+                [
+                  "What is software engineering?",
+                  "An engineering discipline that is concerned with all aspects of software production."
+                ],
+                [
+                  "What are the fundamental software engineering activities?",
+                  "Software specification, software development, software validation and software evolution."
+                ],
+                [
+                  "What is the difference between software engineering and computer science?",
+                  "Computer science focuses on theory and fundamentals; software engineering is concerned with the practicalities of developing and delivering useful software."
+                ],
+                [
+                  "What is the difference between software engineering and system engineering?",
+                  "System engineering is concerned with all aspects of computer-based systems development including hardware, software and process engineering. Software engineering is part of this more general process."
+                ],
+                [
+                  "What are the key challenges facing software engineering?",
+                  "Coping with increasing diversity, demands for reduced delivery times and developing trustworthy software."
+                ],
+                [
+                  "What are the costs of software engineering?",
+                  "Roughly 60% of software costs are development costs, 40% are testing costs. For custom software, evolution costs often exceed development costs."
+                ],
+                [
+                  "What are the best software engineering techniques and methods?",
+                  "While all software projects have to be professionally managed and developed, different techniques are appropriate for different types of system. For example, games should always be developed using a series of prototypes whereas safety critical control systems require a complete and analyzable specification to be developed. You can't, therefore, say that one method is better than another."
+                ]
+              ],
+              "caption": "Slides 34 and 35."
+            },
+            {
+              "type": "note",
+              "title": "What the 60 and 40 are a share of",
+              "source": "interpretation",
+              "text": "The slide does not say what the 60% development and 40% testing costs are a share of. The figures are given as printed."
+            }
+          ]
+        },
+        {
+          "heading": "The three case studies",
+          "define": "The lecture introduces three **case studies** that are used in later chapters: **a personal insulin pump**, **a mental health care patient management system (Mentcare)**, and **a wilderness weather station**.",
+          "explain": "Slide 37 gives each in one line. The insulin pump is an embedded system used by diabetics to maintain blood glucose control. Mentcare is a system used to maintain records of people receiving care for mental health problems. The weather station is a data collection system that collects data about weather conditions in remote areas.",
+          "example": "They are three different application types from the earlier list: an embedded control system, a medical information system, and a data collection system.",
+          "connect": "They carry the diversity point from earlier into concrete cases. The next three sections take them one at a time.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Case study",
+                "Kind of system (slide 37)"
+              ],
+              "rows": [
+                [
+                  "A personal insulin pump",
+                  "An embedded system in an insulin pump used by diabetics to maintain blood glucose control."
+                ],
+                [
+                  "A mental health care patient management system",
+                  "Mentcare: a system used to maintain records of people receiving care for mental health problems."
+                ],
+                [
+                  "A wilderness weather station",
+                  "A data collection system that collects data about weather conditions in remote areas."
+                ]
+              ],
+              "caption": "Slide 37."
+            }
+          ]
+        },
+        {
+          "heading": "Case study: the insulin pump control system",
+          "define": "The **insulin pump control system** collects data from a blood sugar sensor and calculates the amount of insulin required to be injected.",
+          "explain": "Slide 38 gives its rules. The calculation is based on the rate of change of blood sugar levels. The system sends signals to a micro-pump to deliver the correct dose of insulin. It is a **safety-critical system**, because low blood sugars can lead to brain malfunctioning, coma and death, and high blood sugar levels have long-term consequences such as eye and kidney damage. Slide 39 shows the hardware architecture.",
+          "example": "In the diagram on slide 39 the needle assembly connects into the pump, and the sensor and the clock feed the controller. The controller sends to the pump, the alarm and the two displays. The top band of the frame is the insulin reservoir and the bottom band is the power supply.",
+          "connect": "This is the system on which dependability from the attributes section matters most, because a wrong dose harms a person.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 39 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-05/fig-03.png\" alt=\"Insulin pump hardware architecture: a sensor, needle assembly, pump, clock, controller, alarm and two displays inside a frame that has an insulin reservoir at the top and a power supply at the bottom\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The insulin pump hardware architecture, slide 39. The needle assembly points to the pump, the sensor and the clock point to the controller, and the controller points to the pump, the alarm, Display1 and Display2. The insulin reservoir is the top band of the frame and the power supply the bottom band."
+            }
+          ]
+        },
+        {
+          "heading": "Case study: Mentcare",
+          "define": "**Mentcare** is a patient information system to support mental health care. It is a medical information system that maintains information about patients suffering from mental health problems and the treatments that they have received.",
+          "explain": "Slide 40 adds two facts. Most mental health patients do not require dedicated hospital treatment but need to attend specialist clinics regularly, where they can meet a doctor who has detailed knowledge of their problems. To make it easier for patients to attend, these clinics are not just run in hospitals: they may also be held in local medical practices or community centres.",
+          "example": "A patient visits a clinic held in a community centre. The system must therefore keep their record available outside the hospital as well.",
+          "connect": "Mentcare returns in the requirements chapters as the example for stakeholders, use cases and requirement statements."
+        },
+        {
+          "heading": "Case study: the wilderness weather station",
+          "define": "The **wilderness weather station** case is a government plan to deploy several hundred weather stations in remote areas of a country with large areas of wilderness.",
+          "explain": "Slide 41 says the stations collect data from a set of instruments that measure temperature and pressure, sunshine, rainfall, wind speed and wind direction. Each station includes instruments that measure wind speed and direction, ground and air temperatures, barometric pressure and the rainfall over a 24-hour period. Each instrument is controlled by a software system that takes parameter readings periodically and manages the data collected from the instruments.",
+          "example": "One instrument reads the air temperature at regular intervals and stores the readings for the station to send on.",
+          "connect": "It is the data collection system from the application types list, and it completes the set of three cases."
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Software engineering",
+          "definition": "An engineering discipline concerned with all aspects of software production, from system specification to maintaining the system after it is in use."
+        },
+        {
+          "term": "Software",
+          "definition": "Computer programs and associated documentation."
+        },
+        {
+          "term": "Generic product",
+          "definition": "A stand-alone system developed to be sold to a range of different customers; its specification is owned by the developer."
+        },
+        {
+          "term": "Bespoke (customized) product",
+          "definition": "Software developed for a single customer according to their specification; the customer owns the specification."
+        },
+        {
+          "term": "Maintainability",
+          "definition": "The attribute that software can evolve to meet the changing needs of customers."
+        },
+        {
+          "term": "Dependability",
+          "definition": "A range of characteristics including reliability, security and safety."
+        },
+        {
+          "term": "Embedded control system",
+          "definition": "A software control system that controls and manages hardware devices."
+        },
+        {
+          "term": "System of systems",
+          "definition": "A system composed of a number of other software systems, some of which may be generic products such as an ERP system."
+        },
+        {
+          "term": "Software process",
+          "definition": "A set of activities whose goal is the development or evolution of software."
+        },
+        {
+          "term": "Software specification",
+          "definition": "The process of establishing what services are required and the constraints on the system's operation and development."
+        },
+        {
+          "term": "Verification and validation (V & V)",
+          "definition": "Showing that a system conforms to its specification and meets the requirements of the system customer."
+        },
+        {
+          "term": "Component testing",
+          "definition": "Testing of individual components independently; components may be functions or objects."
+        },
+        {
+          "term": "Acceptance testing",
+          "definition": "Testing with customer data to check that the system meets the customer's needs; also called customer testing."
+        },
+        {
+          "term": "Debugging",
+          "definition": "The activity of finding program faults and correcting them."
+        },
+        {
+          "term": "Safety-critical system",
+          "definition": "A system whose failure can cause serious harm; the insulin pump is the lecture's example."
+        }
+      ],
+      "oral": [
+        {
+          "concept": "What is software engineering?",
+          "answer": "Software engineering is an engineering discipline that is concerned with all aspects of software production, from the early stages of system specification through to maintaining the system after it has gone into use. It uses appropriate theories and methods to solve problems while bearing in mind organizational and financial constraints. It is not only the technical process of development, but also project management and the development of tools and methods that support production."
+        },
+        {
+          "concept": "What is the difference between generic and customized software products?",
+          "answer": "Generic products are stand-alone systems sold to any customer who wishes to buy them, and the developer owns the specification and decides on changes. Customized products are commissioned by a specific customer to meet their own needs, and the customer owns the specification and decides on changes. PC graphics programs are generic, and air traffic control software is customized."
+        },
+        {
+          "concept": "What are the essential attributes of good software?",
+          "answer": "There are four: maintainability, dependability and security, efficiency, and acceptability. Maintainability means the software can evolve to meet changing needs, which is critical because change is inevitable. Dependability includes reliability, security and safety, efficiency means no wasteful use of memory and processor cycles, and acceptability means it is understandable, usable and compatible with the systems users already use."
+        },
+        {
+          "concept": "What are the four fundamental software process activities?",
+          "answer": "They are software specification, software development, software validation and software evolution. Specification defines the software and its constraints, development designs and programs it, validation checks it is what the customer requires, and evolution modifies it as customer and market requirements change."
+        },
+        {
+          "concept": "What are the professional responsibility issues in software engineering ethics?",
+          "answer": "The slides give four: confidentiality, competence, intellectual property rights and computer misuse. Engineers should respect confidentiality even without a signed agreement, should not accept work outside their competence, should protect the intellectual property of employers and clients, and should not misuse other people's computers, from trivial game playing to spreading viruses."
+        },
+        {
+          "concept": "What are the testing stages?",
+          "answer": "There are three. Component testing tests individual components independently, system testing tests the system as a whole, and customer or acceptance testing uses customer data to check that the system meets the customer's needs."
+        }
+      ],
+      "professorQuestions": [],      "recap": [
+        "Software engineering covers all aspects of software production, from specification to maintenance after use.",
+        "Software is programs plus documentation. Generic products are owned by the developer, customized products by the customer.",
+        "The four essential attributes are maintainability, dependability and security, efficiency and acceptability.",
+        "There is no universal technique. Six application types exist, but four fundamentals apply to all.",
+        "Four ethical issues: confidentiality, competence, intellectual property rights, computer misuse.",
+        "The four process activities are specification, development (design and implementation), validation and evolution.",
+        "Testing stages: component, system, customer (acceptance).",
+        "The case studies are the insulin pump (embedded, safety-critical), Mentcare (patient information) and the wilderness weather station (data collection)."
+      ]
+    },
+    /* ================================================================ 2 */
+    {
+      "title": "Software Processes",
+      "summary": "The software process, process models, the waterfall and V-models, incremental development and delivery, prototyping, reuse-oriented development, and the Rational Unified Process.",
+      "bigPicture": "This lecture is about how software development is organised into a process. It defines the software process, names the process models, and then takes them one at a time: the waterfall model and its V-model view of testing, incremental development and delivery, prototyping, and reuse-oriented development. It ends with the Rational Unified Process, a modern process that combines aspects of the earlier models. It matters because the choice of process decides how change, risk, documentation and customer feedback are handled in a real project.",
+      "sections": [
+        {
+          "heading": "Topics covered and the software process",
+          "define": "The **software process** is a structured set of activities required to develop a software system.",
+          "explain": "Slide 4 lists four activities: **specification**, defining what the system should do; **design and implementation**, defining the organization of the system and implementing it; **validation**, checking that it does what the customer wants; and **evolution**, changing the system in response to changing customer needs. Slide 3 lists the topics of the lecture: the waterfall, incremental development, prototyping and reuse-oriented models, and the Rational Unified Process as an example of a modern software process.",
+          "example": "For a library system: specification says what loans and fines the system handles, design and implementation build it, validation checks it against the librarian's needs, and evolution adds a new rule next year.",
+          "connect": "These four activities are the same four from Lecture 1. This lecture shows different ways to arrange them in time.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": false,
+              "items": [
+                "**Specification:** defining what the system should do.",
+                "**Design and implementation:** defining the organization of the system and implementing the system.",
+                "**Validation:** checking that it does what the customer wants.",
+                "**Evolution:** changing the system in response to changing customer needs."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Software process models",
+          "define": "A **software process model**, sometimes called a Software Development Life Cycle or SDLC model, is an abstract representation of a process.",
+          "explain": "Slide 6 says a model presents a description of a process from some particular perspective. Slide 7 draws the most familiar process models as a diagram around the words Process models: the classical phase model (waterfall model), the iterative phase model (life cycle), the V model, the incremental model, prototyping (evolutionary SE), and the spiral model.",
+          "example": "A waterfall model describes a process as a sequence of phases. An incremental model describes the same work as a series of versions. Both describe the same activities from different perspectives.",
+          "connect": "This is the map of the lecture. The next sections take the models in the order the slides do.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 7 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-06/fig-01.png\" alt=\"Process models drawn as a mind map: classical phase model (waterfall model), iterative phase model (life cycle), V model, incremental model, prototyping (evolutionary SE) and spiral model around the words Process models\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 7. The six process models the slide names."
+            }
+          ]
+        },
+        {
+          "heading": "The waterfall model",
+          "define": "The **waterfall model** has separate and distinct phases of specification and development.",
+          "explain": "Slide 10 lists five identified phases: requirements analysis and definition, system and software design, implementation and unit testing, integration and system testing, and operation and maintenance. In principle, a phase has to be complete before moving onto the next phase.",
+          "example": "A team finishes the full requirements document before any design starts, and finishes the full design before any code is written.",
+          "connect": "This is the first model and the base for the V-model and the problems in the next sections.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 9 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-06/fig-02.png\" alt=\"The waterfall model: requirements definition, system and software design, implementation and unit testing, integration and system testing, and operation and maintenance in a descending cascade with return lines to earlier phases\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The waterfall model, slide 9. The five phases step down from requirements definition to operation and maintenance. Lines from the bottom of the diagram run back up into the earlier phases."
+            },
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": true,
+              "items": [
+                "Requirements analysis and definition",
+                "System and software design",
+                "Implementation and unit testing",
+                "Integration and system testing",
+                "Operation and maintenance"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Waterfall model problems and applicability",
+          "define": "The main **waterfall problem** is the difficulty of accommodating change after the process is underway.",
+          "explain": "Slide 11 explains that the inflexible partitioning of the project into distinct stages makes it difficult to respond to changing customer requirements. Therefore the model is only appropriate when the requirements are well-understood and changes will be fairly limited during the design process. Slide 12 says the model is mostly used for embedded systems where the software has to interface with hardware systems, critical systems where there is a need for extensive safety and security analysis of the software specification and design, and large systems engineering projects where a system is developed at several sites.",
+          "example": "If the customer changes a requirement after implementation has started, the waterfall process has to return to a phase it has already closed.",
+          "connect": "The problem is the reason the incremental model in a later section exists.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Applicable to (slide 12)",
+                "Reason given"
+              ],
+              "rows": [
+                [
+                  "Embedded systems",
+                  "The software has to interface with hardware systems."
+                ],
+                [
+                  "Critical systems",
+                  "There is a need for extensive safety and security analysis of the software specification and design."
+                ],
+                [
+                  "Large systems engineering projects",
+                  "A system is developed at several sites."
+                ]
+              ],
+              "caption": "Slide 12."
+            }
+          ]
+        },
+        {
+          "heading": "The V-model",
+          "define": "The **V-model** shows the software validation activities that correspond to each stage of the waterfall process model.",
+          "explain": "Slide 14 says that when a waterfall process is used, for example for critical systems development, testing is driven by a set of test plans. An independent team of testers works from these test plans, which have been developed from the system specification and design.",
+          "example": "The acceptance test plan comes from the requirements specification, the system integration test plan from the system specification, and the sub-system integration test plan from the system design.",
+          "connect": "This extends the waterfall model of the earlier section with the testing that matches each of its stages.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 14 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-06/fig-03.png\" alt=\"The V-model: requirements specification, system specification, system design and detailed design across the top, with acceptance test plan, system integration test plan and sub-system integration test plan below, then module and unit code and test, sub-system integration test, system integration test, acceptance test and service\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The V-model, slide 14. The top row runs requirements specification, system specification, system design, detailed design. Each of the first three points down to a test plan: acceptance, system integration and sub-system integration. Detailed design leads to module and unit code and test, and the bottom row runs back through sub-system integration test, system integration test and acceptance test to service."
+            }
+          ]
+        },
+        {
+          "heading": "Incremental development",
+          "define": "**Incremental development** interleaves specification, development and validation. The system is developed as a series of versions (increments), with each version adding functionality to the previous version.",
+          "explain": "Slides 16 and 17 state this. The diagram on slide 16 starts from an outline description. The concurrent activities specification, development and validation produce an initial version, intermediate versions and a final version.",
+          "example": "The first version of an e-shop shows products. The next adds the cart. The next adds payment. Each is specified, built and validated in turn.",
+          "connect": "This answers the waterfall problem: change is accepted because work is divided into increments.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 16 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-06/fig-04.png\" alt=\"Incremental development: an outline description leads to the concurrent activities specification, development and validation, which produce an initial version, intermediate versions and a final version\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Incremental development, slide 16. The outline description enters the box of concurrent activities (specification, development and validation, linked by two-way arrows) and the box of versions shows the initial version, intermediate versions and final version."
+            },
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Benefits (slide 18)",
+                "Problems (slide 19)"
+              ],
+              "rows": [
+                [
+                  "The cost of accommodating changing customer requirements is reduced. The amount of analysis and documentation that has to be redone is much less than with the waterfall model.",
+                  "The process is not visible. Managers need regular deliverables to measure progress. If systems are developed quickly, it is not cost-effective to produce documents that reflect every version of the system."
+                ],
+                [
+                  "It is easier to get customer feedback on the development work that has been done. Customers can comment on demonstrations of the software and see how much has been implemented.",
+                  "System structure tends to degrade as new increments are added. Unless time and money is spent on refactoring, regular change tends to corrupt its structure, and further changes become increasingly difficult and costly."
+                ],
+                [
+                  "More rapid delivery and deployment of useful software to the customer is possible. Customers can use and gain value from the software earlier than with a waterfall process.",
+                  ""
+                ]
+              ],
+              "caption": "Slides 18 and 19. The third row has a benefit and no matching problem; the slides list two problems and three benefits."
+            }
+          ]
+        },
+        {
+          "heading": "Incremental delivery",
+          "define": "**Incremental delivery** breaks development and delivery down into increments, rather than delivering the system as a single delivery, with each increment delivering part of the required functionality.",
+          "explain": "Slide 20 adds that user requirements are prioritised and the highest priority requirements are included in early increments. Slide 21 separates two terms. **Incremental development** develops the system in increments and evaluates each increment before proceeding to the next; it is the normal approach used in agile methods, with evaluation done by a user or customer proxy. **Incremental delivery** deploys an increment for use by end-users, which gives a more realistic evaluation about practical use of software. Slide 23 lists three advantages: early increments act as a prototype to help elicit requirements for later increments, there is a lower risk of overall project failure, and the highest priority system services tend to receive the most testing.",
+          "example": "A tax system delivers first the part that handles income, since it has the highest priority. Users work with it while the next increments are built.",
+          "connect": "This builds on the previous section by moving from developing in increments to putting each increment in front of real users.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 22 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-06/fig-05.png\" alt=\"Incremental delivery: define outline requirements, assign requirements to increments, design system architecture, develop system increment, validate increment, integrate increment, validate system, deploy increment, with system incomplete and system complete decisions leading back or to the final system\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Incremental delivery, slide 22. The top row runs define outline requirements, assign requirements to increments, design system architecture, develop system increment. The bottom row runs validate increment, integrate increment, validate system, deploy increment. After deploy increment, system incomplete goes back to develop system increment and system complete leads to the final system."
+            }
+          ]
+        },
+        {
+          "heading": "Software prototyping",
+          "define": "A **prototype** is an initial version of a system used to demonstrate concepts and try out design options.",
+          "explain": "Slide 25 says a prototype can be used in the requirements engineering process to help with requirements elicitation and validation, and in design processes to explore options and develop a UI design. Slide 26 separates two kinds: **evolutionary prototyping**, where an initial prototype is produced and refined through a number of stages to the final system, and **throw-away prototyping**, a prototype that is usually a practical implementation of the system, produced to help discover requirements problems and then discarded, after which the system is developed using some other development process.",
+          "example": "A screen mock-up of a booking form that the customer reviews and the team then discards is a throw-away prototype.",
+          "connect": "Prototyping gives the requirements work in the earlier sections a way to be checked before the final system is built."
+        },
+        {
+          "heading": "Evolutionary and throw-away prototyping: objectives and process",
+          "define": "The **objective of evolutionary prototyping** is to deliver a working system to end-users, starting with the requirements which are best understood. The **objective of throw-away prototyping** is to validate or derive the system requirements, starting with the requirements which are poorly understood.",
+          "explain": "Slide 27 draws the evolutionary process: develop an abstract specification, build the prototype system, use the prototype system, and ask whether the system is adequate. If not (N), the process returns to building the prototype. If yes, the system is delivered. Slide 29 gives four reasons to discard throw-away prototypes, because they are not a good basis for a production system: it may be impossible to tune the system to meet non-functional requirements, prototypes are normally undocumented, the structure is usually degraded through rapid change, and the prototype will probably not meet normal organizational quality standards.",
+          "example": "A prototype built quickly for a demo may be too slow for real data, and cannot be tuned. Rewriting it is cheaper than repairing it.",
+          "connect": "This explains why the two kinds differ in which requirements they begin with.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 27 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-06/fig-06.png\" alt=\"Evolutionary prototyping flow: develop abstract specification, build prototype system, use prototype system, then a System adequate decision with N returning to build prototype system and YES leading to deliver system\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Evolutionary prototyping, slide 27. N from System adequate goes back to Build prototype system. YES goes to Deliver system."
+            },
+            {
+              "type": "p",
+              "source": "lecture",
+              "text": "The benefits of prototyping, from slide 30:"
+            },
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": false,
+              "items": [
+                "Improved system usability.",
+                "A closer match to users' real needs.",
+                "Improved design quality.",
+                "Improved maintainability.",
+                "Reduced development effort."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "The reuse-oriented model",
+          "define": "The **reuse-oriented model** is based on software reuse, where systems are integrated from existing components or COTS (Commercial-off-the-shelf) systems.",
+          "explain": "Slide 34 lists advantages: it reduces the amount of software to be developed and so reduces cost and risks, and gives faster delivery and deployment of the system. It also lists disadvantages: requirements compromises are inevitable, so the system may not meet the real needs of users, and there is a loss of control over the evolution of reused system elements.",
+          "example": "A team builds a shop by configuring an existing application system and adding a few components of its own instead of writing everything.",
+          "connect": "This model reuses what the specification work of earlier models produced, and its disadvantages are the price of that saving.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 33 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-06/fig-07.png\" alt=\"Reuse-oriented software engineering: requirements specification, software discovery and software evaluation, requirements refinement, then configure application system, adapt components or develop new components, leading to integrate system\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Reuse-oriented software engineering, slide 33. Requirements specification leads to software discovery and software evaluation, then requirements refinement. If an application system is available it is configured. If components are available they are adapted, otherwise new components are developed. Everything leads to integrate system."
+            }
+          ]
+        },
+        {
+          "heading": "The Rational Unified Process: overview and perspectives",
+          "define": "The **Rational Unified Process (RUP)** is a modern generic process that brings together aspects of the three generic process models discussed previously.",
+          "explain": "Slide 36 says it is normally described from three perspectives: a **dynamic perspective** that shows phases over time, a **static perspective** that shows process activities, and a **practice perspective** that suggests good practice.",
+          "example": "The dynamic perspective answers when the work happens, the static one what the work is, and the practice perspective how it should be done well.",
+          "connect": "RUP draws on the waterfall, incremental and reuse models of the earlier sections.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Perspective",
+                "What it shows"
+              ],
+              "rows": [
+                [
+                  "Dynamic",
+                  "Phases over time."
+                ],
+                [
+                  "Static",
+                  "Process activities."
+                ],
+                [
+                  "Practice",
+                  "Good practice."
+                ]
+              ],
+              "caption": "Slide 36."
+            }
+          ]
+        },
+        {
+          "heading": "RUP phases and iteration",
+          "define": "The RUP has four phases, **Inception**, **Elaboration**, **Construction** and **Transition**. Iteration is supported in two ways: **in-phase iteration** and **cross-phase iteration**.",
+          "explain": "Slide 39 says each phase may be enacted in an iterative way with the results developed incrementally (in-phase iteration), and the whole set of phases may also be enacted incrementally (cross-phase iteration). Slide 37 shows the RUP phase model with core process workflows and core supporting workflows over the four phases and their iterations.",
+          "example": "Construction may run through several iterations before the project moves to Transition, and the whole four-phase cycle may be repeated incrementally.",
+          "connect": "This is the dynamic perspective from the previous section drawn in full.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 37 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-06/fig-08.png\" alt=\"The RUP phase model: phases inception, elaboration, construction and transition across the top; core process workflows business modeling, requirements, analysis and design, implementation, test and deployment; core supporting workflows configuration and change management, project management and environment; iterations initial, elab 1, elab 2, const 1, const 2, const N, tran 1 and tran 2\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The RUP phase model, slide 37. The coloured shapes show how much effort each workflow takes in each phase. Iterations run along the bottom: Initial, Elab #1, Elab #2, Const #1, Const #2, Const #N, Tran #1, Tran #2."
+            },
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 38 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-06/fig-09.png\" alt=\"Phase iteration over the four RUP phases: inception, elaboration, construction and transition, each with a loop, under a long arrow labelled phase iteration\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 38. A long arrow labelled Phase Iteration runs over the four phases. Each phase has a loop, and construction is drawn widest."
+            }
+          ]
+        },
+        {
+          "heading": "RUP phases in detail",
+          "define": "Each RUP phase has a goal. **Inception** establishes the business case for the system. **Elaboration** develops an understanding of the problem domain and the system architecture. **Construction** is system design, programming and testing. **Transition** moves the system from the development community to the user community and makes it work in a real environment.",
+          "explain": "Slide 40, Inception: establish the business case, identify all external entities (people and systems) that will interact with the system, and assess the contribution that the system makes to the business. If the contribution is minor, the project may be cancelled after this phase. Slide 41, Elaboration: on completion you should have a requirements model for the system, which may be a set of UML use cases, an architectural description, and a development plan for the software. Slide 42, Construction: on completion you should have a working software system and associated documentation that is ready for delivery to users. Transition is the final phase of the RUP.",
+          "example": "A project whose business case shows little benefit can end after Inception, before any real money is spent on construction.",
+          "connect": "This is the detailed content of the four phases shown in the previous section.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Phase",
+                "Goal and result on completion"
+              ],
+              "rows": [
+                [
+                  "Inception",
+                  "Establish the business case; identify all external entities; assess the contribution to the business. If minor, the project may be cancelled."
+                ],
+                [
+                  "Elaboration",
+                  "Understand the problem domain and the system architecture. Result: a requirements model, an architectural description and a development plan."
+                ],
+                [
+                  "Construction",
+                  "System design, programming and testing. Result: a working software system and documentation ready for delivery."
+                ],
+                [
+                  "Transition",
+                  "Moving the system from the development community to the user community and making it work in a real environment."
+                ]
+              ],
+              "caption": "Slides 40 to 42."
+            }
+          ]
+        },
+        {
+          "heading": "RUP static perspective: workflows",
+          "define": "The **static perspective** of the RUP shows process activities, which the RUP calls **workflows**.",
+          "explain": "Slides 44 and 45 list nine. Business modelling uses business use cases. Requirements identifies actors and develops use cases. Analysis and design creates and documents a design model. Implementation implements the components. Testing is iterative and carried out in conjunction with implementation. Deployment creates a product release, distributes it and installs it. Configuration and change management, project management, and environment are supporting workflows.",
+          "example": "In one iteration of Construction the team may do analysis and design, implementation and testing together.",
+          "connect": "These workflows are the horizontal rows of the phase model in the earlier section.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Workflow",
+                "Description"
+              ],
+              "rows": [
+                [
+                  "Business modelling",
+                  "The business processes are modelled using business use cases."
+                ],
+                [
+                  "Requirements",
+                  "Actors who interact with the system are identified and use cases are developed to model the system requirements."
+                ],
+                [
+                  "Analysis and design",
+                  "A design model is created and documented."
+                ],
+                [
+                  "Implementation",
+                  "The components in the system are implemented."
+                ],
+                [
+                  "Testing",
+                  "Testing is an iterative process that is carried out in conjunction with implementation."
+                ],
+                [
+                  "Deployment",
+                  "A product release is created, distributed to users and installed in their workplace."
+                ],
+                [
+                  "Configuration and change management",
+                  "This supporting workflow managed changes to the system."
+                ],
+                [
+                  "Project management",
+                  "This supporting workflow manages the system development."
+                ],
+                [
+                  "Environment",
+                  "This workflow is concerned with making appropriate software tools available to the software development team."
+                ]
+              ],
+              "caption": "Slides 44 and 45. Slide 45 says managed in the past tense."
+            }
+          ]
+        },
+        {
+          "heading": "RUP practice perspective: good practice",
+          "define": "The **practice perspective** of the RUP suggests good practice.",
+          "explain": "Slide 47 lists six: develop software iteratively, manage requirements, use component-based architectures, visually model software, verify software quality, and control changes to software.",
+          "example": "Using a component-based architecture is the practice that matches the reuse-oriented model, and controlling changes matches the configuration and change management workflow.",
+          "connect": "It is the third perspective from the RUP overview and closes the lecture.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": true,
+              "items": [
+                "Develop software iteratively",
+                "Manage requirements",
+                "Use component-based architectures",
+                "Visually model software",
+                "Verify software quality",
+                "Control changes to software"
+              ]
+            }
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Software process",
+          "definition": "A structured set of activities required to develop a software system."
+        },
+        {
+          "term": "Software process model (SDLC)",
+          "definition": "An abstract representation of a process, presented from some particular perspective."
+        },
+        {
+          "term": "Waterfall model",
+          "definition": "A process with separate and distinct phases of specification and development, where a phase has to be complete before the next begins."
+        },
+        {
+          "term": "V-model",
+          "definition": "A model showing the software validation activities that correspond to each stage of the waterfall process."
+        },
+        {
+          "term": "Incremental development",
+          "definition": "Specification, development and validation are interleaved, and the system is developed as a series of versions."
+        },
+        {
+          "term": "Incremental delivery",
+          "definition": "Deploying each increment for use by end-users, with the highest priority requirements in the early increments."
+        },
+        {
+          "term": "Prototype",
+          "definition": "An initial version of a system used to demonstrate concepts and try out design options."
+        },
+        {
+          "term": "Evolutionary prototyping",
+          "definition": "A prototype produced and refined through a number of stages to the final system."
+        },
+        {
+          "term": "Throw-away prototyping",
+          "definition": "A prototype produced to discover requirements problems, then discarded."
+        },
+        {
+          "term": "COTS",
+          "definition": "Commercial-off-the-shelf systems that are integrated into a system in reuse-oriented development."
+        },
+        {
+          "term": "Rational Unified Process (RUP)",
+          "definition": "A modern generic process that brings together aspects of the three generic process models and is described from three perspectives."
+        },
+        {
+          "term": "Inception",
+          "definition": "The RUP phase that establishes the business case for the system."
+        },
+        {
+          "term": "Elaboration",
+          "definition": "The RUP phase that develops an understanding of the problem domain and the system architecture."
+        },
+        {
+          "term": "Construction",
+          "definition": "The RUP phase of system design, programming and testing."
+        },
+        {
+          "term": "Transition",
+          "definition": "The RUP phase that moves the system from the development community to the user community."
+        },
+        {
+          "term": "In-phase and cross-phase iteration",
+          "definition": "Iterating inside each phase, and enacting the whole set of phases incrementally."
+        }
+      ],
+      "oral": [
+        {
+          "concept": "What is the waterfall model, and what is its main problem?",
+          "answer": "The waterfall model has separate and distinct phases of specification and development: requirements analysis and definition, system and software design, implementation and unit testing, integration and system testing, and operation and maintenance. In principle a phase has to be complete before the next one starts. Its problem is that it is difficult to accommodate change after the process is underway, so it suits only well-understood requirements with limited change."
+        },
+        {
+          "concept": "What is incremental development, and what are its benefits and problems?",
+          "answer": "In incremental development, specification, development and validation are interleaved and the system is developed as a series of versions, each adding functionality. The benefits are a lower cost of changing requirements, easier customer feedback and more rapid delivery of useful software. The problems are that the process is not visible and that the system structure tends to degrade as increments are added."
+        },
+        {
+          "concept": "What is the difference between evolutionary and throw-away prototyping?",
+          "answer": "Evolutionary prototyping refines an initial prototype through stages into the final system, so it starts with the requirements which are best understood. Throw-away prototyping builds a prototype to validate or derive the requirements, starts with the requirements which are poorly understood, and then discards it, because it is not a good basis for a production system."
+        },
+        {
+          "concept": "What is the reuse-oriented model?",
+          "answer": "The reuse-oriented model integrates systems from existing components or COTS systems. Its advantages are less software to develop, lower cost and risk, and faster delivery. Its disadvantages are that requirements compromises are inevitable, so the system may not meet the real needs of users, and that control over the evolution of the reused elements is lost."
+        },
+        {
+          "concept": "What are the four phases of the RUP?",
+          "answer": "Inception establishes the business case, Elaboration develops an understanding of the problem domain and the architecture, Construction covers system design, programming and testing, and Transition moves the system to the user community. The phases are shown over time in the dynamic perspective, and each may iterate, which is in-phase iteration."
+        },
+        {
+          "concept": "What are the three perspectives of the RUP?",
+          "answer": "The dynamic perspective shows the phases over time. The static perspective shows the process activities, which are the workflows such as requirements, analysis and design, implementation and testing. The practice perspective suggests good practice, for example developing software iteratively and controlling changes to software."
+        }
+      ],
+      "professorQuestions": [],      "recap": [
+        "The software process is specification, design and implementation, validation and evolution.",
+        "A process model is an abstract representation of a process from one perspective.",
+        "Waterfall: separate phases, each complete before the next. It fits well-understood requirements and critical or large systems, and the V-model adds matching test plans.",
+        "Incremental development interleaves specification, development and validation. It reduces the cost of change but hides progress and degrades structure.",
+        "Incremental delivery puts each increment in users' hands, with the highest priority first.",
+        "Prototypes: evolutionary ones become the system, throw-away ones are discarded after they clarify requirements.",
+        "Reuse-oriented development integrates existing components or COTS, saving cost but compromising requirements and control.",
+        "RUP: four phases (Inception, Elaboration, Construction, Transition), nine workflows, six good practices, with in-phase and cross-phase iteration."
+      ]
+    },
+    /* ================================================================ 3 */
+    {
+      "title": "Agile Software Development",
+      "summary": "Rapid software development, plan-driven versus agile, the agile manifesto and principles, Extreme Programming with user stories, refactoring, test-first development and pair programming, and Scrum.",
+      "bigPicture": "This lecture is about agile software development, the family of methods that emerged in the late 1990s to reduce the delivery time of working software. You will learn how agile differs from plan-driven development, what the agile manifesto and principles say, how Extreme Programming (XP) works with user stories and its key practices, and how Scrum manages iterative development. It matters because agile methods are built on the incremental ideas of the previous lecture and they change how requirements, testing and project management are done.",
+      "sections": [
+        {
+          "heading": "Topics covered and rapid software development",
+          "define": "**Rapid software development** is the demand that rapid development and delivery is now often the most important requirement for software systems.",
+          "explain": "Slide 3 lists three topics: agile methods, agile development techniques and agile project management. Slide 4 says agile development methods emerged in the late 1990s and their aim was to radically reduce the delivery time for working software systems.",
+          "example": "A company that needs a working version of its system in weeks, not years, has a rapid development requirement.",
+          "connect": "This lecture picks up from the incremental development of the previous lecture and applies it as a whole method."
+        },
+        {
+          "heading": "Agile development",
+          "define": "**Agile development** interleaves program specification, design and implementation. The system is developed as a series of versions or increments, with stakeholders involved in version specification and evaluation.",
+          "explain": "Slide 5 adds two aims: deliver working software quickly, and keep documentation minimal, with the focus on working code.",
+          "example": "A team releases a small working version, shows it to the stakeholders, and writes the next version from their feedback instead of writing a long document first.",
+          "connect": "This is the first definition. The next section compares it with the approach it was a reaction to."
+        },
+        {
+          "heading": "Plan-driven and agile development",
+          "define": "**Plan-driven development** is an approach to software engineering based around separate development stages with the outputs to be produced at each of these stages planned in advance. In plan-driven development iteration occurs within activities. In **agile development** specification, design, implementation and testing are interleaved, and iteration occurs across activities.",
+          "explain": "Slide 6 draws the difference. In plan-driven development, requirements engineering leads to requirements specification and then to design and implementation, and requirements change requests flow back to requirements engineering. In agile development, requirements engineering and design and implementation are drawn as two activities linked in both directions.",
+          "example": "If a requirement changes in a plan-driven project, a change request goes back to requirements engineering. In an agile project the change is absorbed in the next increment of design and implementation.",
+          "connect": "This is the central contrast of the lecture and the basis of the agile manifesto in the next section.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 6 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-07/fig-01.png\" alt=\"Plan-based development: requirements engineering, requirements specification and design and implementation in a line with requirements change requests returning to requirements engineering; agile development: requirements engineering and design and implementation linked by curved arrows in both directions\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 6. Top: plan-based development, with a loop on requirements engineering, a loop on design and implementation and an arrow labelled requirements change requests returning to requirements engineering. Bottom: agile development, with requirements engineering and design and implementation joined by curved arrows in both directions."
+            },
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Plan-driven development",
+                "Agile development"
+              ],
+              "rows": [
+                [
+                  "Based around separate development stages, with the outputs of each stage planned in advance.",
+                  "Specification, design, implementation and testing are interleaved."
+                ],
+                [
+                  "Iteration occurs within activities.",
+                  "Iteration occurs across activities."
+                ]
+              ],
+              "caption": "Slide 7."
+            }
+          ]
+        },
+        {
+          "heading": "Agile methods and the agile manifesto",
+          "define": "**Agile methods** focus on the code rather than the design, are based on an iterative approach to software development, and are intended to deliver working software quickly. Their aim is to reduce overheads in the software process, for example by limiting documentation.",
+          "explain": "Slide 10 gives the **agile manifesto** as four statements of the form X over Y: individuals and interactions over processes and tools, working software over comprehensive documentation, customer collaboration over contract negotiation, and responding to change over following a plan.",
+          "example": "A team that chooses a short working demo for the customer instead of a long design document is choosing working software over comprehensive documentation.",
+          "connect": "The manifesto is the statement of values behind the five principles in the next section.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Agile manifesto, preferred",
+                "over"
+              ],
+              "rows": [
+                [
+                  "Individuals and interactions",
+                  "processes and tools"
+                ],
+                [
+                  "Working software",
+                  "comprehensive documentation"
+                ],
+                [
+                  "Customer collaboration",
+                  "contract negotiation"
+                ],
+                [
+                  "Responding to change",
+                  "following a plan"
+                ]
+              ],
+              "caption": "Slide 10."
+            }
+          ]
+        },
+        {
+          "heading": "The principles of agile methods and where they apply",
+          "define": "The slides give five **principles of agile methods**: **customer involvement**, **incremental delivery**, **people not process**, **embrace change** and **maintain simplicity**.",
+          "explain": "Slide 12 says agile methods are applicable to a small or medium-sized product for sale, and to custom system development within an organization where there is a clear commitment from the customer to become involved in the development process.",
+          "example": "A software house building a small mobile app for sale is a fit. A large system developed at several sites is not listed as a fit on the slide.",
+          "connect": "The principles follow the manifesto, and the applicability slide limits where they should be used.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": true,
+              "items": [
+                "Customer involvement",
+                "Incremental delivery",
+                "People not process",
+                "Embrace change",
+                "Maintain simplicity"
+              ]
+            },
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Agile method applicability (slide 12)"
+              ],
+              "rows": [
+                [
+                  "A small or medium-sized product for sale."
+                ],
+                [
+                  "Custom system development within an organization, where there is a clear commitment from the customer to become involved in the development process."
+                ]
+              ],
+              "caption": "Slide 12."
+            }
+          ]
+        },
+        {
+          "heading": "Agile process models",
+          "define": "**Agile process models** are the named agile methods. Slide 13 lists six: Scrum, Crystal Methodologies, DSDM (Dynamic Software Development Method), Feature driven development (FDD), Lean software development, and Extreme Programming (XP).",
+          "explain": "The slide only names them. The rest of the lecture takes two of them in detail: Extreme Programming for development techniques and Scrum for project management.",
+          "example": "Scrum and XP are two choices from the same list and solve different parts of the problem.",
+          "connect": "This is the bridge between the general ideas of agile methods and the two methods the lecture explains.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": false,
+              "items": [
+                "Scrum",
+                "Crystal Methodologies",
+                "DSDM (Dynamic Software Development Method)",
+                "Feature driven development (FDD)",
+                "Lean software development",
+                "Extreme Programming (XP)"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Extreme Programming (XP)",
+          "define": "**Extreme Programming (XP)** is a very influential agile method, developed in the late 1990s.",
+          "explain": "Slide 15 says increments are delivered to customers every 2 weeks, and that all tests must be run for every build and the build is only accepted if tests run successfully.",
+          "example": "A team delivers a new increment every two weeks. If one test fails in a build, the build is not accepted.",
+          "connect": "XP is the first of the two agile methods the lecture explains. Its requirements work is user stories, the next section."
+        },
+        {
+          "heading": "User stories for requirements and the XP release cycle",
+          "define": "A **user story** is how user requirements are expressed in Extreme Programming. A customer or user is part of the XP team and is responsible for bringing system requirements to the team for implementation.",
+          "explain": "Slide 16 says user requirements are expressed as user stories or scenarios, written on cards, and the development team break them down into implementation tasks. The customer chooses the stories for inclusion in the next release based on their priorities. Slide 17 draws the **XP release cycle**: select user stories for this release, break down stories to tasks, plan release, develop, integrate and test software, release software, evaluate system, and back to selecting stories.",
+          "example": "The customer picks the 'log in' story for the next release. The team breaks it into tasks such as the form, the check and the error messages.",
+          "connect": "This is the XP form of the requirements work of Lecture 1, tied to the release cycle.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 17 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-07/fig-02.png\" alt=\"The XP release cycle: select user stories for this release, break down stories to tasks, plan release, develop, integrate and test software, release software, evaluate system, returning to select user stories\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The XP release cycle, slide 17. The cycle runs select user stories for this release, break down stories to tasks, plan release, develop/integrate/test software, release software, evaluate system, and returns to the first step."
+            }
+          ]
+        },
+        {
+          "heading": "What a user story is, and acceptance criteria",
+          "define": "A **user story** is a brief, simple requirement statement from a user's perspective. **Acceptance criteria** are conditions that a software product must satisfy to be accepted by a user, customer or other stakeholder.",
+          "explain": "Slide 18 shows the story template: As a <user role>, I want to <goal>, so that <desired benefit>. Slide 19 adds that acceptance criteria are a set of statements, each with a clear pass or fail result, that specify both functional requirements (for example minimal marketable functionality) and non-functional requirements (for example minimal quality). Slide 20 shows the template on a note, with an example: as an Account Manager I want a sales report of my account to be sent to my inbox daily so that I can monitor the sales progress of my customer portfolio, with three acceptance criteria.",
+          "example": "The example's criteria are testable: the report is sent daily to the inbox, the report contains the stated sales details, and the report is in csv format. Each one either passes or fails.",
+          "connect": "Acceptance criteria are what makes a story testable, which comes back as the T of INVEST below.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 18 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-07/fig-03.png\" alt=\"Two index cards: one showing the user story template As a user role, I want to goal, so that desired benefit, and one labelled Acceptance Criteria\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 18. The story card carries the template As a <user role>, I want to <goal>, So that <desired benefit>. The second card is labelled Acceptance Criteria."
+            },
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 19 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-07/fig-04.png\" alt=\"Two handwritten index cards: a story card reading As a user I can login so that I can access my dashboard, and a card of acceptance criteria listing username at least 6 characters, password must contain number and capital letter, and lock out after 3 failed attempts\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 19. A handwritten story, As a user I can login so that I can access my dashboard, with three criteria on a second card: username at least 6 characters, password must contain number and capital letter, lock out after 3 failed attempts."
+            },
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 20 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-07/fig-05.png\" alt=\"A yellow note with the template As a role, I want goal, so that benefit and acceptance criteria, next to an example for an account manager wanting a daily sales report\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 20. The note shows the template and the example as the slide gives it: the account manager's sales report, with acceptance criteria 1. the report is sent daily to my inbox, 2. the report contains the following sales details, 3. the report is in csv format."
+            },
+            {
+              "type": "note",
+              "title": "Acceptance criteria on the slide",
+              "source": "lecture",
+              "text": "Acceptance Criteria are \"Conditions that a software product must satisfy to be accepted by a user, customer or other stakeholder.\" They are a set of statements, each with a clear pass/fail result, that specify both functional (e.g., minimal marketable functionality) and non-functional (e.g., minimal quality) requirements."
+            }
+          ]
+        },
+        {
+          "heading": "Examples of a user story card",
+          "define": "The two examples on slides 21 and 22 show **the front and the back of a story card**.",
+          "explain": "Slide 21, the front: story #0001 USER LOGIN with size Fibonacci size 3, the statement 'As a [registered user], I want to [log in], so I can [access subscriber content]', and a mock-up of a login form with notes on how each part behaves. Slide 22, the back, is headed Confirmation: 1. Success, a valid user logged in and referred to the home page, with 'Remember me' ticked storing a cookie or automatic login next time, and 'Remember me' not ticked forcing login next time. 2. Failure, with a message to display: email address in wrong format, unrecognised user name, incorrect password, service unavailable, or account has expired.",
+          "example": "The back of the card is the acceptance criteria for the story on the front: one success scenario and one failure scenario with five different messages.",
+          "connect": "This is the template from the previous section filled in as a real card.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 21 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-07/fig-06.png\" alt=\"Front of a user story card: story number 0001 user login, size 3, the statement as a registered user I want to log in so I can access subscriber content, and a login form mock-up with annotations\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The front of the card, slide 21: #0001 USER LOGIN, size Fibonacci 3, the story statement, and a login form with Username, Password, Remember me and a Login button, with notes about validating the email format, authenticating against SRS using a new web service, going to the forgotten password page and displaying a message if not successful."
+            },
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 22 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-07/fig-07.png\" alt=\"Back of the user story card titled Confirmation: scenario 1 success with remember me ticked or not ticked, and scenario 2 failure with five different error messages\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The back of the card, slide 22: Confirmation, 1. Success (a. Remember me ticked, b. Remember me not ticked) and 2. Failure with messages a to e."
+            }
+          ]
+        },
+        {
+          "heading": "INVEST in good user stories",
+          "define": "**INVEST** is a checklist of six qualities of a good user story: **Independent**, **Negotiable**, **Valuable**, **Estimable**, **Small**, **Testable**.",
+          "explain": "Slide 23 explains each. Independent: as independent as possible. Negotiable: a story is not a contract and not a detailed specification, but a reminder of features for the team to discuss and clarify near the time of development. Valuable: valuable to the user or owner, written in user language, features and not tasks. Estimable: enough detail for the development team to understand and estimate it. Small: not too small and not too big. Testable: worded so it can be tested, which is supported by the Confirmation.",
+          "example": "'The system shall use a database' is a task and not a story. 'As a shopper I want to find an item by name' is a feature.",
+          "connect": "The Testable quality links to the acceptance criteria and confirmation cards earlier.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Letter",
+                "Quality",
+                "Slide's meaning"
+              ],
+              "rows": [
+                [
+                  "I",
+                  "Independent",
+                  "User stories should be as independent as possible."
+                ],
+                [
+                  "N",
+                  "Negotiable",
+                  "Not a contract and not a detailed specification; a reminder of features for the team to discuss and clarify near the time of development."
+                ],
+                [
+                  "V",
+                  "Valuable",
+                  "Valuable to the user or owner, written in user language, features and not tasks."
+                ],
+                [
+                  "E",
+                  "Estimable",
+                  "Enough detail for the development team to understand and estimate them."
+                ],
+                [
+                  "S",
+                  "Small",
+                  "Not too small and not too big."
+                ],
+                [
+                  "T",
+                  "Testable",
+                  "Worded in a way that is testable, supported by the Confirmation."
+                ]
+              ],
+              "caption": "Slide 23."
+            }
+          ]
+        },
+        {
+          "heading": "Story mapping",
+          "define": "A **story map** arranges user stories on a board by the part of the product they belong to and by the release they will be delivered in.",
+          "explain": "Slide 24 titled STORY MAPPING shows only a picture of a story map, with no explanatory text. In the picture, orange notes across the top name areas of an email application: Organize Email, Manage Email, Manage Calendar, Manage Contacts. Rows of yellow and blue story notes sit below, and blue horizontal lines separate them into Release 1, Release 2 and Release 3. The explanation of the layout is an Interpretation of the picture.",
+          "example": "The first row of stories is delivered in Release 1, and the stories below it follow in Release 2 and Release 3.",
+          "connect": "It extends user stories from single cards to a whole plan of releases, in line with incremental delivery from the previous lecture.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 24 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-07/fig-08.png\" alt=\"A story map: orange notes Organize Email, Manage Email, Manage Calendar and Manage Contacts across the top, rows of story notes below, separated by lines into Release 1, Release 2 and Release 3\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 24. The story map example. The slide credits it as an example story map created by Steve Rogalsky."
+            }
+          ]
+        },
+        {
+          "heading": "XP key practices",
+          "define": "The **XP key practices** are six: user stories for specification, refactoring, test-first development, pair programming, collective ownership and on-site customer.",
+          "explain": "Slide 25 lists all six with refactoring highlighted. Slides 29 and 31 repeat the list shortened to four, with test-first development and pair programming highlighted in turn. The slides explain four of them, refactoring, test-first development and pair programming (and user stories earlier). Collective ownership and on-site customer are listed but have no slide of their own.",
+          "example": "Slides 26 to 28 explain refactoring, slide 30 test-first development and slide 32 pair programming, as the sections below do.",
+          "connect": "These practices are how XP puts the incremental and test-driven ideas into everyday work.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": true,
+              "items": [
+                "User stories for specification",
+                "Refactoring",
+                "Test-first development",
+                "Pair programming",
+                "Collective ownership",
+                "On-site customer"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Refactoring",
+          "define": "**Refactoring** is code improvement to make changes easier when they have to be implemented.",
+          "explain": "Slide 26 says the programming team look for possible software improvements and make them. This improves the understandability of the software and so reduces the need for documentation. Changes are easier to make because the code is well-structured and clear. Slide 27 gives two examples: reorganization of a class hierarchy to remove duplicate code, and tidying up and renaming attributes and methods to make them easier to understand. Slide 28 shows the refactoring **Pull Up Field**: two subclasses have the same field, and it is refactored by moving the field to the superclass.",
+          "example": "In the slide's diagram, Salesman and Engineer both have a name field. After the refactoring the field is in Employee and the two subclasses no longer have it.",
+          "connect": "Refactoring is the XP answer to the structure degradation that slide 19 of Lecture 2 names as a problem of incremental development.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 28 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-07/fig-09.png\" alt=\"Pull Up Field refactoring: on the left, Employee with no fields and subclasses Salesman and Engineer each with a name field; an arrow; on the right, Employee with the name field and Salesman and Engineer without it\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Pull Up Field, slide 28. Before (left): Employee is empty and both Salesman and Engineer have name. After (right): name is in Employee."
+            }
+          ]
+        },
+        {
+          "heading": "Test-first development",
+          "define": "**Test-first development** means writing the tests before the code. Testing is central to XP and the program is tested after every change has been made.",
+          "explain": "Slide 30 lists three XP testing features: test-first development, incremental test development from scenarios, and user involvement in test development and validation.",
+          "example": "A developer writes the check that a user can log in with a valid password, sees it fail, then writes the code that makes it pass.",
+          "connect": "Test-first development connects to the rule on slide 15 that a build is only accepted if all tests run successfully.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": false,
+              "items": [
+                "Test-first development.",
+                "Incremental test development from scenarios.",
+                "User involvement in test development and validation."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Pair programming",
+          "define": "In **pair programming**, programmers sit together at the same computer to develop the software.",
+          "explain": "Slide 32 adds three points. Pairs are created dynamically so that all team members work with each other during the development process. The sharing of knowledge that happens during pair programming is very important as it reduces the overall risks to a project when team members leave. It encourages refactoring, as the whole team can benefit from improving the system code.",
+          "example": "If one developer leaves, the knowledge of the code is not lost, because the others have already worked with them in pairs.",
+          "connect": "It is the last XP practice in the lecture, and it supports refactoring."
+        },
+        {
+          "heading": "Agile project management",
+          "define": "The principal responsibility of software project managers is to manage the project so that the software is delivered on time and within the planned budget for the project.",
+          "explain": "Slide 34 says the standard approach to project management is plan-driven: managers draw up a plan showing what should be delivered, when it should be delivered and who will work on the project deliverables. **Agile project management** requires a different approach, which is adapted to incremental development.",
+          "example": "A plan-driven manager has a schedule of deliverables. An agile manager manages the cycle by which each increment is produced.",
+          "connect": "This opens the second part of the lecture, which is about Scrum."
+        },
+        {
+          "heading": "Scrum: phases and framework",
+          "define": "**Scrum** is an agile method that focuses on managing iterative development.",
+          "explain": "Slide 35 says there are three phases. The initial phase is an **outline planning phase** where the general objectives for the project are established. This is followed by a series of **sprint cycles**, where each cycle develops an increment of the system. The **project closure** phase wraps up the project and completes required documentation such as system help frames and user manuals. Slide 36 shows the Scrum framework as a picture.",
+          "example": "A team plans the aims of a project, runs a series of sprints, and then writes the user manual at closure.",
+          "connect": "The picture shows the roles and artefacts explained one by one in the next two sections.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 36 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-07/fig-10.png\" alt=\"The Agile Scrum Framework at a Glance: product owner, the team, product backlog, sprint planning meeting, sprint backlog, a 1 to 4 week sprint with a daily scrum meeting every 24 hours, burndown charts, scrum master, sprint review, finished work and sprint retrospective\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The Agile Scrum Framework at a Glance, slide 36 (repeated on slide 41). Inputs from executives, team, stakeholders, customers and users go to the product owner. The product backlog feeds the sprint planning meeting and the sprint backlog, and a 1 to 4 week sprint with a daily scrum meeting every 24 hours produces finished work, followed by a sprint review and a sprint retrospective."
+            },
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Scrum phase (slide 35)",
+                "What it does"
+              ],
+              "rows": [
+                [
+                  "Outline planning",
+                  "Establish the general objectives for the project."
+                ],
+                [
+                  "Sprint cycles",
+                  "Each cycle develops an increment of the system."
+                ],
+                [
+                  "Project closure",
+                  "Wrap up the project and complete required documentation such as system help frames and user manuals."
+                ]
+              ],
+              "caption": "Slide 35."
+            }
+          ]
+        },
+        {
+          "heading": "Scrum roles: product owner, product backlog, the team and the daily meeting",
+          "define": "The **product owner** is an individual, or possibly a small group, whose job is to identify product requirements, prioritize these for development, and continuously review the product backlog to ensure the project continues to meet critical business needs. The **product backlog** is a list of 'to do' items which the Scrum team must develop, with definitions for the software requirements. The **team** is a self-organizing group of software developers, no more than 7 people, responsible for developing the software.",
+          "explain": "Slide 37 adds that the product owner can be a customer but might also be a product manager. Slide 39 adds a **daily meeting** of the Scrum team that reviews progress and prioritizes work to be done that day. Ideally this is a short face-to-face meeting that includes the whole team.",
+          "example": "The product owner puts 'export report' at the top of the backlog. The team of five takes it in the next sprint and reports daily on progress.",
+          "connect": "The owner fills the backlog, the team builds from it, and the next section adds the person who keeps the process running.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Item",
+                "What the slide says"
+              ],
+              "rows": [
+                [
+                  "Product owner",
+                  "Identifies product requirements, prioritizes them for development, and continuously reviews the product backlog. Can be a customer or a product manager."
+                ],
+                [
+                  "Product backlog",
+                  "A list of 'to do' items which the Scrum team must develop. Definitions for the software requirements."
+                ],
+                [
+                  "The team",
+                  "A self-organizing group of software developers, no more than 7 people, responsible for developing the software."
+                ],
+                [
+                  "Daily meeting",
+                  "Reviews progress and prioritizes work to be done that day; ideally a short face-to-face meeting that includes the whole team."
+                ]
+              ],
+              "caption": "Slides 37 to 39."
+            }
+          ]
+        },
+        {
+          "heading": "The Scrum master",
+          "define": "The **Scrum master** is a person who arranges daily meetings, tracks the backlog of work to be done, records decisions, measures progress against the backlog, and communicates with customers and management outside of the team.",
+          "explain": "Slide 40 lists these five tasks. The Scrum master looks after the process and the communication outside the team, while the product owner decides what is built.",
+          "example": "After the daily meeting the Scrum master records a decision to move a task to the next sprint, and updates the progress against the backlog.",
+          "connect": "The Scrum master completes the set of roles from the previous section: product owner, team and Scrum master.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": false,
+              "items": [
+                "Arranges daily meetings",
+                "Tracks the backlog of work to be done",
+                "Records decisions",
+                "Measures progress against the backlog",
+                "Communicates with customers and management outside of the team"
+              ]
+            }
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Agile development",
+          "definition": "Development in which specification, design, implementation and testing are interleaved and the system is delivered as increments."
+        },
+        {
+          "term": "Plan-driven development",
+          "definition": "Development based around separate stages whose outputs are planned in advance; iteration occurs within activities."
+        },
+        {
+          "term": "Agile manifesto",
+          "definition": "Four value statements: individuals and interactions, working software, customer collaboration, responding to change, each over its counterpart."
+        },
+        {
+          "term": "Extreme Programming (XP)",
+          "definition": "A very influential agile method from the late 1990s that delivers increments every 2 weeks and accepts a build only if all tests run."
+        },
+        {
+          "term": "User story",
+          "definition": "A brief, simple requirement statement from a user's perspective, written on a card."
+        },
+        {
+          "term": "Acceptance criteria",
+          "definition": "Conditions a software product must satisfy to be accepted; each with a clear pass or fail result."
+        },
+        {
+          "term": "INVEST",
+          "definition": "Independent, Negotiable, Valuable, Estimable, Small, Testable: the qualities of a good user story."
+        },
+        {
+          "term": "Story map",
+          "definition": "A picture that arranges user stories by area and by release."
+        },
+        {
+          "term": "Refactoring",
+          "definition": "Code improvement to make changes easier when they have to be implemented."
+        },
+        {
+          "term": "Pull Up Field",
+          "definition": "A refactoring where a field that two subclasses share is moved to the superclass."
+        },
+        {
+          "term": "Test-first development",
+          "definition": "Writing tests before the code; the program is tested after every change."
+        },
+        {
+          "term": "Pair programming",
+          "definition": "Programmers sitting together at the same computer to develop software, in dynamically formed pairs."
+        },
+        {
+          "term": "Scrum",
+          "definition": "An agile method that focuses on managing iterative development."
+        },
+        {
+          "term": "Sprint",
+          "definition": "A Scrum cycle in which each cycle develops an increment of the system."
+        },
+        {
+          "term": "Product owner",
+          "definition": "The person who identifies and prioritizes product requirements and reviews the product backlog."
+        },
+        {
+          "term": "Product backlog",
+          "definition": "A list of 'to do' items which the Scrum team must develop."
+        },
+        {
+          "term": "Scrum master",
+          "definition": "The person who arranges daily meetings, tracks the backlog, records decisions, measures progress and communicates outside the team."
+        }
+      ],
+      "oral": [
+        {
+          "concept": "What is the difference between plan-driven and agile development?",
+          "answer": "Plan-driven development is based on separate development stages with the outputs of each stage planned in advance, and iteration occurs within activities. In agile development specification, design, implementation and testing are interleaved, and iteration occurs across activities. Agile methods focus on the code rather than the design and aim to deliver working software quickly."
+        },
+        {
+          "concept": "What does the agile manifesto say?",
+          "answer": "It values individuals and interactions over processes and tools, working software over comprehensive documentation, customer collaboration over contract negotiation, and responding to change over following a plan. The principles that follow from it are customer involvement, incremental delivery, people not process, embracing change and maintaining simplicity."
+        },
+        {
+          "concept": "What is a user story, and what are acceptance criteria?",
+          "answer": "A user story is a brief, simple requirement statement from a user's perspective, in the form: as a user role, I want to goal, so that desired benefit. Acceptance criteria are conditions that a product must satisfy to be accepted, each with a clear pass or fail result, covering functional and non-functional requirements. In XP, stories are written on cards and the customer chooses them for the next release."
+        },
+        {
+          "concept": "What does INVEST stand for?",
+          "answer": "It stands for Independent, Negotiable, Valuable, Estimable, Small and Testable. A good story is as independent as possible, is a reminder to discuss and not a contract, is valuable to the user, has enough detail to estimate, is not too big or too small, and is worded so that it can be tested."
+        },
+        {
+          "concept": "What are refactoring, test-first development and pair programming?",
+          "answer": "Refactoring is improving code to make changes easier, for example moving a shared field up to a superclass. Test-first development means tests are central and the program is tested after every change, with user involvement in test development. In pair programming two programmers work at the same computer, pairs change dynamically, and sharing knowledge reduces the risk when team members leave."
+        },
+        {
+          "concept": "How does Scrum organise a project?",
+          "answer": "Scrum has three phases: outline planning, a series of sprint cycles where each develops an increment, and project closure. The product owner identifies and prioritizes requirements in the product backlog, the self-organizing team of no more than 7 people develops the software, and the Scrum master arranges the daily meetings, tracks the backlog, records decisions and communicates outside the team."
+        }
+      ],
+      "professorQuestions": [],      "recap": [
+        "Agile methods emerged in the late 1990s to cut delivery time. They interleave specification, design, implementation and testing and keep documentation minimal.",
+        "Plan-driven development iterates within activities. Agile development iterates across activities.",
+        "The manifesto prefers individuals and interactions, working software, customer collaboration and responding to change.",
+        "Five principles: customer involvement, incremental delivery, people not process, embrace change, maintain simplicity.",
+        "XP delivers increments every 2 weeks and accepts a build only if all tests run successfully.",
+        "A user story is As a role, I want a goal, so that a benefit. Acceptance criteria have a clear pass or fail. INVEST checks a good story.",
+        "Refactoring, test-first development and pair programming are XP practices. Pull Up Field moves a shared field to the superclass.",
+        "Scrum has outline planning, sprint cycles and project closure, with a product owner, a team of up to 7 people and a Scrum master."
+      ]
+    },
+    /* ================================================================ 4 */
+    {
+      "title": "Requirements Engineering: Types, Elicitation and Specification",
+      "summary": "Functional and non-functional requirements, user and system requirements, stakeholders, the elicitation techniques, how requirements are specified, the requirements document, validation and management.",
+      "bigPicture": "This lecture is about requirements engineering: finding out what a system must do and the constraints it works under, and writing it down so that others can check it. You will learn the types of requirement (functional and non-functional, user and system), who the stakeholders are, the techniques used to elicit requirements, the ways of writing a specification, the structure of the requirements document, and how requirements are validated and managed. It matters because every later stage of development is measured against the requirements, and a requirement that is wrong or missing is the most expensive kind of mistake to find late.",
+      "sections": [
+        {
+          "heading": "Topics covered and what requirements are",
+          "define": "**Requirements** are the descriptions of the system services and constraints that are generated during the requirements engineering process. The **requirements engineering process** is the process of establishing the services that the customer requires from a system and the constraints under which it operates and is developed.",
+          "explain": "Slide 3 lists five topics: functional and non-functional requirements, user and system requirements, requirements engineering processes, requirements elicitation, and requirements specification. Slide 5 gives the two definitions above.",
+          "example": "'A user shall be able to search the appointments lists' is a service. 'The system shall be available Monday to Friday' is a constraint.",
+          "connect": "These two definitions are the base for everything that follows.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Topic (slide 3)"
+              ],
+              "rows": [
+                [
+                  "Functional and non-functional requirements"
+                ],
+                [
+                  "User and system requirements"
+                ],
+                [
+                  "Requirements engineering processes"
+                ],
+                [
+                  "Requirements elicitation"
+                ],
+                [
+                  "Requirements specification"
+                ]
+              ],
+              "caption": "Slide 3."
+            }
+          ]
+        },
+        {
+          "heading": "Functional requirements",
+          "define": "**Functional requirements** are the specific services or functions the system must provide. They are the software functionality that the developers must build into the product to enable users to accomplish their tasks.",
+          "explain": "Slide 6 draws requirements splitting into Functional and Non-functional, with Functional highlighted. Slide 8 gives three examples for the MHC-PMS (Mental Health Care Patient Management System): a user shall be able to search the appointments lists for all clinics; the system shall generate each day, for each clinic, a list of patients who are expected to attend appointments that day; each staff member using the system shall be uniquely identified by his or her 8-digit employee number.",
+          "example": "The second example is a function: every day, for each clinic, produce a list. The third is a rule about how staff are identified.",
+          "connect": "Functional requirements are one half of the split. The next section gives the other half.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 6 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-08/fig-01.png\" alt=\"Requirements split into Functional and Non-functional, with Functional highlighted by a dark border\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 6. Requirements at the top, with two branches: Functional (outlined) and Non-functional. Slide 9 repeats the diagram with Non-functional outlined."
+            },
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": true,
+              "items": [
+                "A user shall be able to search the appointments lists for all clinics.",
+                "The system shall generate each day, for each clinic, a list of patients who are expected to attend appointments that day.",
+                "Each staff member using the system shall be uniquely identified by his or her 8-digit employee number."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Non-functional requirements",
+          "define": "**Non-functional requirements** define system properties and constraints, such as performance, reliability, security and usability.",
+          "explain": "Slide 10 adds that **process requirements** may also be specified: the system must run on a certain platform or operating system, must be written in a certain programming language, or follow a certain development method. It also says non-functional requirements may be more critical than functional requirements: if they are not met, the system may be useless.",
+          "example": "A system with every function but a response time of one minute may be unusable. It fails a non-functional requirement.",
+          "connect": "This is the second half of the split, and the next section classifies it.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": false,
+              "items": [
+                "Performance",
+                "Reliability",
+                "Security",
+                "Usability"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Types of non-functional requirements and examples",
+          "define": "The slides classify non-functional requirements into three groups: **product requirements**, **organizational requirements** and **external requirements**.",
+          "explain": "Slide 11 draws a tree under Non-functional requirements. Product requirements lead to usability, efficiency, reliability and portability requirements, and efficiency leads to performance and space requirements. Organizational requirements lead to delivery, implementation and standards requirements. External requirements lead to interoperability, ethical and legislative requirements, with privacy and safety requirements at the bottom right. Slide 12 gives one example of each group for the MHC-PMS.",
+          "example": "Availability Monday to Friday is a product requirement. Authenticating with a health authority identity card is an organizational requirement. Following the privacy provisions of a standard is an external requirement.",
+          "connect": "These examples are non-functional versions of the functional examples of the previous section.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 11 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-08/fig-02.png\" alt=\"Tree of non-functional requirements: product, organizational and external requirements, with efficiency, reliability, portability, usability, delivery, implementation, standards, interoperability, ethical, legislative, performance, space, privacy and safety requirements below\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 11. Three branches under Non-functional requirements: product, organizational and external, with the boxes listed on the slide below them."
+            },
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Group",
+                "Example for the MHC-PMS (slide 12)"
+              ],
+              "rows": [
+                [
+                  "Product requirement",
+                  "The MHC-PMS shall be available to all clinics during normal working hours (Mon-Fri, 08.30-17.30). Downtime within normal working hours shall not exceed five seconds in any one day."
+                ],
+                [
+                  "Organizational requirement",
+                  "Users of the MHC-PMS system shall authenticate themselves using their health authority identity card."
+                ],
+                [
+                  "External requirement",
+                  "The system shall implement patient privacy provisions as set out in HStan-03-2006-priv."
+                ]
+              ],
+              "caption": "Slide 12."
+            }
+          ]
+        },
+        {
+          "heading": "Metrics for specifying non-functional requirements",
+          "define": "A **metric** is a measure that makes a non-functional requirement testable.",
+          "explain": "Slide 13 gives four properties and their measures. **Speed**: processed transactions per second and user or event response time. **Ease of use**: training time and number of help frames. **Reliability**: mean time to failure and rate of failure occurrence. **Robustness**: time to restart after failure, percentage of events causing failure and probability of data corruption on failure.",
+          "example": "'Fast' cannot be tested. 'Processes 100 transactions per second' can.",
+          "connect": "Metrics are what turn a goal into a verifiable requirement, which the next section explains.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Property",
+                "Measure"
+              ],
+              "rows": [
+                [
+                  "Speed",
+                  "Processed transactions/second; user/event response time"
+                ],
+                [
+                  "Ease of use",
+                  "Training time; number of help frames"
+                ],
+                [
+                  "Reliability",
+                  "Mean time to failure; rate of failure occurrence"
+                ],
+                [
+                  "Robustness",
+                  "Time to restart after failure; percentage of events causing failure; probability of data corruption on failure"
+                ]
+              ],
+              "caption": "Slide 13."
+            }
+          ]
+        },
+        {
+          "heading": "Goals and verifiable non-functional requirements",
+          "define": "A **goal** is a general intention of the user, such as ease of use. A **verifiable non-functional requirement** is a statement using some measure that can be objectively tested.",
+          "explain": "Slide 14 gives the same requirement in both forms. The goal a manager might state: the system should be easy to use by medical staff and should be organized in such a way that user errors are minimized. The testable rewrite: medical staff shall be able to use all the system functions after four hours of training; after this training, the average number of errors made by experienced users shall not exceed two per hour of system use.",
+          "example": "The first sentence cannot be marked pass or fail. The second can, using training time and errors per hour from the metrics table.",
+          "connect": "This connects the metrics to verifiability, which returns in requirements validation.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Form",
+                "Statement (slide 14)"
+              ],
+              "rows": [
+                [
+                  "Goal",
+                  "The system should be easy to use by medical staff and should be organized in such a way that user errors are minimized."
+                ],
+                [
+                  "Verifiable non-functional requirement",
+                  "Medical staff shall be able to use all the system functions after four hours of training. After this training, the average number of errors made by experienced users shall not exceed two per hour of system use."
+                ]
+              ],
+              "caption": "Slide 14."
+            }
+          ]
+        },
+        {
+          "heading": "Example: the online shopping cart application",
+          "define": "The slides use an **online shopping cart application** to show both requirement types. Its users, by role, are customers (users) and the administrator (owner).",
+          "explain": "Slides 17 and 18 give the functional requirements. Users shall be able to view categories on the home page, view items in different categories, add items to the cart, view more information about an item before adding it, view the items added, and delete items from the cart; they shall login or register using the authentication form, and shall not login or register if the information is incomplete or invalid. The administrator shall be able to view all users' information that completes the order form and checkout process, add new items to the list of shopping items, modify or update an item's price and description, and delete items from the main page. Slide 19 gives the non-functional ones: hardware limitation of 128 MB of RAM and a 32-MB hard-disc drive, an initial desktop application for a small set of users to test, a build in Java and JavaScript, fewer than 5 seconds to add an item to the cart or to view information about an item, authorized-user access, and a user specific interface based on the user type.",
+          "example": "'Fewer than 5 seconds' is a non-functional requirement with a metric. 'Delete items from the cart' is a functional requirement.",
+          "connect": "This is the first full example of the split from the earlier sections.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Role",
+                "Functional requirements (slides 17 and 18)"
+              ],
+              "rows": [
+                [
+                  "Users",
+                  "View the categories on the home page; view items in different categories; add items to the cart; view more information about an item before adding it; view the items added to the cart; delete items from the cart; login or register using the user authentication form; not login or register if the information is incomplete or invalid."
+                ],
+                [
+                  "Administrator",
+                  "View all the users' information that completes the order form and the checkout process; add new items to the list of shopping items; modify or update an item's price and description; delete items from the main page of the application."
+                ]
+              ],
+              "caption": "Slides 17 and 18."
+            },
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": false,
+              "items": [
+                "Hardware limitations: the minimum hardware requirement is 128 MB of RAM and a 32-MB hard-disc drive.",
+                "Accessibility: initially, the software should be available as a desktop application for a small set of users to test.",
+                "The application should be built using Java and JavaScript.",
+                "The users shall be able to add an item to the cart in fewer than 5 seconds.",
+                "The users shall be able to view information about an item in fewer than 5 seconds.",
+                "The authorized user shall be allowed to access the online shopping-cart application.",
+                "Based on the user type, the application shall provide a user specific interface."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "User requirements and system requirements",
+          "define": "The slides split requirements specification into two kinds. **User requirements** are abstract points: the services and constraints of the system in abstract, readable by everybody. **System requirements** are a more detailed description: the services and constraints of the system in detail, useful for the design and development, precise and covering all cases.",
+          "explain": "Slide 20 draws the split as a tree and slide 21 gives the two lists. Slide 22 shows one example in both forms: the user requirement is that the Mentcare system shall generate monthly management reports showing the cost of drugs prescribed by each clinic during that month. The system requirements specification breaks it into five numbered requirements, 1.1 to 1.5, such as the report content, the time it is generated, and the access restriction to authorized users.",
+          "example": "One short user sentence becomes five detailed numbered statements that a developer can build from and a tester can check.",
+          "connect": "This is the second split of requirements, after functional versus non-functional.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 20 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-08/fig-03.png\" alt=\"Requirements specification split into user requirements and system requirements\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 20. Requirements Specification at the top with two branches, User Requirements and System Requirements."
+            },
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "User requirements",
+                "System requirements"
+              ],
+              "rows": [
+                [
+                  "Abstract points",
+                  "More detailed description"
+                ],
+                [
+                  "Services and constraints of the system in abstract",
+                  "Services and constraints of the system in detail"
+                ],
+                [
+                  "Readable by everybody",
+                  "Useful for the design and development"
+                ],
+                [
+                  "",
+                  "Precise and cover all cases"
+                ]
+              ],
+              "caption": "Slide 21."
+            },
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 22 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-08/fig-04.png\" alt=\"A user requirement specification: the Mentcare system shall generate monthly management reports showing the cost of drugs prescribed by each clinic during that month; and the corresponding system requirements specification with numbered requirements 1.1 to 1.5\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 22. Top: the user requirements specification, one sentence. Below: the system requirements specification 1.1 to 1.5. The slide labels the first box Use requirements specification, which reads as a typo for User requirements specification; it is printed as given."
+            }
+          ]
+        },
+        {
+          "heading": "System stakeholders",
+          "define": "A **stakeholder** is any person or organization who is affected by the system in some way and so has a legitimate interest.",
+          "explain": "Slide 23 gives four **stakeholder types**: end users, system managers, system owners and external stakeholders. Slides 24 and 25 list the stakeholders in Mentcare: patients, doctors, nurses, medical receptionists, IT staff, a medical ethics manager and health care managers, each with a role.",
+          "example": "A medical ethics manager is a stakeholder whose interest is that the system meets current ethical guidelines for patient care.",
+          "connect": "Stakeholders are the people consulted in the requirements elicitation sections below.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Stakeholder in Mentcare",
+                "Role (slides 24 and 25)"
+              ],
+              "rows": [
+                [
+                  "Patients",
+                  "Their information is recorded in the system."
+                ],
+                [
+                  "Doctors",
+                  "Responsible for assessing and treating patients."
+                ],
+                [
+                  "Nurses",
+                  "Coordinate the consultations with doctors and administer some treatments."
+                ],
+                [
+                  "Medical receptionists",
+                  "Manage patients' appointments."
+                ],
+                [
+                  "IT staff",
+                  "Responsible for installing and maintaining the system."
+                ],
+                [
+                  "A medical ethics manager",
+                  "Must ensure that the system meets current ethical guidelines for patient care."
+                ],
+                [
+                  "Health care managers",
+                  "Obtain management information from the system."
+                ]
+              ],
+              "caption": "Slides 24 and 25."
+            }
+          ]
+        },
+        {
+          "heading": "Requirements engineering processes",
+          "define": "The requirements engineering process has **four generic activities**: requirements elicitation and analysis, requirements specification, requirements validation, and requirements management. In practice RE is an iterative activity in which these processes are interleaved.",
+          "explain": "Slide 27 states this. The same four-line list returns on slides 57, 75 and 80 with a different activity highlighted each time, as a marker of where the lecture is. Slide 28 shows a **spiral view** of the process: three segments, requirements elicitation, requirements specification and requirements validation, and rings that move from business requirements specification, to user requirements specification, to system requirements specification and modeling, ending at the system requirements document.",
+          "example": "Each turn around the spiral takes a deeper level of requirements: first business, then user, then system.",
+          "connect": "This is the map for the rest of the lecture, which follows the four activities in order.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 28 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-08/fig-05.png\" alt=\"A spiral view of the requirements engineering process with three segments: requirements elicitation, requirements specification and requirements validation, and the labels start, business requirements specification, user requirements specification, system requirements specification and modeling, feasibility study, prototyping, reviews, system requirements elicitation, user requirements elicitation, and system requirements document\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 28. Three radial lines divide the spiral into elicitation (left), specification (top) and validation (right). From Start, the rings pass business requirements specification, user requirements specification, and system requirements specification and modeling, and the end of the spiral is the system requirements document. Feasibility study, prototyping and reviews are in the validation segment; system requirements elicitation and user requirements elicitation are in the elicitation segment."
+            },
+            {
+              "type": "note",
+              "title": "Labels at the edge of the slide",
+              "source": "interpretation",
+              "text": "On slide 28 the label System requirements document is cut off by the bottom edge of the slide, and Requirements specification is partly covered by the title bar. The figure is shown as the slide renders it."
+            },
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": true,
+              "items": [
+                "Requirements elicitation and analysis.",
+                "Requirements specification.",
+                "Requirements validation.",
+                "Requirements management."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Requirements elicitation and analysis",
+          "define": "**Requirements elicitation and analysis** is sometimes called requirements elicitation or requirements discovery. It involves technical staff working with customers to find out about the application domain, the services that the system should provide and the system's operational constraints.",
+          "explain": "Slide 29 adds that it may involve end-users, managers, engineers involved in maintenance, domain experts and so on, and that these are called stakeholders. Slide 30 shows the process as a cycle of four steps: requirements discovery, requirements classification and organization, requirements prioritization and negotiation, and requirements specification.",
+          "example": "After requirements are discovered they are grouped, ranked and negotiated, then written down, and the cycle can start again.",
+          "connect": "This is the first activity of the four. Its difficulties are in the next section.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 30 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-08/fig-06.png\" alt=\"The requirements elicitation and analysis process as a cycle: 1 requirements discovery, 2 requirements classification and organization, 3 requirements prioritization and negotiation, 4 requirements specification\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Slide 30. A four-step cycle: 1. Requirements discovery, 2. Requirements classification and organization, 3. Requirements prioritization and negotiation, 4. Requirements specification, with an arrow from 4 back to 1."
+            }
+          ]
+        },
+        {
+          "heading": "Problems of requirements elicitation and the techniques",
+          "define": "**Problems of requirements elicitation** are four: stakeholders don't know what they really want, stakeholders express requirements in their own terms, different stakeholders may have conflicting requirements, and the requirements change during the analysis process.",
+          "explain": "Slide 32 lists eight **techniques for requirements elicitation**: brainstorming, interview, document analysis, interface analysis, ethnography, use cases and scenarios, prototyping, and questionnaire. The next sections take the techniques one by one in the order of the slides.",
+          "example": "If two stakeholders ask for conflicting features, the analysis step must negotiate between them.",
+          "connect": "The techniques are the answers to these problems.",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": false,
+              "items": [
+                "Brainstorming",
+                "Interview",
+                "Document analysis",
+                "Interface analysis",
+                "Ethnography",
+                "Use cases and scenarios",
+                "Prototyping",
+                "Questionnaire"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Interviewing",
+          "define": "**Interviews** are formal or informal interviews with stakeholders and are part of most RE processes.",
+          "explain": "Slide 33 gives two types. **Closed interviews** are based on a pre-determined list of questions. **Open interviews** explore various issues with stakeholders. Slide 34 gives advice for effective interviewing: be open-minded, listen to stakeholders, and prompt the interviewee to get discussions going by working together on a prototype system.",
+          "example": "A closed interview asks every clinic nurse the same ten questions. An open interview lets one nurse explain a problem in detail.",
+          "connect": "Interviews are part of most RE processes, and the other techniques add to them.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Type",
+                "Description (slide 33)"
+              ],
+              "rows": [
+                [
+                  "Closed interviews",
+                  "Based on a pre-determined list of questions."
+                ],
+                [
+                  "Open interviews",
+                  "Various issues are explored with stakeholders."
+                ]
+              ],
+              "caption": "Slide 33."
+            }
+          ]
+        },
+        {
+          "heading": "Ethnography",
+          "define": "**Ethnography** is an observational technique that can be used to understand operational processes.",
+          "explain": "Slide 35 says a social scientist spends a considerable time observing and analysing how people actually work. People do not have to explain or articulate their work, and social and organizational factors of importance may be observed. Slide 36 says it is particularly effective for two types of requirements: those derived from the way that people actually work, and those derived from cooperation and awareness of other people's activities.",
+          "example": "An observer sits in a clinic and sees that nurses write a note on paper before typing. That step would never come up in an interview.",
+          "connect": "It complements interviews, which only capture what people can explain."
+        },
+        {
+          "heading": "Stories and scenarios",
+          "define": "**Scenarios and user stories** are real-life examples of how a system can be used. Stories and scenarios are essentially the same thing: a description of how a system may be used for a specific task.",
+          "explain": "Slide 38 says a **scenario** is a structured form of user story. It should include a description of the starting situation, a description of the normal flow of events, a description of what can go wrong, information about other concurrent activities, and a description of the state when the scenario finishes. Slide 39 gives a scenario for collecting medical history in MHC-PMS under five headings: initial assumption, normal, what can go wrong, other activities, system state on completion.",
+          "example": "In the slide's scenario the normal flow has the nurse search for the patient by family name, then use a menu to add medical history. What can go wrong includes the patient's record not existing.",
+          "connect": "The scenario is the structured form of the user stories seen in the agile lecture.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 39 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-08/fig-07.png\" alt=\"A scenario for collecting medical history in MHC-PMS with sections initial assumption, normal, what can go wrong, other activities and system state on completion\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The scenario on slide 39, shown as extracted from the PDF."
+            },
+            {
+              "type": "note",
+              "title": "Small text in the picture",
+              "source": "interpretation",
+              "text": "The scenario on slide 39 is a picture of small text, shown here as the original image extracted from the PDF. On the slide itself the title partly covers the first line."
+            },
+            {
+              "type": "list",
+              "source": "lecture",
+              "ordered": false,
+              "items": [
+                "A description of the starting situation;",
+                "A description of the normal flow of events;",
+                "A description of what can go wrong;",
+                "Information about other concurrent activities;",
+                "A description of the state when the scenario finishes."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Analysis of existing systems",
+          "define": "**Analysis of existing systems** is useful when building a new improved version of an existing system.",
+          "explain": "Slide 41 says it is important to know what is used, not used, or missing; what works well and what does not; and how the system is used and was supposed to be used, and how we would like to use it. Slide 42 gives two reasons to analyze an existing system: to catch obvious possible improvements, meaning features that are missing or do not currently work well, and to find out which legacy features can or cannot be left out.",
+          "example": "A team replacing an old booking system finds a feature nobody uses and leaves it out of the new one.",
+          "connect": "This is the technique for a replacement system, which is a common case."
+        },
+        {
+          "heading": "Reviewing available documentation",
+          "define": "**Reviewing available documentation** is starting with reading the available documentation: user documents (manuals, guides), development documents and requirements documents.",
+          "explain": "Slide 44 says documents can describe industry standards that must be followed, past documentation can reveal functionality that might need to be retained as well as obsolete functionality, and document analysis can reveal information people don't tell you, either because they don't think of it or because they aren't aware of it. Often documents are out of date, poorly written or wrong, but it is a good starting point. Slides 45 and 46 give advantages and disadvantages.",
+          "example": "Reading an old manual shows a legal reporting rule the stakeholders forgot to mention.",
+          "connect": "It is the technique for the period before stakeholders are available.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Advantages (slide 45)",
+                "Disadvantages (slide 46)"
+              ],
+              "rows": [
+                [
+                  "Helpful when stakeholders and users are not available.",
+                  "Time consuming to find information from huge amount of documentations."
+                ],
+                [
+                  "Helps the business analyst to get proper understanding of the organization before meeting the stakeholders there.",
+                  "Available documents might not be up to date."
+                ],
+                [
+                  "Can be useful to frame questions for interviews.",
+                  "Periodic updating of documents is required."
+                ],
+                [
+                  "Can be used for requirements reuse.",
+                  "Information might be incomplete."
+                ],
+                [
+                  "Inexpensive technique.",
+                  ""
+                ]
+              ],
+              "caption": "Slides 45 and 46."
+            }
+          ]
+        },
+        {
+          "heading": "Brainstorming",
+          "define": "**Brainstorming** is a simple group technique for generating ideas. It allows people to suggest and explore ideas in an atmosphere free of criticism or judgment. A session works best with four to ten people.",
+          "explain": "Slide 49 says it is used to invent new ways of doing things or when much is unknown, when there are few or too many ideas, and early on in a project, particularly when there is little expertise for the type of application or when innovation is important, for example a novel system. Slide 50 gives two activities: **the Storm**, generating as many ideas as possible, and **the Calm (consolidation)**, filtering out ideas (combine, clarify, prioritize, improve) to keep the best ones. Slide 51 adds the rules of the Storm: quantity and not quality is the goal, criticism is absolutely forbidden, participants must feel totally free to express any idea and are encouraged to combine or embellish ideas of others, unconventional ideas are encouraged, and a scribe writes down all ideas where everyone can see. Slide 52 lists the Calm: go over the list and explain ideas more clearly, reword them so all understand, review, combine, clarify and improve, and rank the list by priority.",
+          "example": "In the Storm every idea is written on the board without comment. In the Calm the group merges two similar ideas and votes on the best.",
+          "connect": "Brainstorming is the technique for finding ideas before the requirements are known.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Role (slide 53)",
+                "What the person does"
+              ],
+              "rows": [
+                [
+                  "Scribe",
+                  "Writes down all ideas (may also contribute). May ask clarifying questions during the first phase but without criticizing."
+                ],
+                [
+                  "Moderator or leader",
+                  "Opens the session by expressing a general statement of the problem. Some leaders give each participant in turn an opportunity to express one idea, going around the table as many times as necessary. Others take ideas from participants in any order, selecting them on the basis of a raised hand."
+                ],
+                [
+                  "Participants",
+                  "Generate and combine ideas (slide 50 names them as a role)."
+                ]
+              ],
+              "caption": "Slides 50 and 53."
+            }
+          ]
+        },
+        {
+          "heading": "Questionnaires",
+          "define": "**Questionnaires** are much more informal than other techniques, and they are good tools to gather requirements from stakeholders in remote locations. They can also be used when you have to gather input from dozens, hundreds or thousands of people.",
+          "explain": "Slide 56 gives advantages and disadvantages. Advantages: they do not typically require significant time from the responders, are effective and efficient when stakeholders are not located in one place, may result in a large number of responses, and are quick and relatively inexpensive to administer. Disadvantages: questions can be misinterpreted, and to get further information other techniques like interviews can be used as follow-ups.",
+          "example": "A survey sent to a hundred clinics collects answers quickly, but a misread question gives wrong data, so an interview follows for unclear answers.",
+          "connect": "It is the last of the elicitation techniques and the method for large and remote audiences.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Advantages",
+                "Disadvantages"
+              ],
+              "rows": [
+                [
+                  "Does not typically require significant time from the responders.",
+                  "Questions can be misinterpreted."
+                ],
+                [
+                  "Effective and efficient when stakeholders are not located at one place.",
+                  "To get further information other techniques like interviews can be used as follow-ups."
+                ],
+                [
+                  "May result in large number of responses.",
+                  ""
+                ],
+                [
+                  "Quick and relatively inexpensive to administer.",
+                  ""
+                ]
+              ],
+              "caption": "Slide 56."
+            }
+          ]
+        },
+        {
+          "heading": "Requirements specification and the ways of writing it",
+          "define": "**Requirements specification** is the process of writing the user and system requirements in a requirements document. User requirements have to be understandable by end-users and customers who do not have a technical background. System requirements are more detailed and may include more technical information.",
+          "explain": "Slide 58 adds that the requirements may be part of a contract for the system development, and that it is therefore important that they are as complete as possible. Slides 59 and 60 give four ways of writing a system requirements specification: **natural language**, **structured natural language**, **graphical notations** and **mathematical specifications**.",
+          "example": "The same requirement can be a numbered sentence, a form, a use case diagram or a finite-state machine.",
+          "connect": "The same four notations are covered again in the Requirements Engineering lecture later in this subject. The next sections take them one at a time.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Notation",
+                "Description (slides 59 and 60)"
+              ],
+              "rows": [
+                [
+                  "Natural language",
+                  "Written using numbered sentences in natural language. Each sentence should express one requirement."
+                ],
+                [
+                  "Structured natural language",
+                  "Written in natural language on a standard form or template. Each field provides information about an aspect of the requirement."
+                ],
+                [
+                  "Graphical notations",
+                  "Graphical models, supplemented by text annotations, define the functional requirements. UML use case and sequence diagrams are commonly used."
+                ],
+                [
+                  "Mathematical specifications",
+                  "Based on mathematical concepts such as finite-state machines or sets. Unambiguous, but most customers don't understand a formal specification."
+                ]
+              ],
+              "caption": "Slides 59 and 60."
+            }
+          ]
+        },
+        {
+          "heading": "Natural language and structured specifications",
+          "define": "**Natural language specification** writes requirements as natural language sentences supplemented by diagrams and tables. A **structured specification** is an approach where the freedom of the requirements writer is limited and requirements are written in a standard way.",
+          "explain": "Slide 61 says natural language is used because it is expressive and universal, which means the requirements can be understood by users and customers. Slide 62 says a structured specification works well for some types of requirements, for example for an embedded control system, but is sometimes too rigid for writing business system requirements. Slides 63 and 64 show a structured specification of a requirement for an insulin pump, the compute insulin dose function, SRS 3.3.2, with fields Function, Description, Inputs, Source, Outputs, Destination, Action, Requirements, Pre-condition, Post-condition and Side effects.",
+          "example": "The insulin pump form has one field for what is needed before the function runs (the pre-condition: the reservoir contains at least the maximum allowed single dose) and one for what is true after (post-condition: r0 is replaced by r1 then r1 is replaced by r2).",
+          "connect": "A structured specification is more precise than natural language, but less flexible.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 63 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-08/fig-08.png\" alt=\"Structured specification of an insulin pump requirement, part one: Insulin Pump/Control Software/SRS/3.3.2, function compute insulin dose safe sugar level, description, inputs, source, outputs and destination main control loop\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The first half of the structured specification, slide 63: Function, Description, Inputs, Source, Outputs and Destination."
+            },
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 64 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-08/fig-09.png\" alt=\"Structured specification of an insulin pump requirement, part two: action, requirements, pre-condition, post-condition and side effects\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "The second half, slide 64: Action, Requirements, Pre-condition, Post-condition and Side effects: None. The slide notes that the pre-condition sets out what must be true before the function is called, and the post-condition what is true after."
+            }
+          ]
+        },
+        {
+          "heading": "Use cases",
+          "define": "**Use cases** are a kind of scenario that is included in the UML. They identify the actors in an interaction and describe the interaction itself.",
+          "explain": "Slide 65 adds: a set of use cases should describe all possible interactions with the system; the model is high-level and graphical, supplemented by a more detailed tabular description; and UML sequence diagrams may be used to add detail by showing the sequence of event processing. Slide 66 shows the use cases for the Mentcare system.",
+          "example": "In the diagram on slide 66, the medical receptionist is linked to Register patient and View personal info. The manager is linked to View personal info, Export statistics and Generate report. The nurse is linked to View record and Edit record. The doctor is linked to View record, Edit record, Setup consultation and Generate report.",
+          "connect": "This is the graphical notation from the previous section, applied to Mentcare.",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "lecture",
+              "sourceNote": "Cropped from slide 66 of the PDF, not redrawn.",
+              "html": "<img src=\"assets/software-engineering/lecture-08/fig-10.png\" alt=\"Use cases for the Mentcare system: medical receptionist linked to register patient and view personal info; manager linked to view personal info, export statistics and generate report; nurse linked to view record and edit record; doctor linked to view record, edit record, setup consultation and generate report\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\">",
+              "caption": "Use cases for the Mentcare system, slide 66. Four actors and seven use cases, with lines as described in the text."
+            }
+          ]
+        },
+        {
+          "heading": "The software requirements document and its users",
+          "define": "The **software requirements document** is the official statement of what is required of the system developers. It should include both a definition of user requirements and a specification of the system requirements. It is not a design document: as far as possible it should say what the system should do rather than how it should do it.",
+          "explain": "Slides 68 and 69 list its users. **Customers** specify the requirements, read them to check they meet their needs, and specify changes. **Managers** use it to plan the system development process. **System engineers** use it to understand what system is to be developed. **System test engineers** use it to develop validation tests. **System maintenance engineers** use it to understand the system and the relationships between its parts. Slide 70 says the information in it depends on the type of system and the approach to development, that incrementally developed systems have less detail, and that standards exist, for example the IEEE standard, mostly applicable to the requirements for large systems engineering projects.",
+          "example": "A test engineer reads the requirement that a report is generated after 17:30 and writes a test for exactly that.",
+          "connect": "The users of the document are the audience of the structure in the next section.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "User of the document",
+                "How they use it"
+              ],
+              "rows": [
+                [
+                  "Customers",
+                  "Specify the requirements and read them to check that they meet their needs; specify changes."
+                ],
+                [
+                  "Managers",
+                  "Plan the system development process."
+                ],
+                [
+                  "System engineers",
+                  "Understand what system is to be developed."
+                ],
+                [
+                  "System test engineers",
+                  "Develop validation tests for the system."
+                ],
+                [
+                  "System maintenance engineers",
+                  "Understand the system and the relationships between its parts."
+                ]
+              ],
+              "caption": "Slides 68 and 69."
+            }
+          ]
+        },
+        {
+          "heading": "The structure of a requirements document",
+          "define": "The requirements document has ten **chapters** in the slides: preface, introduction, glossary, user requirements definition, system architecture, system requirements specification, system models, system evolution, appendices, and index.",
+          "explain": "Slides 71 to 74 describe each. Preface: expected readership, version history and a summary of the changes in each version. Introduction: the need for the system, a brief description of its functions and how it works with other systems. Glossary: technical terms, with no assumptions about the reader's expertise. User requirements definition: the services provided for the user, plus the non-functional requirements, in natural language, diagrams or other notations understandable to customers. System architecture: a high-level overview of the anticipated architecture, with reused components highlighted. System requirements specification: functional and non-functional requirements in more detail. System models: graphical models of relationships between the components and between the system and its environment, such as object models, data-flow models or semantic data models. System evolution: anticipated changes due to hardware evolution, changing user needs and so on. Appendices: detailed specific information such as hardware and database descriptions. Index: several indexes, for example an alphabetic index, an index of diagrams and an index of functions.",
+          "example": "A reader looking for a technical term goes to the glossary. A reader who wants the planned architecture goes to the system architecture chapter.",
+          "connect": "The chapters follow the two levels of requirements: user definition first, system specification after.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Chapter",
+                "Description (slides 71 to 74)"
+              ],
+              "rows": [
+                [
+                  "Preface",
+                  "Define the expected readership of the document. Describe its version history and a summary of the changes made in each version."
+                ],
+                [
+                  "Introduction",
+                  "Describe the need for the system. Briefly describe the system's functions and explain how it will work with other systems."
+                ],
+                [
+                  "Glossary",
+                  "Define the technical terms used in the document. Do not make assumptions about the experience or expertise of the reader."
+                ],
+                [
+                  "User requirements definition",
+                  "Describe the services provided for the user. The nonfunctional system requirements should also be described here, using natural language, diagrams or other notations understandable to customers."
+                ],
+                [
+                  "System architecture",
+                  "Present a high-level overview of the anticipated system architecture, showing the distribution of functions across system modules. Highlight reused architectural components."
+                ],
+                [
+                  "System requirements specification",
+                  "Describe the functional and nonfunctional requirements in more detail. If necessary, add further detail to the nonfunctional requirements."
+                ],
+                [
+                  "System models",
+                  "Include graphical system models showing the relationships between the system components and the system and its environment, such as object models, data-flow models or semantic data models."
+                ],
+                [
+                  "System evolution",
+                  "Describe any anticipated changes due to hardware evolution, changing user needs, and so on."
+                ],
+                [
+                  "Appendices",
+                  "Provide detailed, specific information related to the application, for example hardware and database descriptions."
+                ],
+                [
+                  "Index",
+                  "Several indexes may be included: a normal alphabetic index, an index of diagrams, an index of functions, and so on."
+                ]
+              ],
+              "caption": "Slides 71 to 74."
+            }
+          ]
+        },
+        {
+          "heading": "Requirements validation",
+          "define": "**Requirements validation** is concerned with demonstrating that the requirements define the system that the customer really wants. Requirements error costs are high, so validation is very important.",
+          "explain": "Slide 77 lists five **requirements checks**: **validity** (does the system provide the functions which best support the customer's needs), **consistency** (are there any requirements conflicts), **completeness** (are all functions required by the customer included), **realism** (can the requirements be implemented given available budget and technology) and **verifiability** (can the requirements be checked). Slide 78 gives three validation techniques: requirements reviews (systematic manual analysis of the requirements), prototyping (using an executable model of the system to check requirements), and test-case generation (developing tests for requirements to check testability).",
+          "example": "Two requirements that give different response times for the same function fail the consistency check, and a review finds it.",
+          "connect": "Validation is the third of the four activities and uses the same ideas of testability as the non-functional metrics.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Check",
+                "Question (slide 77)"
+              ],
+              "rows": [
+                [
+                  "Validity",
+                  "Does the system provide the functions which best support the customer's needs?"
+                ],
+                [
+                  "Consistency",
+                  "Are there any requirements conflicts?"
+                ],
+                [
+                  "Completeness",
+                  "Are all functions required by the customer included?"
+                ],
+                [
+                  "Realism",
+                  "Can the requirements be implemented given available budget and technology?"
+                ],
+                [
+                  "Verifiability",
+                  "Can the requirements be checked?"
+                ]
+              ],
+              "caption": "Slide 77."
+            },
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Validation technique",
+                "Description (slide 78)"
+              ],
+              "rows": [
+                [
+                  "Requirements reviews",
+                  "Systematic manual analysis of the requirements."
+                ],
+                [
+                  "Prototyping",
+                  "Using an executable model of the system to check requirements."
+                ],
+                [
+                  "Test-case generation",
+                  "Developing tests for requirements to check testability."
+                ]
+              ],
+              "caption": "Slide 78."
+            }
+          ]
+        },
+        {
+          "heading": "Characteristics of excellent requirements",
+          "define": "The slide names five **characteristics of excellent requirements**: correct, unambiguous, complete, consistent and verifiable.",
+          "explain": "Slide 79: Correct: the requirements should reflect the actual needs of the stakeholders. Unambiguous: they should not be able to be interpreted in different ways by different people. Complete: they include descriptions of all services required. Consistent: they should not conflict with one another. Verifiable: the requirements should be written in a way so that the completed system could be tested against them.",
+          "example": "'The system shall be fast' is not unambiguous or verifiable. 'The system shall respond in under 5 seconds' is both.",
+          "connect": "These five describe a good requirements document, as the five checks on the previous slide describe how to test it.",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "lecture",
+              "head": [
+                "Characteristic",
+                "Meaning (slide 79)"
+              ],
+              "rows": [
+                [
+                  "Correct",
+                  "The requirements should reflect the actual needs of the stakeholders."
+                ],
+                [
+                  "Unambiguous",
+                  "They should not be able to be interpreted in different ways by different people."
+                ],
+                [
+                  "Complete",
+                  "Include descriptions of all services required."
+                ],
+                [
+                  "Consistent",
+                  "Should not conflict one another."
+                ],
+                [
+                  "Verifiable",
+                  "Written in a way so that the completed system could be tested against them."
+                ]
+              ],
+              "caption": "Slide 79."
+            }
+          ]
+        },
+        {
+          "heading": "Requirements management",
+          "define": "**Requirements management** is the process of managing changing requirements during the requirements engineering process and system development.",
+          "explain": "Slide 81 says new requirements emerge as a system is being developed and after it has gone into use. You need to keep track of individual requirements and maintain links between dependent requirements so that you can assess the impact of requirements changes. You need to establish a formal process for making change proposals and linking these to system requirements.",
+          "example": "If a requirement about report timing changes, the links show which other requirements depend on it.",
+          "connect": "It is the fourth activity and the one that keeps the other three usable once the document changes."
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Requirements",
+          "definition": "Descriptions of the system services and constraints that are generated during the requirements engineering process."
+        },
+        {
+          "term": "Requirements engineering process",
+          "definition": "Establishing the services the customer requires from a system and the constraints under which it operates and is developed."
+        },
+        {
+          "term": "Functional requirement",
+          "definition": "A specific service or function the system must provide."
+        },
+        {
+          "term": "Non-functional requirement",
+          "definition": "A requirement that defines system properties and constraints such as performance, reliability, security and usability."
+        },
+        {
+          "term": "Process requirement",
+          "definition": "A requirement about the platform, programming language or development method."
+        },
+        {
+          "term": "Goal",
+          "definition": "A general intention of the user such as ease of use."
+        },
+        {
+          "term": "Verifiable non-functional requirement",
+          "definition": "A statement using some measure that can be objectively tested."
+        },
+        {
+          "term": "User requirements",
+          "definition": "Abstract statements of services and constraints, readable by everybody."
+        },
+        {
+          "term": "System requirements",
+          "definition": "Detailed, precise statements of services and constraints that cover all cases and are useful for design and development."
+        },
+        {
+          "term": "Stakeholder",
+          "definition": "Any person or organization affected by the system who has a legitimate interest."
+        },
+        {
+          "term": "Requirements elicitation",
+          "definition": "Working with stakeholders to find out about the application domain, the services and the operational constraints; also called requirements discovery."
+        },
+        {
+          "term": "Ethnography",
+          "definition": "An observational technique where a social scientist observes and analyses how people actually work."
+        },
+        {
+          "term": "Scenario",
+          "definition": "A structured form of user story with a starting situation, normal flow, what can go wrong, concurrent activities and the final state."
+        },
+        {
+          "term": "Brainstorming",
+          "definition": "A group technique for generating ideas in an atmosphere free of criticism, with a Storm and a Calm phase."
+        },
+        {
+          "term": "Structured specification",
+          "definition": "A way of writing requirements in a standard form that limits the writer's freedom."
+        },
+        {
+          "term": "Use case",
+          "definition": "A kind of scenario in the UML that identifies the actors in an interaction and describes the interaction."
+        },
+        {
+          "term": "Software requirements document",
+          "definition": "The official statement of what is required of the system developers, containing user requirements and system requirements specification."
+        },
+        {
+          "term": "Requirements validation",
+          "definition": "Demonstrating that the requirements define the system that the customer really wants."
+        },
+        {
+          "term": "Requirements management",
+          "definition": "Managing changing requirements during requirements engineering and system development."
+        }
+      ],
+      "oral": [
+        {
+          "concept": "What is the difference between functional and non-functional requirements?",
+          "answer": "Functional requirements are the specific services or functions the system must provide. Non-functional requirements define system properties and constraints such as performance, reliability, security and usability, and they may be more critical than functional ones, because if they are not met the system may be useless. Non-functional requirements are grouped as product, organizational and external requirements."
+        },
+        {
+          "concept": "What is the difference between user requirements and system requirements?",
+          "answer": "User requirements are abstract points describing the services and constraints of the system in abstract, readable by everybody. System requirements are a more detailed description, precise and covering all cases, and useful for design and development. For example, a user requirement for monthly cost reports is broken into numbered system requirements 1.1 to 1.5."
+        },
+        {
+          "concept": "How do you make a non-functional requirement testable?",
+          "answer": "A goal is a general intention of the user, such as ease of use. A verifiable non-functional requirement states a measure that can be objectively tested, for example that staff can use all functions after four hours of training and make no more than two errors per hour. Metrics such as response time, training time, mean time to failure and time to restart help to express this."
+        },
+        {
+          "concept": "What are the elicitation techniques, and what are the problems of elicitation?",
+          "answer": "The techniques are brainstorming, interviews, document analysis, interface analysis, ethnography, use cases and scenarios, prototyping and questionnaires. The problems are that stakeholders don't know what they want, express requirements in their own terms, may have conflicting requirements, and change the requirements during analysis."
+        },
+        {
+          "concept": "What are the ways of writing a system requirements specification?",
+          "answer": "There are four: natural language, structured natural language, graphical notations and mathematical specifications. Natural language is expressive and universal. Structured specifications limit the writer's freedom and fit embedded control systems but may be too rigid for business systems. Graphical notations use UML use case and sequence diagrams, and mathematical specifications are unambiguous but most customers don't understand them."
+        },
+        {
+          "concept": "How are requirements validated and managed?",
+          "answer": "Validation demonstrates that the requirements define the system the customer really wants, because requirements error costs are high. It checks validity, consistency, completeness, realism and verifiability, using reviews, prototyping and test-case generation. Management keeps track of individual requirements and the links between dependent ones, and uses a formal process for change proposals."
+        }
+      ],
+      "professorQuestions": [],      "recap": [
+        "Requirements are the services and constraints produced by the requirements engineering process.",
+        "Functional requirements are services. Non-functional requirements are properties and constraints, grouped as product, organizational and external, and should be made verifiable with a measure.",
+        "User requirements are abstract and for everybody. System requirements are detailed and precise.",
+        "Stakeholders are anyone affected by the system: end users, system managers, system owners and external stakeholders.",
+        "The four activities are elicitation and analysis, specification, validation and management, and they are interleaved.",
+        "Elicitation techniques: interviews, ethnography, scenarios and stories, analysis of existing systems, documentation review, brainstorming, questionnaires.",
+        "Specification notations: natural language, structured natural language, graphical notations, mathematical specifications. The requirements document says what, not how.",
+        "Validation checks validity, consistency, completeness, realism and verifiability. Management tracks change and the links between requirements."
+      ]
+    },
+    /* ================================================================ 5 */
     {
       title: "Requirements Engineering",
       summary:
@@ -191,7 +2846,7 @@ window.SUBJECTS["software-engineering"] = {
                 ["Side effects", "None."]
               ],
               caption:
-                "The complete structured specification of the insulin pump requirement (slides 8 and 9). The last sentence of the Action field is worded as it appears on the slide; see Needs Checking."
+                "The complete structured specification of the insulin pump requirement (slides 8 and 9). The last sentence of the Action field is copied as it appears on the slide, where it has no main verb after then."
             }
           ]
         },
@@ -481,29 +3136,6 @@ window.SUBJECTS["software-engineering"] = {
       professorNote:
         "These ten questions are the Test Yourself block on slides 60 and 61 of this file. They revise earlier weeks of the course (agile methods, RUP, scrum, process models), not the requirements material of this lecture, so none of them can be answered from this lecture and the page says so rather than guessing. The options are set inline here because this field holds one block of text.",
 
-      needsChecking: [
-        {
-          text:
-            "The last sentence of the Action field in the insulin pump structured specification reads: If the result, is rounded to zero then the minimum dose that can be delivered. As printed, the sentence has no main verb after then. It has been copied exactly as it appears and not repaired.",
-          where: "Slide 9"
-        },
-        {
-          text:
-            "Slides 27 to 59 of this file are the business model canvas, which is not requirements engineering. Because the same slides open the week 6 file, they are covered in Lecture 2 and only cross-referenced here. If the professor counts them as part of this lecture, that is the one place where this lecture does not carry the file's content.",
-          where: "Slides 27 to 59"
-        },
-        {
-          text:
-            "The Test Yourself block on slides 60 and 61 asks about agile methods, RUP, scrum and process models. None of the ten questions is answered by the material in this file, so all ten are shown with the page's standard not-available answer instead of an invented one.",
-          where: "Slides 60 and 61"
-        },
-        {
-          text:
-            "Slide 24 lists five characteristics of excellent requirements (correct, unambiguous, complete, consistent, verifiable) while slide 22 lists five requirements checks (validity, consistency, completeness, realism, verifiability). The two lists overlap but are not identical: realism has no matching characteristic. Both are presented as the slides give them.",
-          where: "Slides 22 and 24"
-        }
-      ],
-
       recap: [
         "Requirements engineering has four generic activities: elicitation and analysis, specification, validation, management. In practice they are interleaved.",
         "User requirements must be readable by non-technical customers; system requirements are more detailed and may be technical.",
@@ -515,7 +3147,7 @@ window.SUBJECTS["software-engineering"] = {
         "Requirements management tracks changing requirements and the links between them so the impact of a change can be assessed."
       ]
     },
-    /* ================================================================ 2 */
+    /* ================================================================ 6 */
     {
       title: "Business models and requirements in context",
       summary:
@@ -1035,44 +3667,6 @@ window.SUBJECTS["software-engineering"] = {
         }
       ],
 
-      needsChecking: [
-        {
-          text:
-            "The file contains no questions from the professor, so this lecture has no Professor's Questions & Answers section. Nothing was invented to fill it.",
-          where: "Whole file"
-        },
-        {
-          text:
-            "The business model material appears twice in the course files: slides 27 to 59 of the week 5 file and slides 2 to 34 of this file. The two are the same slides, and the canvas is taught here once. Lecture 1 cross-references it rather than repeating it.",
-          where: "Slides 2 to 34"
-        },
-        {
-          text:
-            "The market segmentation slide names five levels (segments, niches, local areas, individuals and mass marketing) but only defines mass marketing and niche marketing. The other three are named and not described, so they are listed as named and not given a definition here.",
-          where: "Slides 8 and 9"
-        },
-        {
-          text:
-            "The channels slide lists own direct and partner indirect, then lists web sales, own stores, partner, stores and wholesaler as channel types. Partner and stores appear to be two separate entries on the slide, which is unclear as written; they are reproduced in the order given.",
-          where: "Slide 13"
-        },
-        {
-          text:
-            "The examples of the canvas (slides 31 to 33) are pictures of filled-in canvases with no readable text in the file, and the two links on slide 34 point outside the course. No example business is described in text anywhere in the file, so none is presented as the professor's.",
-          where: "Slides 31 to 34"
-        },
-        {
-          text:
-            "The Mentcare context diagram (slide 44) is an image with no text in the file. Only the ATM context (slide 45) could be reconstructed, so that is the context model shown in this lecture.",
-          where: "Slide 44"
-        },
-        {
-          text:
-            "The sequence diagram for view patient information (slide 63) and the use case diagrams on slides 51 and 52 are images with no readable labels in the file. The notation is reconstructed from slides 57 to 61, which do have labels, and the Mentcare use cases are taken from the labels that are legible in the week 5 file.",
-          where: "Slides 51, 52 and 63"
-        }
-      ],
-
       recap: [
         "A business model describes the rationale of how an organization creates, delivers and captures value.",
         "The canvas has nine blocks: customer segments, value propositions, channels, customer relationships, revenue streams, key resources, key activities, key partnerships, cost structure.",
@@ -1084,7 +3678,7 @@ window.SUBJECTS["software-engineering"] = {
         "In a sequence diagram: lifelines, activations, messages, and order read from top to bottom."
       ]
     },
-    /* ================================================================ 3 */
+    /* ================================================================ 7 */
     {
       title: "Architectural Design",
       summary:
@@ -1657,39 +4251,6 @@ window.SUBJECTS["software-engineering"] = {
         }
       ],
 
-      needsChecking: [
-        {
-          text:
-            "The file contains no questions from the professor, so this lecture has no Professor's Questions & Answers section. Nothing was invented to fill it.",
-          where: "Whole file"
-        },
-        {
-          text:
-            "The figures on slides 5, 14, 15, 19, 20, 24, 28, 34, 38, 40, 43, 44, 47, 51 and 53 are images. Their labels were read from the rendered pages and redrawn here. The LIBSYS figure (slide 20) and the web application using MVC (slide 15) carry no readable text, so neither is reconstructed.",
-          where: "Slides 15 and 20"
-        },
-        {
-          text:
-            "Slide 3 lists the topics as architectural design decisions, architectural views, architectural patterns and application architectures. The file contains no separate section on architectural views beyond the mention in that list, and no section on architectural design decisions as such, so neither is given a section here.",
-          where: "Slide 3"
-        },
-        {
-          text:
-            "The section heading on slide 29 reads Pipe and filter architecture, and the slide describes functional transformations. The heading on slide 32 calls the same thing an Architectural Style. Both words are used on the slides for the same idea, and the lecture keeps them as the slides do.",
-          where: "Slides 29 to 33"
-        },
-        {
-          text:
-            "The Arabic annotation on slide 33 explains the pipeline example as counting how many times a 404 error appears in the server log for each IP address. It is reported here in English because this lecture is in English; the technical command itself is unchanged.",
-          where: "Slide 33"
-        },
-        {
-          text:
-            "The order in the file puts Application architectures after the patterns and before the three application types, and there is no separate concluding slide. The lecture follows the file's order and ends with the two compiler architectures, which is where the file ends.",
-          where: "Slides 35 to 53"
-        }
-      ],
-
       recap: [
         "Architectural design designs the overall structure of the system; its output is an architectural model of communicating components.",
         "An explicit architecture gives stakeholder communication, system analysis, and large-scale reuse.",
@@ -1701,7 +4262,7 @@ window.SUBJECTS["software-engineering"] = {
         "A compiler is a language processing system, and it can be built as a repository, as a pipe and filter, or as a composite of both."
       ]
     },
-    /* ================================================================ 4 */
+    /* ================================================================ 8 */
     {
       title: "Software Testing",
       summary:
@@ -2013,7 +4574,7 @@ window.SUBJECTS["software-engineering"] = {
               ],
               output: "FAILED",
               why:
-                "This is an interpretation, not something the slide states: three plus minus two is one, so an assertion that the result equals five cannot hold, and by the rule on the automated testing slide a false assertion means the test has failed. The slide shows the code without stating the result. If the intended point was that the test should pass, then the expected value in the assertion is wrong; either way it is listed in Needs Checking rather than corrected here.",
+                "This is an interpretation, not something the slide states: three plus minus two is one, so an assertion that the result equals five cannot hold, and by the rule on the automated testing slide a false assertion means the test has failed. The slide shows the code without stating the result. If the intended point was that the test should pass, then the expected value in the assertion is wrong; either way it is not corrected here.",
               caption: "Slide 23."
             }
           ]
@@ -2197,39 +4758,6 @@ window.SUBJECTS["software-engineering"] = {
           concept: "What is regression testing, and how is testing different from debugging?",
           answer:
             "Regression testing is running all your tests after every change, to check that changes have not broken previously working code. It is expensive in a manual process but simple and straightforward with automated testing, and tests must run successfully before a change is committed. Testing and debugging are distinct: verification and validation establishes the existence of defects, while debugging locates and repairs them, by formulating a hypothesis about program behaviour and then testing that hypothesis to find the system error."
-        }
-      ],
-
-      needsChecking: [
-        {
-          text:
-            "The file contains no questions from the professor, so this lecture has no Professor's Questions & Answers section. Nothing was invented to fill it.",
-          where: "Whole file"
-        },
-        {
-          text:
-            "The second JUnit test asserts that 3 + (-2) equals 5. The slide shows the code without saying whether the test passes, and the arithmetic gives 1, so the assertion cannot hold. The code is reproduced exactly and the expected result is marked as an interpretation rather than presented as the professor's.",
-          where: "Slide 23"
-        },
-        {
-          text:
-            "The interface testing section is split across slides 26 and 27, and slide 27 repeats the heading Interface testing and continues the list of interface types. The lecture merges them into one section because the slide numbers do not indicate a new topic.",
-          where: "Slides 26 and 27"
-        },
-        {
-          text:
-            "The regression testing slide ends with an Arabic sentence that explains the purpose, roughly that you must make sure the newly added code has not caused errors in other places. It is reported in English in this lecture because the lecture is in English.",
-          where: "Slide 35"
-        },
-        {
-          text:
-            "The figures on slides 8, 12, 25 and 33 are images. Slides 8, 12 and 33 are reconstructed from their labels; slide 25 carries only the heading Interface testing, with no diagram content in the file, so nothing is reconstructed for it.",
-          where: "Slides 8, 12, 25 and 33"
-        },
-        {
-          text:
-            "The JUnit code is JUnit 3 (it imports junit.framework.TestCase and extends TestCase). The slides do not mention the version beyond the class name, which contains Junit3. It is presented as it appears.",
-          where: "Slides 22 and 23"
         }
       ],
 
