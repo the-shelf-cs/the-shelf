@@ -1,0 +1,177 @@
+{
+ "version": 1,
+ "note": "Stable lecture IDs. One entry per subject, one line per lecture, in the same order the lectures appear in the subject's content file. `lecture_id` is the permanent name used by the Markdown files and by the generated bundle; `index` is where that lecture sits in the content file (0 = first lecture); `title` is only for humans and for the drift check. If a lecture title changes, update `title` here. If lectures are reordered or inserted, update `index` here, then rebuild. Never reuse a retired lecture_id for a different lecture.",
+ "subjects": {
+  "software-engineering": {
+   "lectures": [
+    {
+     "lecture_id": "lecture-01",
+     "index": 0,
+     "title": "Requirements Engineering"
+    },
+    {
+     "lecture_id": "lecture-02",
+     "index": 1,
+     "title": "Business models and requirements in context"
+    },
+    {
+     "lecture_id": "lecture-03",
+     "index": 2,
+     "title": "Architectural Design"
+    },
+    {
+     "lecture_id": "lecture-04",
+     "index": 3,
+     "title": "Software Testing"
+    }
+   ]
+  },
+  "assembly": {
+   "lectures": [
+    {
+     "lecture_id": "lecture-01",
+     "index": 0,
+     "title": "Assembly Language: An Introduction"
+    },
+    {
+     "lecture_id": "lecture-02",
+     "index": 1,
+     "title": "Segments, Registers, the Stack and the Loader"
+    },
+    {
+     "lecture_id": "lecture-03",
+     "index": 2,
+     "title": "The Debug Program"
+    },
+    {
+     "lecture_id": "lecture-04",
+     "index": 3,
+     "title": "Requirements for Coding in Assembly Language"
+    },
+    {
+     "lecture_id": "lecture-05",
+     "index": 4,
+     "title": "Assembling, Linking, and Executing Programs"
+    },
+    {
+     "lecture_id": "lecture-06",
+     "index": 5,
+     "title": "Data Transfer Instructions and Addressing Modes"
+    },
+    {
+     "lecture_id": "lecture-07",
+     "index": 6,
+     "title": "Short, Near and Far Jumps, Loops and Procedures"
+    },
+    {
+     "lecture_id": "lecture-08",
+     "index": 7,
+     "title": "Machine Language: How Instructions Become Bytes"
+    }
+   ]
+  },
+  "logic-programming": {
+   "lectures": [
+    {
+     "lecture_id": "lecture-01",
+     "index": 0,
+     "title": "Declarative vs Imperative Programming, Logic and Reasoning"
+    },
+    {
+     "lecture_id": "lecture-02",
+     "index": 1,
+     "title": "Propositional Logic: Syntax and Semantics"
+    },
+    {
+     "lecture_id": "lecture-03",
+     "index": 2,
+     "title": "Natural Deduction: Inference Rules, Replacement Rules and Reasoning Procedures"
+    },
+    {
+     "lecture_id": "lecture-04",
+     "index": 3,
+     "title": "First Order Logic: Predicates, Quantifiers and Reasoning"
+    },
+    {
+     "lecture_id": "lecture-05",
+     "index": 4,
+     "title": "Propositional Resolution and Clausal Form"
+    },
+    {
+     "lecture_id": "lecture-06",
+     "index": 5,
+     "title": "Relational Resolution: Substitution, Unification and CNF"
+    },
+    {
+     "lecture_id": "lecture-07",
+     "index": 6,
+     "title": "Predicate Resolution: The Procedure and Its Proofs"
+    },
+    {
+     "lecture_id": "lecture-08",
+     "index": 7,
+     "title": "Horn Clauses and Prolog Programs"
+    },
+    {
+     "lecture_id": "lecture-09",
+     "index": 8,
+     "title": "Prolog Program Execution: Unification, Backtracking, Cut and Negation"
+    },
+    {
+     "lecture_id": "lecture-10",
+     "index": 9,
+     "title": "Recursion, Tail Recursion and List Processing"
+    },
+    {
+     "lecture_id": "lecture-11",
+     "index": 10,
+     "title": "Prolog Databases, String Handling and File I/O"
+    }
+   ]
+  },
+  "computer-networks": {
+   "lectures": [
+    {
+     "lecture_id": "lecture-01",
+     "index": 0,
+     "title": "What the Internet Is: Nuts and Bolts, Protocols, Delay and Layering"
+    },
+    {
+     "lecture_id": "lecture-02",
+     "index": 1,
+     "title": "Applications on the Internet: HTTP, Cookies, DNS, P2P and Sockets"
+    },
+    {
+     "lecture_id": "lecture-03",
+     "index": 2,
+     "title": "The Transport Layer: Multiplexing, Reliable Transfer, TCP and Congestion"
+    },
+    {
+     "lecture_id": "lecture-04",
+     "index": 3,
+     "title": "The Network Layer, Data Plane: Routers, IP, NAT and Generalized Forwarding"
+    },
+    {
+     "lecture_id": "lecture-05",
+     "index": 4,
+     "title": "Network Protocols in Practice: ARP to TCP/IP and the LAN Standards"
+    },
+    {
+     "lecture_id": "lecture-06",
+     "index": 5,
+     "title": "IP Addressing: Classes, Masks, Subnets, NAT and IPv6"
+    },
+    {
+     "lecture_id": "lecture-07",
+     "index": 6,
+     "title": "Routing: Delivery Schemes, Distance Vector, Link State and Path Vector"
+    },
+    {
+     "lecture_id": "lecture-08",
+     "index": 7,
+     "title": "Ethernet Technologies: CSMA/CD, Fast Ethernet and Gigabit Ethernet"
+    }
+   ]
+  }
+ }
+}

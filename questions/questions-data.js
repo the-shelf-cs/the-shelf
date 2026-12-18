@@ -1,0 +1,12942 @@
+/* ==========================================================================
+   questions/questions-data.js
+   GENERATED FILE. Do not edit by hand: your changes will be lost.
+
+   Source of truth: questions/<subject-slug>/<lecture-id>.md
+   Rebuild with:    node tools/build-questions.mjs
+
+   Registered on window.QUESTION_BANK, keyed by subject slug, then by the
+   stable lecture_id from questions/manifest.json. Loaded by index.html once,
+   before js/app.js. Contains no executable content: every string is JSON.
+   ========================================================================== */
+
+window.QUESTION_BANK = window.QUESTION_BANK || {};
+(function (bank) {
+  for (var slug in bank) {
+    if (Object.prototype.hasOwnProperty.call(bank, slug)) window.QUESTION_BANK[slug] = bank[slug];
+  }
+})({
+  "assembly": {
+    "slug": "assembly",
+    "code": "CS214P",
+    "name": "Assembly Language",
+    "demo": false,
+    "lectures": {
+      "lecture-01": {
+        "lectureId": "lecture-01",
+        "index": 0,
+        "title": "Assembly Language: An Introduction",
+        "demo": false,
+        "source": "questions/assembly/lecture-01.md",
+        "counts": {
+          "mcq": 9,
+          "tf": 5,
+          "oral": 5,
+          "total": 19
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which program translates a program written in assembly language into machine language?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The compiler"
+              },
+              {
+                "label": "B",
+                "text": "The assembler"
+              },
+              {
+                "label": "C",
+                "text": "The linker"
+              },
+              {
+                "label": "D",
+                "text": "The loader"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slides define the assembler as the program that translates assembly language into machine language. A compiler goes from a high-level language to assembly, and the linker and loader work on the object and executable files later in the chain.",
+            "difficulty": "Easy",
+            "topic": "Levels of programming",
+            "source": "Lecture 1, levels of programming"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "How many machine instructions does one assembly language instruction correspond to?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Exactly one"
+              },
+              {
+                "label": "B",
+                "text": "At least two"
+              },
+              {
+                "label": "C",
+                "text": "As many as the compiler decides"
+              },
+              {
+                "label": "D",
+                "text": "It depends on the length of the line"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Assembly is a low-level language with a one-to-one correspondence to machine code: each assembly instruction is one machine instruction. This is the property that separates it from a high-level language, where one statement generates many low-level instructions.",
+            "difficulty": "Easy",
+            "topic": "What is assembly language",
+            "source": "Lecture 1, levels of programming"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "The 8086 has 1MB of memory and, on these slides, a word size of one byte. How many bits wide is its address bus?",
+            "options": [
+              {
+                "label": "A",
+                "text": "16 bits"
+              },
+              {
+                "label": "B",
+                "text": "20 bits"
+              },
+              {
+                "label": "C",
+                "text": "24 bits"
+              },
+              {
+                "label": "D",
+                "text": "32 bits"
+              }
+            ],
+            "answer": "B",
+            "explanation": "1MB is 2^20 bytes, and with one byte per word that is 2^20 words, so 20 bits are needed to name every word. The slide's own question \"How many bits for address bus?\" is answered with 20 bits.",
+            "difficulty": "Medium",
+            "topic": "Intel 8086",
+            "source": "Lecture 1, the 8086 slides"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "How is the value 0529H stored in memory on an x86 processor?",
+            "options": [
+              {
+                "label": "A",
+                "text": "05 at the lower address, 29 at the higher"
+              },
+              {
+                "label": "B",
+                "text": "29 at the lower address, 05 at the higher"
+              },
+              {
+                "label": "C",
+                "text": "Both bytes in the same location"
+              },
+              {
+                "label": "D",
+                "text": "05 only, since the low byte is dropped"
+              }
+            ],
+            "answer": "B",
+            "explanation": "x86 is little-endian: the least significant byte is stored at the lowest address. The low byte 29H goes to the lower address and the high byte 05H to the next one up.",
+            "difficulty": "Easy",
+            "topic": "Little-endian storage",
+            "source": "Lecture 1, addressing data in memory"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "A location is given as the segment:offset pair 04F00h:0003h. What absolute address does it name?",
+            "options": [
+              {
+                "label": "A",
+                "text": "04F03h"
+              },
+              {
+                "label": "B",
+                "text": "04F30h"
+              },
+              {
+                "label": "C",
+                "text": "4F003h"
+              },
+              {
+                "label": "D",
+                "text": "00034F00h"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The two parts are added: 04F00h + 0003h = 04F03h. The result is the 20-bit absolute address of the location.",
+            "difficulty": "Easy",
+            "topic": "Absolute and segment:offset addresses",
+            "source": "Lecture 1, absolute addresses"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "Where does the 8086's memory map place video RAM?",
+            "options": [
+              {
+                "label": "A",
+                "text": "640K starting at 00000h"
+              },
+              {
+                "label": "B",
+                "text": "128K starting at A0000h"
+              },
+              {
+                "label": "C",
+                "text": "256K starting at C0000h"
+              },
+              {
+                "label": "D",
+                "text": "The top of the 1MB space"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide's memory map gives RAM 640K from 00000h, video RAM 128K from A0000h, and ROM 256K from C0000h.",
+            "difficulty": "Medium",
+            "topic": "The 8086 memory map",
+            "source": "Lecture 1, the 8086 memory map"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "What does the control unit of the processor do?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It performs the arithmetic and logic operations"
+              },
+              {
+                "label": "B",
+                "text": "It stores the values being worked on"
+              },
+              {
+                "label": "C",
+                "text": "It directs the operation of the processor"
+              },
+              {
+                "label": "D",
+                "text": "It carries the address to memory"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The slides separate the two parts of the processor: the ALU performs arithmetic and logic operations, and the control unit directs the operation.",
+            "difficulty": "Easy",
+            "topic": "The CPU",
+            "source": "Lecture 1, the CPU and the three buses"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "In which order does the processor carry out its three repeating steps?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Decode, fetch, execute"
+              },
+              {
+                "label": "B",
+                "text": "Fetch, execute, decode"
+              },
+              {
+                "label": "C",
+                "text": "Fetch, decode, execute"
+              },
+              {
+                "label": "D",
+                "text": "Execute, fetch, decode"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The processor reads the instruction (fetch), works out what it is (decode), and carries it out (execute), then repeats.",
+            "difficulty": "Easy",
+            "topic": "Fetch, decode, execute",
+            "source": "Lecture 1, fetch, decode, execute"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "Which statement about the 8086's data bus is correct?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It is 8 bits wide, so one word is fetched at a time"
+              },
+              {
+                "label": "B",
+                "text": "It is 16 bits wide, so two words are fetched at a time"
+              },
+              {
+                "label": "C",
+                "text": "It is 20 bits wide, one bit per address line"
+              },
+              {
+                "label": "D",
+                "text": "It is 32 bits wide, so four words are fetched at a time"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The data bus is 16 bits wide and a word is 8 bits on these slides, so two words are transferred at a time. That is the slide's answer to \"How many words can be fetched from a memory at a time?\".",
+            "difficulty": "Medium",
+            "topic": "Intel 8086",
+            "source": "Lecture 1, the 8086 slides"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "A program written in assembly language for the 8086 can be assembled unchanged for a different processor family.",
+            "answer": false,
+            "correction": "A program written in assembly language is specific to one processor family; the instructions and registers it names belong to that processor, so it has to be rewritten or reassembled from different source for a different family.",
+            "explanation": "Assembly is a low-level language designed for a specific processor, which is why the slides call it machine specific.",
+            "difficulty": "Easy",
+            "topic": "What is assembly language",
+            "source": "Lecture 1, levels of programming"
+          },
+          {
+            "id": "TF-002",
+            "statement": "One statement in a high-level language can generate many low-level instructions.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "A high-level language is designed to eliminate the technicality of low-level hardware details, and one statement expands into many low-level instructions through the compiler.",
+            "difficulty": "Easy",
+            "topic": "Levels of programming",
+            "source": "Lecture 1, levels of programming"
+          },
+          {
+            "id": "TF-003",
+            "statement": "An absolute address on the 8086 is a 20-bit value that directly references a specific memory location.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The 20-bit width follows from the 1MB address space, and an absolute address names one location directly, without a segment and an offset to add.",
+            "difficulty": "Easy",
+            "topic": "Absolute and segment:offset addresses",
+            "source": "Lecture 1, absolute addresses"
+          },
+          {
+            "id": "TF-004",
+            "statement": "Storing the value 0529H takes two words, because a word is one byte on these slides.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "With a word size of one byte, each byte of the value occupies one word, so 0529H occupies two words at consecutive addresses.",
+            "difficulty": "Medium",
+            "topic": "Little-endian storage",
+            "source": "Lecture 1, addressing data in memory"
+          },
+          {
+            "id": "TF-005",
+            "statement": "The ROM region of the 8086 memory map is 256K starting at C0000h.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The map gives RAM 640K at 00000h, video RAM 128K at A0000h, and ROM 256K at C0000h.",
+            "difficulty": "Medium",
+            "topic": "The 8086 memory map",
+            "source": "Lecture 1, the 8086 memory map"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "What is assembly language, and why is it called a low-level language?",
+            "modelAnswer": "Assembly language is a programming language whose instructions are written in a symbolic format designed for one specific processor, and each of its instructions corresponds to exactly one machine instruction. It is called low-level because it sits one step above the machine's own binary code and keeps the processor's own view of the world: the programmer names registers, memory addresses and individual instructions, rather than describing a problem in general terms the way a high-level language does. The translation to machine language is done by the assembler.",
+            "keyPoints": [
+              "Instructions are symbolic but tied to one processor family.",
+              "One assembly instruction equals one machine instruction.",
+              "The assembler does the translation.",
+              "A high-level language hides hardware detail and expands one statement into many instructions."
+            ],
+            "difficulty": "Easy",
+            "topic": "What is assembly language",
+            "source": "Lecture 1, levels of programming"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain the three levels of programming and how each level is translated into the level below it.",
+            "modelAnswer": "The three levels are machine language, low-level assembly language, and high-level language. Machine language is the sequence of ones and zeros the processor executes directly, one instruction at a time. Assembly language writes those same instructions symbolically, so it needs only the assembler to become machine language. A high-level language removes the hardware detail, and one of its statements can generate many low-level instructions, so it needs the compiler to become assembly language and then the assembler to become machine language. The chain is therefore high-level to assembly by compiler, and assembly to machine by assembler.",
+            "keyPoints": [
+              "Machine language is executed directly.",
+              "Assembly maps one instruction to one machine instruction and is translated by the assembler.",
+              "A compiler turns high-level language into assembly.",
+              "The full path is high-level, then assembly, then machine language."
+            ],
+            "difficulty": "Medium",
+            "topic": "Levels of programming",
+            "source": "Lecture 1, levels of programming"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Given a memory size and a word size, how do you work out how many bits the address bus needs? Apply it to the 8086.",
+            "modelAnswer": "Divide the memory size by the word size to get the number of words, then take the base-2 logarithm of that number, because each address bit doubles the number of words that can be named. On the 8086 the memory is 1MB and, on these slides, the word size is one byte, so there are 2^20 words and the address bus needs 20 bits. The same reasoning explains the data bus: it is 16 bits wide and a word is 8 bits, so two words are fetched at a time.",
+            "keyPoints": [
+              "Number of words equals memory size divided by word size.",
+              "Address bits equal log base 2 of the number of words.",
+              "1MB with one byte per word gives 2^20 words and 20 address bits.",
+              "A 16-bit data bus with 8-bit words moves two words per transfer."
+            ],
+            "difficulty": "Medium",
+            "topic": "Intel 8086",
+            "source": "Lecture 1, the 8086 slides"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Why does the 8086 use a segment and an offset instead of a single address, and how do the two combine?",
+            "modelAnswer": "The 8086 has 16-bit registers, so a register can hold only 16 bits, while the address space needs 20 bits to reach all of 1MB. A single 16-bit register therefore cannot hold a complete address. The processor splits the address into two 16-bit parts, the start of a segment and an offset into it, and adds them to produce the 20-bit absolute address. For example 04F00h with offset 0003h gives 04F03h. This keeps every address expressible with the registers the processor actually has.",
+            "keyPoints": [
+              "Registers are 16 bits; the address space is 20 bits.",
+              "A segment start plus an offset are added to form the absolute address.",
+              "04F00h:0003h gives 04F03h.",
+              "The pair lets 16-bit registers reach the whole 1MB."
+            ],
+            "difficulty": "Medium",
+            "topic": "Absolute and segment:offset addresses",
+            "source": "Lecture 1, absolute addresses"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "What does little-endian mean, and how is the value 0529H stored?",
+            "modelAnswer": "Little-endian is the x86 rule that the least significant byte of a value is stored at the lowest address. For 0529H the least significant byte is 29H, so 29H goes at the lower address and 05H at the next address up. With a word size of one byte on these slides, each byte occupies one word, so the value takes two words: 29 at the first address and 05 at the one after it. Reading the two bytes back in address order would give 2905, so the processor must know the order to reassemble the value correctly.",
+            "keyPoints": [
+              "Least significant byte at the lowest address.",
+              "29H at the lower address, 05H at the higher one.",
+              "Two bytes means two words when a word is one byte.",
+              "The order is a property of the processor, not of the value."
+            ],
+            "difficulty": "Medium",
+            "topic": "Little-endian storage",
+            "source": "Lecture 1, addressing data in memory"
+          }
+        ]
+      },
+      "lecture-02": {
+        "lectureId": "lecture-02",
+        "index": 1,
+        "title": "Segments, Registers, the Stack and the Loader",
+        "demo": false,
+        "source": "questions/assembly/lecture-02.md",
+        "counts": {
+          "mcq": 9,
+          "tf": 5,
+          "oral": 4,
+          "total": 18
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "A segment must begin on a paragraph boundary. Which of these addresses is a valid segment start?",
+            "options": [
+              {
+                "label": "A",
+                "text": "038E5H"
+              },
+              {
+                "label": "B",
+                "text": "038E0H"
+              },
+              {
+                "label": "C",
+                "text": "038E2H"
+              },
+              {
+                "label": "D",
+                "text": "038EFH"
+              }
+            ],
+            "answer": "B",
+            "explanation": "A paragraph boundary is an address divisible by decimal 16, which in hex means the rightmost digit is zero. 038E0H is the only one of the four whose last hex digit is zero, and it is the address the lecture restores from DS = 038E.",
+            "difficulty": "Easy",
+            "topic": "Segments and addressing",
+            "source": "Lecture 2, segments and addressing"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "With DS = 038EH and offset 0032H, what is the actual memory address used by the processor?",
+            "options": [
+              {
+                "label": "A",
+                "text": "038E2H"
+              },
+              {
+                "label": "B",
+                "text": "03912H"
+              },
+              {
+                "label": "C",
+                "text": "0391EH"
+              },
+              {
+                "label": "D",
+                "text": "0410EH"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The segment register does not store the trailing zero, so the segment start is 038E0H. Adding the offset gives 038E0H + 0032H = 03912H. This is the slide's own worked question.",
+            "difficulty": "Easy",
+            "topic": "Segments and addressing",
+            "source": "Lecture 2, segments and addressing"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Which pair of registers names the next instruction to be executed?",
+            "options": [
+              {
+                "label": "A",
+                "text": "SS:SP"
+              },
+              {
+                "label": "B",
+                "text": "DS:BX"
+              },
+              {
+                "label": "C",
+                "text": "CS:IP"
+              },
+              {
+                "label": "D",
+                "text": "ES:DI"
+              }
+            ],
+            "answer": "C",
+            "explanation": "CS holds the start of the code segment and IP holds the offset of the next instruction, so the instruction is at CS:IP. SS:SP names the top of the stack, not the next instruction.",
+            "difficulty": "Easy",
+            "topic": "The register families",
+            "source": "Lecture 2, the register families"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Which general-purpose register is the only one that can be used for indirect addressing?",
+            "options": [
+              {
+                "label": "A",
+                "text": "AX"
+              },
+              {
+                "label": "B",
+                "text": "BX"
+              },
+              {
+                "label": "C",
+                "text": "CX"
+              },
+              {
+                "label": "D",
+                "text": "DX"
+              }
+            ],
+            "answer": "B",
+            "explanation": "BX is the only general-purpose register usable for indirect addressing. CX is used to count loops and shifts, and DX pairs with AX for MUL and DIV.",
+            "difficulty": "Medium",
+            "topic": "General purpose registers",
+            "source": "Lecture 2, general purpose registers and their jobs"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "What does PUSH do to the stack?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It stores a word and then increments SP by 2"
+              },
+              {
+                "label": "B",
+                "text": "It decrements SP by 2 and stores a word at the new offset"
+              },
+              {
+                "label": "C",
+                "text": "It copies a word and leaves SP unchanged"
+              },
+              {
+                "label": "D",
+                "text": "It decrements SP by 1 and stores a byte"
+              }
+            ],
+            "answer": "B",
+            "explanation": "PUSH decrements SP by 2 first, then stores the word at the new offset, which is why the stack grows downward in memory. POP is the reverse: it copies the word and increments SP by 2.",
+            "difficulty": "Medium",
+            "topic": "The stack",
+            "source": "Lecture 2, the stack"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "How large is the program segment prefix that the loader builds, and which registers receive its address?",
+            "options": [
+              {
+                "label": "A",
+                "text": "16 bytes, into CS and IP"
+              },
+              {
+                "label": "B",
+                "text": "256 bytes, into DS and ES"
+              },
+              {
+                "label": "C",
+                "text": "64 bytes, into SS and SP"
+              },
+              {
+                "label": "D",
+                "text": "1KB, into DS and BX"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The PSP is a 256-byte block the loader builds to store program state and the command line arguments, and its address is placed in DS and ES.",
+            "difficulty": "Medium",
+            "topic": ".COM, .EXE and the loader",
+            "source": "Lecture 2, the program loader"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "What is the first instruction address executed after power-on, and where does it come from?",
+            "options": [
+              {
+                "label": "A",
+                "text": "00000H in RAM"
+              },
+              {
+                "label": "B",
+                "text": "FFFF0H in ROM, from CS = FFFF and IP = 0000"
+              },
+              {
+                "label": "C",
+                "text": "00400H in the BIOS data area"
+              },
+              {
+                "label": "D",
+                "text": "0100H in the program segment"
+              }
+            ],
+            "answer": "B",
+            "explanation": "At power-on CS = FFFF and IP = 0000, so the first instruction is at FFFF0H in ROM, where the BIOS begins. The BIOS then clears and checks memory, sets up the IVT at 0 and the BIOS data area at 40[0], and loads the bootstrap loader.",
+            "difficulty": "Medium",
+            "topic": "The operating system and the BIOS",
+            "source": "Lecture 2, what the BIOS does at boot"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "A .COM program and a .EXE program differ in how many segments they use. Which is correct?",
+            "options": [
+              {
+                "label": "A",
+                "text": "COM uses one segment for code, data and stack; .EXE uses three"
+              },
+              {
+                "label": "B",
+                "text": "COM uses three segments; .EXE uses one"
+              },
+              {
+                "label": "C",
+                "text": "Both use exactly three segments"
+              },
+              {
+                "label": "D",
+                "text": "Both use one segment, and .EXE only differs in name"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The lecture contrasts the two: a .COM file is one segment holding code, data and stack, while a .EXE file has three separate segments.",
+            "difficulty": "Easy",
+            "topic": ".COM, .EXE and the loader",
+            "source": "Lecture 2, .COM and .EXE"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "How many entries does the interrupt vector table hold, and how large is each entry?",
+            "options": [
+              {
+                "label": "A",
+                "text": "128 entries of two bytes"
+              },
+              {
+                "label": "B",
+                "text": "256 entries of four bytes"
+              },
+              {
+                "label": "C",
+                "text": "256 entries of two bytes"
+              },
+              {
+                "label": "D",
+                "text": "512 entries of four bytes"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The table holds one entry per interrupt number from 0 to 255, so 256 entries, and each entry is a four-byte segment:offset address of the routine that handles that interrupt.",
+            "difficulty": "Medium",
+            "topic": "The operating system and the BIOS",
+            "source": "Lecture 2, the IVT and the BIOS data area"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "The stack grows downward in memory, toward lower addresses.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "PUSH decrements SP by 2 before storing, so each new item goes to a lower address than the one before it.",
+            "difficulty": "Easy",
+            "topic": "The stack",
+            "source": "Lecture 2, the stack"
+          },
+          {
+            "id": "TF-002",
+            "statement": "IP always advances by exactly two bytes after an instruction executes.",
+            "answer": false,
+            "correction": "IP advances by the length of the instruction that just executed, which depends on its operands: two bytes in the loader example, and three for mov AL,[0016].",
+            "explanation": "The lecture's question on IP asks for the increment for mov AL,[0016], and the answer is 3 because that instruction is three bytes long.",
+            "difficulty": "Medium",
+            "topic": "Instruction execution",
+            "source": "Lecture 2, instruction execution and addressing"
+          },
+          {
+            "id": "TF-003",
+            "statement": "DX pairs with AX for multiplication and division.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture assigns each general-purpose register a job: BX for indirect addressing, CX for counting loops and shifts, and DX paired with AX for MUL and DIV.",
+            "difficulty": "Easy",
+            "topic": "General purpose registers",
+            "source": "Lecture 2, general purpose registers and their jobs"
+          },
+          {
+            "id": "TF-004",
+            "statement": "The segment register holds the full segment start address, including its trailing zero.",
+            "answer": false,
+            "correction": "The segment register holds only the first four hex digits; the trailing zero of the paragraph boundary is not stored and is restored when the address is formed.",
+            "explanation": "This is why DS = 038E means the segment starts at 038E0H, and why the offset is added to that restored value.",
+            "difficulty": "Medium",
+            "topic": "Segments and addressing",
+            "source": "Lecture 2, segments and addressing"
+          },
+          {
+            "id": "TF-005",
+            "statement": "The BIOS data area begins at location 40[0] and holds the status of the attached devices.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture places the BIOS data area at 40[0], inside the interrupt vector table's first page, and it records the state of the attached devices.",
+            "difficulty": "Medium",
+            "topic": "The operating system and the BIOS",
+            "source": "Lecture 2, what the BIOS does at boot"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "How is an absolute memory address formed from a segment and an offset, and why is the trailing zero not stored?",
+            "modelAnswer": "A segment begins on a paragraph boundary, which is an address divisible by decimal 16, so in hex its last digit is zero. Because that digit is always zero, the segment register stores only the first four hex digits and the zero is restored when the address is formed. The processor takes the segment start, with the zero put back, and adds the offset to it. For DS = 038E and offset 0032H, the segment start is 038E0H and the absolute address is 03912H.",
+            "keyPoints": [
+              "Paragraph boundary means the last hex digit is zero.",
+              "The register stores four hex digits; the zero is implied.",
+              "Absolute address equals segment start plus offset.",
+              "038E0H + 0032H = 03912H."
+            ],
+            "difficulty": "Medium",
+            "topic": "Segments and addressing",
+            "source": "Lecture 2, segments and addressing"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "List the register families of the 8086 and say what each family is for.",
+            "modelAnswer": "The segment registers are CS, DS, SS and ES and they hold the starts of the code, data, stack and extra segments. The pointer registers are IP, SP and BP: IP holds the offset of the next instruction, SP the offset of the top of the stack, and BP a base for a stack frame. The general-purpose registers are AX, BX, CX and DX, used for the values being processed, with BX the only one usable for indirect addressing, CX counting loops and shifts, and DX pairing with AX for MUL and DIV. The index registers are SI and DI, used for positions in a string or table. The flag register records properties of the last result.",
+            "keyPoints": [
+              "Segment: CS, DS, SS, ES.",
+              "Pointer: IP, SP, BP.",
+              "General purpose: AX, BX, CX, DX, with BX for indirect addressing, CX for counts, DX with AX for MUL and DIV.",
+              "Index: SI and DI. Plus the flag register."
+            ],
+            "difficulty": "Medium",
+            "topic": "The register families",
+            "source": "Lecture 2, the register families"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Explain what PUSH and POP do to the stack and to SP.",
+            "modelAnswer": "PUSH decrements SP by 2 and then stores the word at the new offset, so the stack grows downward in memory and the newest item sits at the lowest address used so far. The word is stored low byte first, consistent with the processor's little-endian order. POP does the reverse: it copies the word from the current offset into its destination and then increments SP by 2, which returns the stack to the state before the matching PUSH. Because each operation moves SP by two, the stack stays word aligned.",
+            "keyPoints": [
+              "PUSH decrements SP by 2, then stores.",
+              "The stack grows downward.",
+              "POP copies, then increments SP by 2.",
+              "The word is stored low byte first."
+            ],
+            "difficulty": "Medium",
+            "topic": "The stack",
+            "source": "Lecture 2, the stack"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What does the BIOS do from power-on until the program starts running?",
+            "modelAnswer": "At power-on CS = FFFF and IP = 0000, so the processor begins at FFFF0H in ROM. The BIOS there clears and checks memory, then sets up the interrupt vector table at location 0 and the BIOS data area at 40[0], which holds the status of the attached devices. It then loads the bootstrap loader from disk into memory and transfers control to it. The loader in turn builds the 256-byte program segment prefix, puts its address in DS and ES, and starts the program.",
+            "keyPoints": [
+              "First instruction at FFFF0H from CS = FFFF, IP = 0000.",
+              "The BIOS clears and checks memory.",
+              "It sets up the IVT at 0 and the BIOS data area at 40[0].",
+              "It loads the bootstrap loader, which builds the PSP and starts the program."
+            ],
+            "difficulty": "Medium",
+            "topic": "The operating system and the BIOS",
+            "source": "Lecture 2, what the BIOS does at boot"
+          }
+        ]
+      },
+      "lecture-03": {
+        "lectureId": "lecture-03",
+        "index": 2,
+        "title": "The Debug Program",
+        "demo": false,
+        "source": "questions/assembly/lecture-03.md",
+        "counts": {
+          "mcq": 9,
+          "tf": 5,
+          "oral": 4,
+          "total": 18
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "In DEBUG, what does the number 25 that you type mean?",
+            "options": [
+              {
+                "label": "A",
+                "text": "25 decimal"
+              },
+              {
+                "label": "B",
+                "text": "25H, which is 37 decimal"
+              },
+              {
+                "label": "C",
+                "text": "25 binary"
+              },
+              {
+                "label": "D",
+                "text": "An error, because numbers must be decimal"
+              }
+            ],
+            "answer": "B",
+            "explanation": "One of DEBUG's rules is that every number you type is hexadecimal, so 25 means 25H, which is 37 in decimal.",
+            "difficulty": "Easy",
+            "topic": "Rules of DEBUG commands",
+            "source": "Lecture 3, rules of DEBUG commands"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "A dump line produced by the D command has three parts. Which are they?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The command, the count and the checksum"
+              },
+              {
+                "label": "B",
+                "text": "The address of the first byte, sixteen bytes in hex, and the same sixteen bytes as ASCII"
+              },
+              {
+                "label": "C",
+                "text": "The segment, the offset and the flags"
+              },
+              {
+                "label": "D",
+                "text": "The opcode, the operands and the comment"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Each dump line shows the address of its first byte, then sixteen bytes in hexadecimal, then the same sixteen bytes shown as ASCII characters.",
+            "difficulty": "Easy",
+            "topic": "The Display command: D",
+            "source": "Lecture 3, the D command"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Which DEBUG command assembles symbolic instructions into machine code as you type them?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "label": "B",
+                "text": "U"
+              },
+              {
+                "label": "C",
+                "text": "E"
+              },
+              {
+                "label": "D",
+                "text": "T"
+              }
+            ],
+            "answer": "A",
+            "explanation": "A accepts symbolic assembly instructions and converts them into machine code in memory. U does the opposite: it turns machine code back into symbolic code.",
+            "difficulty": "Easy",
+            "topic": "The A command",
+            "source": "Lecture 3, the A command"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "What does the U command do?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Uploads a file into memory"
+              },
+              {
+                "label": "B",
+                "text": "Unassembles machine code back into symbolic code, showing the address and the bytes"
+              },
+              {
+                "label": "C",
+                "text": "Updates the registers"
+              },
+              {
+                "label": "D",
+                "text": "Undoes the last command"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Unassemble converts machine code back into symbolic code and shows the address and the bytes of each instruction, which is how you check what A actually produced.",
+            "difficulty": "Easy",
+            "topic": "The U command",
+            "source": "Lecture 3, the U command"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "The command `G=200 206` is given. What does 206 mean?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The number of instructions to execute"
+              },
+              {
+                "label": "B",
+                "text": "The breakpoint where execution stops"
+              },
+              {
+                "label": "C",
+                "text": "The number of bytes to display"
+              },
+              {
+                "label": "D",
+                "text": "The value to put in IP at the start"
+              }
+            ],
+            "answer": "B",
+            "explanation": "G runs the program, and the address after the starting address is the breakpoint: execution stops when it is reached. Here it starts at 200 and stops at 206.",
+            "difficulty": "Medium",
+            "topic": "The G command",
+            "source": "Lecture 3, commands and rules"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "Before an INT that needs a specific service, where does the function code go?",
+            "options": [
+              {
+                "label": "A",
+                "text": "In AL"
+              },
+              {
+                "label": "B",
+                "text": "In AH"
+              },
+              {
+                "label": "C",
+                "text": "In the flags"
+              },
+              {
+                "label": "D",
+                "text": "In IP"
+              }
+            ],
+            "answer": "B",
+            "explanation": "A function code is a number placed in AH before an INT to request a specific action from the interrupt service, such as 2A for the date.",
+            "difficulty": "Medium",
+            "topic": "The INT instruction",
+            "source": "Lecture 3, using the INT instruction"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "What does the PTR operator do?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It states the size of an operand, as in WORD PTR or BYTE PTR"
+              },
+              {
+                "label": "B",
+                "text": "It points the assembler at a label"
+              },
+              {
+                "label": "C",
+                "text": "It prints the registers"
+              },
+              {
+                "label": "D",
+                "text": "It sets a breakpoint"
+              }
+            ],
+            "answer": "A",
+            "explanation": "PTR states the size of an operand when the instruction itself does not make it clear: WORD PTR for two bytes and BYTE PTR for one.",
+            "difficulty": "Medium",
+            "topic": "The PTR operator",
+            "source": "Lecture 3, using the PTR operator"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "Which command runs a single instruction and then shows the registers?",
+            "options": [
+              {
+                "label": "A",
+                "text": "R"
+              },
+              {
+                "label": "B",
+                "text": "T"
+              },
+              {
+                "label": "C",
+                "text": "P"
+              },
+              {
+                "label": "D",
+                "text": "E"
+              }
+            ],
+            "answer": "B",
+            "explanation": "T traces one instruction and shows the registers after it, including how far IP advanced. R shows and edits the registers without executing anything, and P runs a whole procedure or interrupt routine.",
+            "difficulty": "Easy",
+            "topic": "The T command",
+            "source": "Lecture 3, E, R and T"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "How many software interrupts can the INT instruction name?",
+            "options": [
+              {
+                "label": "A",
+                "text": "8"
+              },
+              {
+                "label": "B",
+                "text": "16"
+              },
+              {
+                "label": "C",
+                "text": "256"
+              },
+              {
+                "label": "D",
+                "text": "1024"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The interrupt vector table has an entry for every interrupt number from 0 to 255, so INT X can name 256 different interrupts.",
+            "difficulty": "Medium",
+            "topic": "The INT instruction",
+            "source": "Lecture 3, using the INT instruction"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "In DEBUG, upper case and lower case letters mean different things, so commands must be typed in capitals.",
+            "answer": false,
+            "correction": "Case does not matter in DEBUG: commands work the same whether typed in upper or lower case.",
+            "explanation": "That is one of the four rules of DEBUG commands, along with hexadecimal numbers, spaces only separating parameters, and segment:offset addresses.",
+            "difficulty": "Easy",
+            "topic": "Rules of DEBUG commands",
+            "source": "Lecture 3, rules of DEBUG commands"
+          },
+          {
+            "id": "TF-002",
+            "statement": "The E command writes bytes into memory.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "E enters bytes at an address; R shows and edits registers; T traces one instruction.",
+            "difficulty": "Easy",
+            "topic": "The E command",
+            "source": "Lecture 3, E, R and T"
+          },
+          {
+            "id": "TF-003",
+            "statement": "DEBUG writes addresses in the form segment:offset, with the segment before the colon.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "That is one of DEBUG's rules, and an address such as 073F:0100 has the segment 073F before the colon and the offset 0100 after it.",
+            "difficulty": "Easy",
+            "topic": "Rules of DEBUG commands",
+            "source": "Lecture 3, rules of DEBUG commands"
+          },
+          {
+            "id": "TF-004",
+            "statement": "The area at 40:00 holds the BIOS data area, which begins with four words of serial port addresses and four words of parallel port addresses.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture reads that area with D and shows the serial port addresses, then the parallel port addresses, then the equipment status word at offset 10.",
+            "difficulty": "Medium",
+            "topic": "Reading the ROM BIOS with D",
+            "source": "Lecture 3, reading the ROM BIOS with D"
+          },
+          {
+            "id": "TF-005",
+            "statement": "DEBUG can only run a program from beginning to end; it cannot stop part way through.",
+            "answer": false,
+            "correction": "DEBUG can stop part way through: T executes one instruction at a time, and G runs until a breakpoint you give it.",
+            "explanation": "Single-step mode and breakpoints are two of the reasons DEBUG is used to trace execution.",
+            "difficulty": "Medium",
+            "topic": "Tracing execution",
+            "source": "Lecture 3, E, R and T; the G command"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "What is DEBUG, and what are its rules for typing commands?",
+            "modelAnswer": "DEBUG is a program that lets you view memory, enter programs into memory and trace their execution, showing all code and data in hexadecimal. It follows four rules. Case does not matter, so commands may be typed in upper or lower case. Every number typed is hexadecimal, so 25 means 25H, which is 37 decimal. Spaces only separate parameters and carry no other meaning. Addresses are written as segment:offset, with the segment before the colon and the offset after it, as in 073F:0100.",
+            "keyPoints": [
+              "DEBUG views memory, enters programs and traces execution, all in hex.",
+              "Case does not matter.",
+              "All numbers are hexadecimal.",
+              "Spaces only separate parameters.",
+              "Addresses are segment:offset."
+            ],
+            "difficulty": "Easy",
+            "topic": "Rules of DEBUG commands",
+            "source": "Lecture 3, rules of DEBUG commands"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Describe the commands used to enter and inspect a program in DEBUG, and what each one shows you.",
+            "modelAnswer": "A assembles symbolic instructions into machine code in memory, and U unassembles those bytes back into symbolic code, showing each address and its bytes, so A and U check each other. E writes bytes directly into memory. R shows the registers and lets you edit them. T executes one instruction and displays the registers afterwards, which is how you watch IP advance by the length of that instruction. G runs the program until a breakpoint you name, as in G=200 206. P runs a whole procedure or interrupt routine instead of stepping into it.",
+            "keyPoints": [
+              "A assembles, U unassembles.",
+              "E enters bytes; R shows and edits registers.",
+              "T is single-step and shows IP advancing.",
+              "G runs to a breakpoint.",
+              "P runs a whole routine."
+            ],
+            "difficulty": "Medium",
+            "topic": "DEBUG commands",
+            "source": "Lecture 3, DEBUG commands"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "How does the INT instruction work, and what is the function code for?",
+            "modelAnswer": "INT X generates a software interrupt: the processor uses the number X to select an entry in the interrupt vector table, which holds 256 four-byte segment:offset addresses beginning at location 0, and transfers control to the routine that entry names. When the service needs to know which of its actions you want, you put a function code in AH before the INT, such as 2A to ask for the date. In DEBUG, T steps into the interrupt routine instruction by instruction while P runs the whole routine and returns.",
+            "keyPoints": [
+              "INT X is a software interrupt chosen by the number X.",
+              "The IVT has 256 entries of four bytes each, from location 0.",
+              "The function code goes in AH before the INT.",
+              "T steps into the routine, P runs it whole."
+            ],
+            "difficulty": "Medium",
+            "topic": "The INT instruction",
+            "source": "Lecture 3, using the INT instruction"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Why does assembly need a PTR operator, and when do you use WORD PTR rather than BYTE PTR?",
+            "modelAnswer": "An instruction does not always make the size of its operand clear, and the assembler has to know whether it is working with one byte or two in order to choose the right instruction. The PTR operator states that size: WORD PTR says the operand is two bytes and BYTE PTR says it is one. It is used where the other operand does not settle the size, for example when a constant is being moved to a memory address whose declared type does not match the size you intend.",
+            "keyPoints": [
+              "The assembler must know the operand size.",
+              "PTR states it explicitly.",
+              "WORD PTR is two bytes, BYTE PTR is one.",
+              "Used where the instruction alone does not settle the size."
+            ],
+            "difficulty": "Medium",
+            "topic": "The PTR operator",
+            "source": "Lecture 3, using the PTR operator"
+          }
+        ]
+      },
+      "lecture-04": {
+        "lectureId": "lecture-04",
+        "index": 3,
+        "title": "Requirements for Coding in Assembly Language",
+        "demo": false,
+        "source": "questions/assembly/lecture-04.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 5,
+          "oral": 5,
+          "total": 20
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "A statement line in assembly has four fields. Which is the correct order?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Operation, identifier, operand, comment"
+              },
+              {
+                "label": "B",
+                "text": "[identifier] Operation [operand(s)] [; comment]"
+              },
+              {
+                "label": "C",
+                "text": "[comment] Operation [identifier] [operand(s)]"
+              },
+              {
+                "label": "D",
+                "text": "Operand, operation, identifier, comment"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The identifier comes first when there is one, then the operation, then the operands, then a comment after a semicolon. The operation is either an instruction, which becomes machine code, or a directive, which generates none.",
+            "difficulty": "Easy",
+            "topic": "The statement line",
+            "source": "Lecture 4, the statement line and its four fields"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which of these is a directive rather than an instruction?",
+            "options": [
+              {
+                "label": "A",
+                "text": "MOV"
+              },
+              {
+                "label": "B",
+                "text": "ADD"
+              },
+              {
+                "label": "C",
+                "text": "MODEL"
+              },
+              {
+                "label": "D",
+                "text": "INC"
+              }
+            ],
+            "answer": "C",
+            "explanation": "A directive tells the assembler to perform an action and generates no machine code. MOV, ADD and INC are instructions that the assembler translates into machine code.",
+            "difficulty": "Easy",
+            "topic": "Directives",
+            "source": "Lecture 4, directives and the statement line"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "X is defined with `X DB 82`. After `MOV AL,X` executes, what is in AL?",
+            "options": [
+              {
+                "label": "A",
+                "text": "82H"
+              },
+              {
+                "label": "B",
+                "text": "52H"
+              },
+              {
+                "label": "C",
+                "text": "38H"
+              },
+              {
+                "label": "D",
+                "text": "0FH"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Without a radix suffix or quotes, 82 is a decimal constant, and 82 decimal is 52H. This is the slide's own question and its marked answer.",
+            "difficulty": "Medium",
+            "topic": "Numeric constants",
+            "source": "Lecture 4, numeric constants"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "X is defined with `X DB '82'`. After `MOV AL,X` executes, what is in AL?",
+            "options": [
+              {
+                "label": "A",
+                "text": "82H"
+              },
+              {
+                "label": "B",
+                "text": "52H"
+              },
+              {
+                "label": "C",
+                "text": "38H"
+              },
+              {
+                "label": "D",
+                "text": "The address of X"
+              }
+            ],
+            "answer": "C",
+            "explanation": "In quotes the digits are a character string, so the byte stored is the ASCII code of the first character, '8', which is 38H.",
+            "difficulty": "Medium",
+            "topic": "Character strings",
+            "source": "Lecture 4, character strings"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "X is defined with `X DB 5 DUP(15)`. After `MOV AL,X` executes, what is in AL?",
+            "options": [
+              {
+                "label": "A",
+                "text": "15H"
+              },
+              {
+                "label": "B",
+                "text": "0FH"
+              },
+              {
+                "label": "C",
+                "text": "05H"
+              },
+              {
+                "label": "D",
+                "text": "The offset of X"
+              }
+            ],
+            "answer": "B",
+            "explanation": "5 DUP(15) stores the decimal value 15 five times, and 15 decimal is 0FH. MOV AL,X reads the first of those bytes.",
+            "difficulty": "Medium",
+            "topic": "DUP",
+            "source": "Lecture 4, DUP"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "Which data directive defines a data type of ten bytes?",
+            "options": [
+              {
+                "label": "A",
+                "text": "DB"
+              },
+              {
+                "label": "B",
+                "text": "DW"
+              },
+              {
+                "label": "C",
+                "text": "DD"
+              },
+              {
+                "label": "D",
+                "text": "DT"
+              }
+            ],
+            "answer": "D",
+            "explanation": "The five data directives are DB for a byte, DW for a word, DD for a doubleword, DQ for a quadword and DT for ten bytes.",
+            "difficulty": "Easy",
+            "topic": "Defining data types",
+            "source": "Lecture 4, defining data types"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "If CS = 1000H and IP = 2000H, what is the address of the next instruction executed?",
+            "options": [
+              {
+                "label": "A",
+                "text": "3000H"
+              },
+              {
+                "label": "B",
+                "text": "12000H"
+              },
+              {
+                "label": "C",
+                "text": "10200H"
+              },
+              {
+                "label": "D",
+                "text": "1002000H"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The physical address is the segment shifted one hex digit, giving 10000H, plus the offset 2000H, which is 12000H.",
+            "difficulty": "Medium",
+            "topic": "Segment and offset arithmetic",
+            "source": "Lecture 4, the exam program on the Q slide"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "`Std DD 1,6,5,8,9` begins at offset 2002H. What is the offset of the second value, 6?",
+            "options": [
+              {
+                "label": "A",
+                "text": "2003H"
+              },
+              {
+                "label": "B",
+                "text": "2004H"
+              },
+              {
+                "label": "C",
+                "text": "2006H"
+              },
+              {
+                "label": "D",
+                "text": "200AH"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Each DD is four bytes, so the first value occupies 2002H to 2005H and the second value begins at 2006H.",
+            "difficulty": "Medium",
+            "topic": "Defining data types",
+            "source": "Lecture 4, the exam program on the Q slide"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "AX contains 6521H. After `SUB AL, AH` executes, what does AX contain?",
+            "options": [
+              {
+                "label": "A",
+                "text": "65BCH"
+              },
+              {
+                "label": "B",
+                "text": "2165H"
+              },
+              {
+                "label": "C",
+                "text": "4400H"
+              },
+              {
+                "label": "D",
+                "text": "0065H"
+              }
+            ],
+            "answer": "A",
+            "explanation": "AH is 65H and AL is 21H. SUB AL,AH computes 21H - 65H = BCH with a borrow, and writes the result into AL, so AX becomes 65BCH while AH keeps its value.",
+            "difficulty": "Hard",
+            "topic": "Arithmetic and register halves",
+            "source": "Lecture 4, the exam program on the Q slide"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "A microprocessor uses 6 bits for its operation code. How many different operations can it support?",
+            "options": [
+              {
+                "label": "A",
+                "text": "6"
+              },
+              {
+                "label": "B",
+                "text": "12"
+              },
+              {
+                "label": "C",
+                "text": "64"
+              },
+              {
+                "label": "D",
+                "text": "128"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Six bits give 2^6, which is 64 different codes, so the system can support 64 operations.",
+            "difficulty": "Easy",
+            "topic": "Instruction encoding",
+            "source": "Lecture 4, the exam program on the Q slide"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "An identifier may begin with a digit as long as the rest of the name is valid.",
+            "answer": false,
+            "correction": "A digit may not be the first character of an identifier; letters, ?, _ and $ may, and @ should be avoided while . may appear but not first.",
+            "explanation": "This rule is why $50 and 23AC are invalid data item names on the slide's own question.",
+            "difficulty": "Easy",
+            "topic": "Identifiers",
+            "source": "Lecture 4, which characters an identifier may use"
+          },
+          {
+            "id": "TF-002",
+            "statement": "The EQU directive gives a name to a value, and the assembler substitutes that value wherever the name appears.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "`Val EQU 5` or `Val=5` makes Val stand for 5 throughout the program, substituted by the assembler rather than stored in memory.",
+            "difficulty": "Easy",
+            "topic": "EQUATE directives",
+            "source": "Lecture 4, EQUATE directives"
+          },
+          {
+            "id": "TF-003",
+            "statement": "With PUBLIC combining, segments of the same name are placed at the same start address and their sizes are added.",
+            "answer": false,
+            "correction": "With PUBLIC combining, segments of the same name are joined end to end. Placing them at the same start address with the largest size is COMMON, and adding their sizes is STACK.",
+            "explanation": "The three combine values behave differently: PUBLIC joins end to end, COMMON overlays at the same address, and STACK adds the sizes.",
+            "difficulty": "Hard",
+            "topic": "Segment directives",
+            "source": "Lecture 4, PUBLIC, COMMON and STACK combining"
+          },
+          {
+            "id": "TF-004",
+            "statement": "ASSUME tells the assembler which segment register belongs to which segment, and it generates no machine code.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "ASSUME is a directive in the form ASSUME SS: stackname, DS: datasegname, CS: codesegname; it informs the assembler and produces nothing in the object code.",
+            "difficulty": "Medium",
+            "topic": "ASSUME",
+            "source": "Lecture 4, ASSUME"
+          },
+          {
+            "id": "TF-005",
+            "statement": "A comment on a source line generates no machine code.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Text after a semicolon is a comment for the reader; the assembler ignores it and emits nothing for it.",
+            "difficulty": "Easy",
+            "topic": "Comments",
+            "source": "Lecture 4, comments"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Describe the four fields of an assembly statement line and say which of them produce machine code.",
+            "modelAnswer": "A statement line is [identifier] Operation [operand(s)] [; comment]. The identifier is optional and is a name for a data item or a label for an instruction, procedure or segment. The operation is required and is either an instruction, which the assembler translates into machine code, or a directive, which tells the assembler to do something and generates none. The operands give the data or addresses the operation works on. The comment starts with a semicolon and is for the reader only. So only the operation field, when it holds an instruction, produces machine code, together with whatever its operands encode.",
+            "keyPoints": [
+              "Order: identifier, operation, operands, comment.",
+              "Identifier names a data item or labels an instruction.",
+              "Operation is an instruction (machine code) or a directive (none).",
+              "Comment follows a semicolon and generates nothing."
+            ],
+            "difficulty": "Easy",
+            "topic": "The statement line",
+            "source": "Lecture 4, the statement line and its four fields"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain the difference between a name and a label, and give the identifier rules.",
+            "modelAnswer": "Both are identifiers, which are names applied to items in the program that you expect to reference. A name refers to the address of a data item, as in COUNTER DB 0. A label refers to the address of an instruction, a procedure or a segment, as in B30: ADD BL,25. The rules for the characters are that an identifier may contain letters, digits, ?, _, $, @ and ., but a digit may not be the first character and neither may a period, and @ should be avoided. Reserved words cannot be used as identifiers at all, because the assembler has already claimed them.",
+            "keyPoints": [
+              "A name addresses data; a label addresses an instruction, procedure or segment.",
+              "Letters, digits, ?, _, $, @ and . are allowed.",
+              "No digit or period first; @ avoided.",
+              "Reserved words are not available as names."
+            ],
+            "difficulty": "Medium",
+            "topic": "Identifiers",
+            "source": "Lecture 4, identifiers and which characters an identifier may use"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Explain the SEGMENT directive and the three combine values PUBLIC, COMMON and STACK.",
+            "modelAnswer": "A segment is declared with segment-name SEGMENT [align] [combine] ['class'] and closed with segment-name ENDS. The align value decides the boundary the segment starts on, with PARA causing it to begin on a paragraph boundary. The combine value decides how segments of the same name are joined at link time: PUBLIC joins them end to end, COMMON puts them at the same start address and takes the largest size, and STACK adds their sizes together. The class name groups segments of the same kind.",
+            "keyPoints": [
+              "Form: name SEGMENT [align] [combine] ['class'] and name ENDS.",
+              "PARA aligns on a paragraph boundary.",
+              "PUBLIC joins end to end, COMMON overlays at the same address, STACK adds sizes.",
+              "The class groups segments of a kind."
+            ],
+            "difficulty": "Hard",
+            "topic": "Segment directives",
+            "source": "Lecture 4, SEGMENT and ENDS"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Explain the simplified segment directives .MODEL, .STACK, .DATA and .CODE and the defaults they carry.",
+            "modelAnswer": "The simplified directives replace the full SEGMENT declarations. .MODEL comes first, before any segment, and states the memory model: Small, Medium, Compact, Large or Huge, which fixes how many code segments and how many data segments the program will use. .STACK then declares the stack segment, with a default size of 1024 bytes, and .DATA and .CODE declare the data and code segments with the default names _DATA and _TEXT, the stack taking the name STACK. .STARTUP and .EXIT generate the program's entry and exit code, so the programmer does not write them out.",
+            "keyPoints": [
+              ".MODEL comes first and names the memory model.",
+              ".STACK defaults to 1024 bytes and the name STACK.",
+              ".DATA and .CODE default to _DATA and _TEXT.",
+              ".STARTUP and .EXIT generate entry and exit code."
+            ],
+            "difficulty": "Medium",
+            "topic": "Simplified segment directives",
+            "source": "Lecture 4, .MODEL, .STACK, .DATA and .CODE"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Explain how DB, DW, DD, DQ and DT define data, and what `?` and DUP do.",
+            "modelAnswer": "Data is defined as [name] Dn expression, where the directive fixes how many bytes each value takes: DB one byte, DW a word, DD a doubleword, DQ a quadword and DT ten bytes. A question mark reserves space without giving it a value, so the contents are whatever was already in memory. DUP repeats a definition: n DUP(value) makes n copies of value, and DUPs can be nested, as in 3 DUP(2 DUP(2 DUP('5'))). Character strings go in quotes, where each character contributes its ASCII code.",
+            "keyPoints": [
+              "DB, DW, DD, DQ, DT give one, two, four, eight and ten bytes.",
+              "`?` reserves space with no value.",
+              "n DUP(value) makes n copies and may be nested.",
+              "Quoted characters store their ASCII codes."
+            ],
+            "difficulty": "Medium",
+            "topic": "Defining data types",
+            "source": "Lecture 4, defining data types, DUP and character strings"
+          }
+        ]
+      },
+      "lecture-05": {
+        "lectureId": "lecture-05",
+        "index": 4,
+        "title": "Assembling, Linking, and Executing Programs",
+        "demo": false,
+        "source": "questions/assembly/lecture-05.md",
+        "counts": {
+          "mcq": 8,
+          "tf": 5,
+          "oral": 4,
+          "total": 17
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which six phases take a program from source text to a running instruction?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Editor, preprocessor, compiler, linker, loader, and the CPU executing each instruction"
+              },
+              {
+                "label": "B",
+                "text": "Editor, assembler, debugger, linker, loader, and the operating system"
+              },
+              {
+                "label": "C",
+                "text": "Compiler, assembler, debugger, linker, loader, and the BIOS"
+              },
+              {
+                "label": "D",
+                "text": "Editor, preprocessor, assembler, debugger, loader, and the CPU"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slide's six phases are the editor, the preprocessor, the compiler (the assembler in this course), the linker, the loader, and then the CPU executing each instruction.",
+            "difficulty": "Easy",
+            "topic": "Six phases",
+            "source": "Lecture 5, six phases"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "What does the assembler build during its first pass?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The .EXE file"
+              },
+              {
+                "label": "B",
+                "text": "The symbol table of names and labels with their relative offsets"
+              },
+              {
+                "label": "C",
+                "text": "The map file"
+              },
+              {
+                "label": "D",
+                "text": "The program segment prefix"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The first pass builds the symbol table, recording the names and labels with the number of bytes each occupies and its start and stop offsets in the segment, and determines how many bytes each instruction takes.",
+            "difficulty": "Easy",
+            "topic": "The first pass",
+            "source": "Lecture 5, the assembler's first pass"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Which file tells you which instructions reference which data items?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The .OBJ file"
+              },
+              {
+                "label": "B",
+                "text": "The .LIST file"
+              },
+              {
+                "label": "C",
+                "text": "The .CRF file"
+              },
+              {
+                "label": "D",
+                "text": "The .map file"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The cross-reference file, .CRF, records which instructions reference which data items. The .LIST file is for the machine code of each instruction and for error diagnostics, and the .OBJ file is what the linker needs.",
+            "difficulty": "Medium",
+            "topic": "The three files",
+            "source": "Lecture 5, the assembler's second pass"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Which of these does the linker do?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Translate assembly source into object code"
+              },
+              {
+                "label": "B",
+                "text": "Convert .OBJ into .EXE, complete unresolved offsets and combine separately assembled programs"
+              },
+              {
+                "label": "C",
+                "text": "Build the program segment prefix"
+              },
+              {
+                "label": "D",
+                "text": "Execute each instruction"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Linking converts the object file into an executable, initialises the module with the specialized instructions for loading and execution, completes unresolved offsets, and can combine separately assembled programs. Building the PSP is the loader's job.",
+            "difficulty": "Easy",
+            "topic": "Linking",
+            "source": "Lecture 5, linking and the .map file"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "What does the loader put into CS and IP?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The address of the PSP"
+              },
+              {
+                "label": "B",
+                "text": "The program entry point, shown on the map as 0005:0000"
+              },
+              {
+                "label": "C",
+                "text": "The stack segment and the stack pointer"
+              },
+              {
+                "label": "D",
+                "text": "The start of the data segment twice"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The loader sets CS:IP to the program entry point, which the slide's Prog.map prints as 0005:0000. DS and ES receive the PSP address, and SS:SP the stack.",
+            "difficulty": "Medium",
+            "topic": "Loading and executing",
+            "source": "Lecture 5, loading and executing: the PSP"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "How large is the program segment prefix, and where does the .EXE go in relation to it?",
+            "options": [
+              {
+                "label": "A",
+                "text": "64 bytes, with the .EXE before it"
+              },
+              {
+                "label": "B",
+                "text": "256 bytes, with the .EXE stored after it"
+              },
+              {
+                "label": "C",
+                "text": "256 bytes, with the .EXE stored inside it"
+              },
+              {
+                "label": "D",
+                "text": "1KB, with the .EXE before it"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The loader constructs the 256-byte PSP on the available segment and stores the .EXE after it, then loads DS and ES with the PSP's address.",
+            "difficulty": "Medium",
+            "topic": "Loading and executing",
+            "source": "Lecture 5, loading and executing: the PSP"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "What does the second pass of the assembler produce?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Only the symbol table"
+              },
+              {
+                "label": "B",
+                "text": "The complete object code for each instruction, using the symbol table"
+              },
+              {
+                "label": "C",
+                "text": "The map file and the entry point"
+              },
+              {
+                "label": "D",
+                "text": "The PSP and the segment registers"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The second pass reads the source again, uses the symbol table built in the first pass to generate the complete object code for each instruction, and writes the .OBJ, .LIST and .CRF files.",
+            "difficulty": "Medium",
+            "topic": "The second pass",
+            "source": "Lecture 5, the assembler's second pass"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "What does the map file list for each segment?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Only its name"
+              },
+              {
+                "label": "B",
+                "text": "Its START, STOP and LENGTH with its NAME and CLASS, plus the program entry point"
+              },
+              {
+                "label": "C",
+                "text": "The machine code of every instruction"
+              },
+              {
+                "label": "D",
+                "text": "The names of the data items and the instructions that use them"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Prog.map gives each segment's START, STOP and LENGTH along with its NAME and CLASS, and it prints the program entry point, which is what the loader uses for CS:IP.",
+            "difficulty": "Medium",
+            "topic": "Linking and the .map file",
+            "source": "Lecture 5, linking and the .map file"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "The .OBJ file is the assembler's output and is required for linking a program into an EXE.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The object file holds the object code and a header for unresolved offsets, and the linker needs it to produce the .EXE.",
+            "difficulty": "Easy",
+            "topic": "The three files",
+            "source": "Lecture 5, the assembler's second pass"
+          },
+          {
+            "id": "TF-002",
+            "statement": "Assembling a program means translating the source into object code, calculating the offsets of data and instructions, and creating a header for unresolved offsets.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Those three actions are the lecture's own definition of assembling.",
+            "difficulty": "Medium",
+            "topic": "Six phases",
+            "source": "Lecture 5, six phases"
+          },
+          {
+            "id": "TF-003",
+            "statement": "The loader translates the assembly source into object code.",
+            "answer": false,
+            "correction": "The loader loads an executable into memory for execution: it resolves incomplete offsets, drops the header, builds the PSP and sets the segment registers and CS:IP. Translating source into object code is the assembler's job.",
+            "explanation": "Each of the six phases does one job, and the loader is the last of them before the CPU executes the instructions.",
+            "difficulty": "Easy",
+            "topic": "Loading and executing",
+            "source": "Lecture 5, loading and executing: the PSP"
+          },
+          {
+            "id": "TF-004",
+            "statement": "The .LIST file is used for knowing the generated machine code for each instruction and for error diagnostics.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "That is exactly how the lecture describes the listing file, as distinct from the .CRF file, which shows which instructions reference which data items.",
+            "difficulty": "Easy",
+            "topic": "The three files",
+            "source": "Lecture 5, the assembler's second pass"
+          },
+          {
+            "id": "TF-005",
+            "statement": "The linker builds the program segment prefix.",
+            "answer": false,
+            "correction": "The loader builds the 256-byte program segment prefix. The linker converts the .OBJ file into an .EXE and completes the unresolved offsets.",
+            "explanation": "The PSP belongs to loading, which is the phase after linking.",
+            "difficulty": "Medium",
+            "topic": "Linking",
+            "source": "Lecture 5, linking and loading"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Walk through the six phases a program passes through, naming the file each phase produces.",
+            "modelAnswer": "The editor writes the source, prog.asm. The preprocessor prepares it, and the compiler, which in this course is the assembler, translates it into object code, prog.obj, with the optional listing prog.lst and cross-reference prog.crf. The linker converts the object file into an executable, prog.exe, and can also produce a library prog.lib and a map prog.map. The loader then loads the executable into memory, builds the PSP, drops the header and sets the registers so that execution can begin. Finally the CPU executes each instruction.",
+            "keyPoints": [
+              "Editor produces prog.asm.",
+              "Assembler produces prog.obj, with optional .lst and .crf.",
+              "Linker produces prog.exe, with optional .lib and .map.",
+              "Loader loads and sets up; the CPU executes."
+            ],
+            "difficulty": "Easy",
+            "topic": "Six phases",
+            "source": "Lecture 5, six phases and the file flow"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain the two passes of the assembler and why two are needed.",
+            "modelAnswer": "On the first pass the assembler reads the source and builds the symbol table: every name and label with the number of bytes it occupies and its start and stop offsets within the segment, and it works out how many bytes each instruction will take. On the second pass it reads the source again and uses that table to generate the complete object code for each instruction, writing the .OBJ file for the linker, the .LIST file with the machine code and any errors, and the .CRF file showing which instructions reference which data items. Two passes are needed because a forward reference names something whose address is not yet known when the line is first read; the first pass records the name and the second fills in the address once every offset is settled.",
+            "keyPoints": [
+              "First pass builds the symbol table and the instruction sizes.",
+              "Second pass generates object code from the table.",
+              "Three files: .OBJ, .LIST, .CRF.",
+              "Forward references need the second pass."
+            ],
+            "difficulty": "Medium",
+            "topic": "The two passes",
+            "source": "Lecture 5, the first and second passes"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "What does the linker do, and what does its map file tell you?",
+            "modelAnswer": "The linker converts the .OBJ file into an .EXE, initialises the module with the specialized instructions needed for loading and execution, completes the unresolved offsets left in the object file, and combines separately assembled programs into one executable. Its map file, Prog.map, lists each segment with its NAME and CLASS and its START, STOP and LENGTH addresses, and it prints the program entry point, the segment and offset the loader will put into CS:IP.",
+            "keyPoints": [
+              ".OBJ to .EXE.",
+              "Adds the specialized loading instructions.",
+              "Completes unresolved offsets and combines modules.",
+              "The map lists START, STOP, LENGTH, NAME, CLASS and the entry point."
+            ],
+            "difficulty": "Medium",
+            "topic": "Linking",
+            "source": "Lecture 5, linking and the .map file"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What does the loader do to a program before the first instruction runs?",
+            "modelAnswer": "The loader loads the executable into memory and resolves any incomplete offsets, then drops the header that the linker left at the start of the file. It builds the 256-byte program segment prefix on the available segment, stores the .EXE after it, and loads DS and ES with the PSP's address. It sets CS:IP to the program entry point, which the map file shows as 0005:0000, and SS:SP to the stack. When all of that is done the program's first instruction is ready to execute.",
+            "keyPoints": [
+              "Loads and resolves incomplete offsets.",
+              "Drops the header.",
+              "Builds the 256-byte PSP, stores the .EXE after it, puts its address in DS and ES.",
+              "Sets CS:IP to the entry point and SS:SP to the stack."
+            ],
+            "difficulty": "Medium",
+            "topic": "Loading and executing",
+            "source": "Lecture 5, loading and executing: the PSP"
+          }
+        ]
+      },
+      "lecture-06": {
+        "lectureId": "lecture-06",
+        "index": 5,
+        "title": "Data Transfer Instructions and Addressing Modes",
+        "demo": false,
+        "source": "questions/assembly/lecture-06.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 5,
+          "oral": 5,
+          "total": 20
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "What is the form of the MOV instruction, and what does it move?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`MOV R/M, R/M/I`, moving data from the address of the second operand to the address of the first"
+              },
+              {
+                "label": "B",
+                "text": "`MOV R, M`, moving only from memory to a register"
+              },
+              {
+                "label": "C",
+                "text": "`MOV M, M`, moving from memory to memory"
+              },
+              {
+                "label": "D",
+                "text": "`MOV I, R`, moving an immediate into a register only"
+              }
+            ],
+            "answer": "A",
+            "explanation": "MOV takes a register or memory destination and a register, memory or immediate source, and copies the data from the source's address to the destination's address.",
+            "difficulty": "Easy",
+            "topic": "The MOV instruction",
+            "source": "Lecture 6, the MOV instruction and the size rule"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which combination of operands does the assembler refuse?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Register to register"
+              },
+              {
+                "label": "B",
+                "text": "Immediate to register"
+              },
+              {
+                "label": "C",
+                "text": "Memory to memory"
+              },
+              {
+                "label": "D",
+                "text": "Register to memory"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The two operands of MOV must agree in size, and memory to memory is not allowed: at least one operand must be a register or an immediate. MOVS and CMPS are the only instructions that work with two memory operands.",
+            "difficulty": "Easy",
+            "topic": "The MOV instruction",
+            "source": "Lecture 6, the size rule"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "What does LEA do?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It loads the data stored at a memory address"
+              },
+              {
+                "label": "B",
+                "text": "It loads the offset address of a memory operand into a register"
+              },
+              {
+                "label": "C",
+                "text": "It exchanges two operands"
+              },
+              {
+                "label": "D",
+                "text": "It loads a segment register"
+              }
+            ],
+            "answer": "B",
+            "explanation": "LEA, `LEA R, M`, puts the offset address of the memory operand into a register instead of the data at that address. The assembler operator OFFSET does the same thing in a MOV.",
+            "difficulty": "Medium",
+            "topic": "LEA",
+            "source": "Lecture 6, LEA"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Which flags do INC and DEC affect?",
+            "options": [
+              {
+                "label": "A",
+                "text": "OF, SF and ZF"
+              },
+              {
+                "label": "B",
+                "text": "AF, CF, PF, OF, SF and ZF"
+              },
+              {
+                "label": "C",
+                "text": "Only ZF"
+              },
+              {
+                "label": "D",
+                "text": "Only CF"
+              }
+            ],
+            "answer": "A",
+            "explanation": "INC and DEC change the operand by 1 and affect OF, SF and ZF, which is why DEC combined with JNZ makes the countdown loop. The six-flag list belongs to ADD and SUB.",
+            "difficulty": "Medium",
+            "topic": "INC and DEC",
+            "source": "Lecture 6, INC and DEC"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "`DIV` is given a byte operand. Where do the two results go?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Quotient in AL, remainder in AH"
+              },
+              {
+                "label": "B",
+                "text": "Quotient in AX, remainder in DX"
+              },
+              {
+                "label": "C",
+                "text": "Quotient in AH, remainder in AL"
+              },
+              {
+                "label": "D",
+                "text": "Quotient in DX, remainder in AX"
+              }
+            ],
+            "answer": "A",
+            "explanation": "DIV is unsigned. With a byte operand, AX is divided by the operand, the quotient goes to AL and the remainder to AH. With a word operand, the quotient goes to AX and the remainder to DX.",
+            "difficulty": "Medium",
+            "topic": "Arithmetic instructions",
+            "source": "Lecture 6, the arithmetic instructions"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "What does the INT instruction save on the stack?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Only IP"
+              },
+              {
+                "label": "B",
+                "text": "The flags, then CS and IP"
+              },
+              {
+                "label": "C",
+                "text": "AX, BX, CX and DX"
+              },
+              {
+                "label": "D",
+                "text": "The segment registers only"
+              }
+            ],
+            "answer": "B",
+            "explanation": "INT pushes the flags, clears the interrupt and trap flags, then pushes CS and IP, and transfers control to the routine. IRET pops those registers back and returns to the instruction after the INT.",
+            "difficulty": "Medium",
+            "topic": "The INT instruction",
+            "source": "Lecture 6, the INT instruction"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Which registers may hold an address in indirect memory addressing, and which segment does BP use by default?",
+            "options": [
+              {
+                "label": "A",
+                "text": "BX, BP, DI, SI; BP uses SS"
+              },
+              {
+                "label": "B",
+                "text": "AX, BX, CX, DX; BP uses DS"
+              },
+              {
+                "label": "C",
+                "text": "BX, CX, DX, SI; BP uses ES"
+              },
+              {
+                "label": "D",
+                "text": "BX, BP, DI, SI; BP uses DS"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Indirect addressing brackets one of BX, BP, DI or SI. The segment pairing follows the register: BX, SI and DI use DS, while BP uses SS.",
+            "difficulty": "Medium",
+            "topic": "Indirect memory addressing",
+            "source": "Lecture 6, indirect memory addressing"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "What is the segment override prefix for ES, and where does it go?",
+            "options": [
+              {
+                "label": "A",
+                "text": "26H, inserted immediately before the instruction"
+              },
+              {
+                "label": "B",
+                "text": "2EH, inserted after the instruction"
+              },
+              {
+                "label": "C",
+                "text": "26H, inserted at the end of the segment"
+              },
+              {
+                "label": "D",
+                "text": "36H, placed in a register first"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The override is a one-byte prefix, 26H for ES, that the assembler inserts immediately before the instruction so it uses that segment instead of the default. It is written in source as ES: [BX].",
+            "difficulty": "Hard",
+            "topic": "The segment override prefix",
+            "source": "Lecture 6, the segment override prefix"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "What is the difference between a NEAR address and a FAR address?",
+            "options": [
+              {
+                "label": "A",
+                "text": "NEAR is a 16-bit offset that assumes DS for data and CS for instructions; FAR is segment:offset and can reach another segment"
+              },
+              {
+                "label": "B",
+                "text": "NEAR is segment:offset; FAR is an offset only"
+              },
+              {
+                "label": "C",
+                "text": "NEAR can reach any segment; FAR only the current one"
+              },
+              {
+                "label": "D",
+                "text": "There is no difference in the 8086"
+              }
+            ],
+            "answer": "A",
+            "explanation": "A NEAR address is only the 16-bit offset, so the instruction assumes DS for data and CS for instructions. A FAR address carries both a segment and an offset and can therefore reach another segment.",
+            "difficulty": "Medium",
+            "topic": "NEAR and FAR addresses",
+            "source": "Lecture 6, NEAR and FAR addresses"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "`Byte_TABEL[2]` and `Byte_TABEL+2` are written in source. How does the assembler treat them, and what does the 2 count?",
+            "options": [
+              {
+                "label": "A",
+                "text": "As different expressions; the 2 counts entries"
+              },
+              {
+                "label": "B",
+                "text": "As the same expression; the 2 counts bytes"
+              },
+              {
+                "label": "C",
+                "text": "As different expressions; the 2 counts words"
+              },
+              {
+                "label": "D",
+                "text": "As the same expression; the 2 counts bits"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Direct-offset addressing writes a named address plus a constant, and the assembler treats the bracketed and added forms as the same expression. The offset counts bytes, not entries.",
+            "difficulty": "Medium",
+            "topic": "Direct-offset addressing",
+            "source": "Lecture 6, direct-offset addressing"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "XCHG allows both of its operands to be memory locations.",
+            "answer": false,
+            "correction": "XCHG swaps the contents of its two operands, but only one of them may be memory; the other must be a register.",
+            "explanation": "The same restriction that stops MOV from moving memory to memory applies to XCHG.",
+            "difficulty": "Easy",
+            "topic": "XCHG",
+            "source": "Lecture 6, XCHG"
+          },
+          {
+            "id": "TF-002",
+            "statement": "In register addressing, both operands are registers, and the slide calls it the fastest type of operation because there is no reference to memory.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Register addressing is the (R,R) mode, and with no memory access the operation completes fastest.",
+            "difficulty": "Easy",
+            "topic": "Register addressing",
+            "source": "Lecture 6, register addressing"
+          },
+          {
+            "id": "TF-003",
+            "statement": "In immediate addressing, the first operand defines the length of the data.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The second operand is the constant held in the instruction, and the destination, which is the first operand, settles whether one byte or two are involved.",
+            "difficulty": "Medium",
+            "topic": "Immediate addressing",
+            "source": "Lecture 6, immediate addressing"
+          },
+          {
+            "id": "TF-004",
+            "statement": "Base-index addressing adds two of BX, BP, DI and SI to each other, as in [BX+SI].",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Base-index addressing combines two of those four registers, and adding a displacement as well, as in [BX+SI+10], makes it base-index with displacement.",
+            "difficulty": "Easy",
+            "topic": "Base-index addressing",
+            "source": "Lecture 6, base-index addressing"
+          },
+          {
+            "id": "TF-005",
+            "statement": "MOVSX and MOVZX are original 8086 instructions for moving between sizes.",
+            "answer": false,
+            "correction": "MOVSX and MOVZX were introduced with the 80386 and later processors; they solve the size problem by copying a smaller operand into a larger one and filling the new high bits.",
+            "explanation": "On the 8086 the two operands of MOV must agree in size, so a move between sizes needs a separate step.",
+            "difficulty": "Medium",
+            "topic": "MOVSX and MOVZX",
+            "source": "Lecture 6, MOVSX and MOVZX"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "State the size rule for MOV and explain how MOVSX and MOVZX deal with it.",
+            "modelAnswer": "The two operands of MOV must agree in size, and memory to memory is not allowed, so one operand is a register or an immediate. That rule means a byte cannot be moved directly into a word register. MOVSX and MOVZX, added with the 80386 and later, solve this: both copy a smaller operand into a larger one, and MOVSX fills the new high bits with copies of the sign bit so the value keeps its sign, while MOVZX fills them with zeros so the value is treated as unsigned.",
+            "keyPoints": [
+              "MOV operands must match in size; no memory to memory.",
+              "MOVSX and MOVZX move a smaller operand into a larger one.",
+              "MOVSX sign-extends; MOVZX zero-extends.",
+              "They exist from the 80386 onward."
+            ],
+            "difficulty": "Medium",
+            "topic": "The MOV instruction",
+            "source": "Lecture 6, the size rule and MOVSX/MOVZX"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain LEA and OFFSET, and why loading an address rather than data matters.",
+            "modelAnswer": "LEA, `LEA R, M`, loads the offset address of a memory operand into a register instead of loading the data stored there. The assembler operator OFFSET does the same thing inside a MOV, as in `MOV BX,OFFSET DATA`. Loading an address rather than data is what makes indirect addressing and loops possible: once a register holds the address of a table entry, the program can use that register to reach the data, change the register to move along the table, and repeat. Only BX, DI and SI are used this way with LEA in the lecture's examples.",
+            "keyPoints": [
+              "LEA puts an offset address into a register.",
+              "OFFSET is the assembler operator that returns a label's offset.",
+              "The address, not the data, is what indirect addressing and loops need.",
+              "BX, DI and SI are the registers used."
+            ],
+            "difficulty": "Medium",
+            "topic": "LEA",
+            "source": "Lecture 6, LEA"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Name the addressing modes of the 8086 as the lecture presents them and give one example of each.",
+            "modelAnswer": "Register addressing has both operands as registers, as in MOV AX,BX. Immediate addressing has a constant in the instruction, as in MOV AL,25. Direct memory addressing names a memory location, as in MOV AL,[1234H]. Direct-offset addressing adds a constant to a name, as in Byte_TABEL[2] or Byte_TABEL+2. Indirect memory addressing puts the address in a register, as in [BX]. Base displacement addressing adds a displacement to one base register, as in [BX+2] or [DI+12]. Base-index addressing adds two registers, as in [BX+SI], and with a displacement as in [BX+SI+10] it is base-index with displacement.",
+            "keyPoints": [
+              "Register: both operands registers.",
+              "Immediate: a constant in the instruction.",
+              "Direct: a named address.",
+              "Direct-offset: name plus constant, counted in bytes.",
+              "Indirect: address in BX, BP, DI or SI.",
+              "Base displacement and base index, with and without a displacement."
+            ],
+            "difficulty": "Medium",
+            "topic": "Addressing modes",
+            "source": "Lecture 6, the addressing mode sections"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Explain the INT instruction and its return.",
+            "modelAnswer": "INT performs a program interrupt. It pushes the flags onto the stack, clears the interrupt and trap flags, then pushes CS and IP, and transfers control to the routine that handles that interrupt number. The routine does its work and returns with IRET, which pops IP, CS and the flags back, restoring the interrupted program so it continues at the instruction after the INT. In this lecture the three programs use INT to print characters, to read a character from the keyboard, and to exit to DOS.",
+            "keyPoints": [
+              "INT pushes the flags, clears IF and TF, then pushes CS and IP.",
+              "Control goes to the interrupt routine.",
+              "IRET pops IP, CS and the flags.",
+              "Execution resumes after the INT."
+            ],
+            "difficulty": "Medium",
+            "topic": "The INT instruction",
+            "source": "Lecture 6, the INT instruction"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "How does the processor choose the segment for a memory operand, and how can that choice be changed?",
+            "modelAnswer": "In the register-based addressing modes the segment is fixed by the register used: BX, SI and DI pair with DS, and BP pairs with SS. In direct memory addressing the operand names the address and DS is used. A NEAR address is only an offset and so follows the same rules, while a FAR address carries its own segment. To use a different segment for one instruction, the programmer writes a segment override such as ES: [BX], and the assembler inserts the one-byte prefix 26H immediately before the instruction.",
+            "keyPoints": [
+              "BX, SI and DI use DS; BP uses SS.",
+              "Direct memory addressing uses DS.",
+              "NEAR is an offset and follows the defaults; FAR carries its segment.",
+              "The override prefix, 26H for ES, is inserted before the instruction."
+            ],
+            "difficulty": "Hard",
+            "topic": "Segment override prefix",
+            "source": "Lecture 6, the segment override prefix"
+          }
+        ]
+      },
+      "lecture-07": {
+        "lectureId": "lecture-07",
+        "index": 6,
+        "title": "Short, Near and Far Jumps, Loops and Procedures",
+        "demo": false,
+        "source": "questions/assembly/lecture-07.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 5,
+          "oral": 5,
+          "total": 20
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "A short address in a jump instruction is one byte. What distance can it reach?",
+            "options": [
+              {
+                "label": "A",
+                "text": "128 (80H) to 127 (7FH), inside the same segment"
+              },
+              {
+                "label": "B",
+                "text": "32768 to 32767, inside the same segment"
+              },
+              {
+                "label": "C",
+                "text": "Anywhere in another segment"
+              },
+              {
+                "label": "D",
+                "text": "0 to 255 bytes forward only"
+              }
+            ],
+            "answer": "A",
+            "explanation": "A short address is one byte and its range is -128 to 127, written 80H to 7FH in two's complement, and it stays inside the current segment.",
+            "difficulty": "Easy",
+            "topic": "Short, near and far addresses",
+            "source": "Lecture 7, short, near and far addresses"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which instruction is available in short form only, with no near or far form?",
+            "options": [
+              {
+                "label": "A",
+                "text": "JMP"
+              },
+              {
+                "label": "B",
+                "text": "Jnnn"
+              },
+              {
+                "label": "C",
+                "text": "LOOP"
+              },
+              {
+                "label": "D",
+                "text": "CALL"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The slide's table gives LOOP short only. JMP can be short, near or far; a conditional jump can be short or near from the 386 on but never far; CALL can be near or far but never short.",
+            "difficulty": "Medium",
+            "topic": "Which instruction can reach how far",
+            "source": "Lecture 7, which instruction can reach how far"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "What does LOOP do?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It decrements CX and jumps back while CX is not zero"
+              },
+              {
+                "label": "B",
+                "text": "It increments CX and jumps while CX is not zero"
+              },
+              {
+                "label": "C",
+                "text": "It tests ZF and jumps if it is set"
+              },
+              {
+                "label": "D",
+                "text": "It compares two operands and stores the difference"
+              }
+            ],
+            "answer": "A",
+            "explanation": "LOOP decrements CX implicitly and jumps back to its target while CX is not zero, which makes it the counted loop of the processor.",
+            "difficulty": "Easy",
+            "topic": "LOOP",
+            "source": "Lecture 7, LOOP and its two conditional variants"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "What does LOOPNE (LOOPNZ) test in addition to CX?",
+            "options": [
+              {
+                "label": "A",
+                "text": "That ZF = 1"
+              },
+              {
+                "label": "B",
+                "text": "That ZF = 0"
+              },
+              {
+                "label": "C",
+                "text": "That CF = 1"
+              },
+              {
+                "label": "D",
+                "text": "That SF = 0"
+              }
+            ],
+            "answer": "B",
+            "explanation": "LOOPNZ/LOOPNE loops while CX > 0 and ZF = 0. Its counterpart LOOPZ/LOOPE loops while CX > 0 and ZF = 1.",
+            "difficulty": "Medium",
+            "topic": "LOOP variants",
+            "source": "Lecture 7, LOOP and its two conditional variants"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "What does CMP do with its result?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It stores the difference in the first operand"
+              },
+              {
+                "label": "B",
+                "text": "It stores the difference in the second operand"
+              },
+              {
+                "label": "C",
+                "text": "It stores nothing; it only sets the flags"
+              },
+              {
+                "label": "D",
+                "text": "It stores the result in AX"
+              }
+            ],
+            "answer": "C",
+            "explanation": "CMP subtracts the second operand from the first, sets AF, CF, OF, PF, SF and ZF, and stores nothing. The conditional jumps read those flags afterwards.",
+            "difficulty": "Easy",
+            "topic": "CMP",
+            "source": "Lecture 7, CMP"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "After CMP, which jump tests for unsigned \"above\"?",
+            "options": [
+              {
+                "label": "A",
+                "text": "JA / JNBE, which needs CF = 0 and ZF = 0"
+              },
+              {
+                "label": "B",
+                "text": "JG / JNLE, which needs OF, SF and ZF"
+              },
+              {
+                "label": "C",
+                "text": "JB / JNAE, which needs CF = 1"
+              },
+              {
+                "label": "D",
+                "text": "JLE / JNG, which needs OF, SF and ZF"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The unsigned words are above and below: JA/JNBE jumps when CF and ZF are both clear, which means the first operand was above the second. JG and JL belong to signed comparisons.",
+            "difficulty": "Medium",
+            "topic": "Conditional jumps on unsigned data",
+            "source": "Lecture 7, conditional jumps on unsigned data"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Which flags does JG (JNLE) test?",
+            "options": [
+              {
+                "label": "A",
+                "text": "CF and ZF"
+              },
+              {
+                "label": "B",
+                "text": "OF, SF and ZF"
+              },
+              {
+                "label": "C",
+                "text": "SF only"
+              },
+              {
+                "label": "D",
+                "text": "No flags at all"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The signed jumps use OF, SF and ZF: JG/JNLE tests all three, JGE/JNL and JL/JNGE test OF and SF, and JLE/JNG tests all three again.",
+            "difficulty": "Medium",
+            "topic": "Conditional jumps on signed data",
+            "source": "Lecture 7, conditional jumps on signed data"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "Which flag does JCXZ test?",
+            "options": [
+              {
+                "label": "A",
+                "text": "CF"
+              },
+              {
+                "label": "B",
+                "text": "ZF"
+              },
+              {
+                "label": "C",
+                "text": "SF"
+              },
+              {
+                "label": "D",
+                "text": "None; it tests CX itself"
+              }
+            ],
+            "answer": "D",
+            "explanation": "JCXZ is the odd one in the special tests: it jumps when CX is zero, so it needs no flag at all. The others test CF, OF, PF or SF.",
+            "difficulty": "Medium",
+            "topic": "Special arithmetic tests",
+            "source": "Lecture 7, the special arithmetic tests"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "What does CALL save, and what does RET do with it?",
+            "options": [
+              {
+                "label": "A",
+                "text": "CALL saves the flags; RET restores them"
+              },
+              {
+                "label": "B",
+                "text": "CALL saves the address of the next instruction on the stack; RET pops it and returns there"
+              },
+              {
+                "label": "C",
+                "text": "CALL saves the arguments; RET discards them"
+              },
+              {
+                "label": "D",
+                "text": "CALL saves BP; RET restores BP"
+              }
+            ],
+            "answer": "B",
+            "explanation": "CALL transfers control to the procedure and pushes the address of the instruction after the CALL. RET pops that address and returns, so nested calls return in the reverse order they were made.",
+            "difficulty": "Easy",
+            "topic": "CALL and RET",
+            "source": "Lecture 7, CALL and RET"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "After the standard prologue `PUSH BP` and `MOV BP,SP`, where is the return address?",
+            "options": [
+              {
+                "label": "A",
+                "text": "At BP"
+              },
+              {
+                "label": "B",
+                "text": "At BP+2"
+              },
+              {
+                "label": "C",
+                "text": "At BP+4"
+              },
+              {
+                "label": "D",
+                "text": "At BP+6"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The saved BP is at BP, the return address at BP+2, and the arguments begin at BP+4 and above, which is why the by-value example reads [BP+6] and [BP+4].",
+            "difficulty": "Medium",
+            "topic": "Passing parameters",
+            "source": "Lecture 7, passing parameters by value"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "A near address is two bytes and can reach another segment.",
+            "answer": false,
+            "correction": "A near address is two bytes, -32768 to 32767, but it stays inside the current segment. It is the far address, four bytes, that can reach another segment.",
+            "explanation": "Short and near both remain in the segment and differ only in the distance they can encode; only far carries a segment.",
+            "difficulty": "Easy",
+            "topic": "Short, near and far addresses",
+            "source": "Lecture 7, short, near and far addresses"
+          },
+          {
+            "id": "TF-002",
+            "statement": "A jump to a label that appears above it in the source goes backward and can be encoded on the first pass.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "A backward jump refers to a label the assembler has already seen, so the distance is known immediately. A forward jump needs the second pass to fill the distance in.",
+            "difficulty": "Medium",
+            "topic": "Backward and forward jumps",
+            "source": "Lecture 7, backward and forward jumps"
+          },
+          {
+            "id": "TF-003",
+            "statement": "CMP can be used to compare character strings directly.",
+            "answer": false,
+            "correction": "CMP compares numeric data only; CMPS is the instruction for comparing strings.",
+            "explanation": "The slide states both halves of the rule: only compare numeric data, and use CMPS for string comparing.",
+            "difficulty": "Easy",
+            "topic": "CMP",
+            "source": "Lecture 7, CMP"
+          },
+          {
+            "id": "TF-004",
+            "statement": "A procedure that passes its arguments on the stack and returns with `RET 4` discards four bytes of arguments as it returns.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The optional immediate on RET is added to SP after the return address is popped, which removes the pushed arguments and restores the caller's stack.",
+            "difficulty": "Medium",
+            "topic": "CALL and RET",
+            "source": "Lecture 7, CALL and RET"
+          },
+          {
+            "id": "TF-005",
+            "statement": "Passing a parameter by reference gives the procedure the data itself, so it works on a copy.",
+            "answer": false,
+            "correction": "Passing by reference gives the procedure the addresses of the data, with LEA or PUSH OFFSET, so it can read and change the original through indirect addressing. Giving the data itself is passing by value.",
+            "explanation": "The lecture contrasts the two: by value sends a copy, by reference sends the address.",
+            "difficulty": "Easy",
+            "topic": "Passing parameters",
+            "source": "Lecture 7, passing parameters by value and by reference"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain the three address sizes in a jump instruction and which instructions may use each.",
+            "modelAnswer": "A short address is one byte and reaches -128 to 127, staying in the segment. A near address is two bytes and reaches -32768 to 32767, also inside the segment. A far address is four bytes and carries a segment and an offset, so it can reach another segment. The instructions differ in what they may use: JMP can be short, near or far; a conditional jump can be short, or near from the 386 onward, but never far; LOOP is short only; and CALL can be near or far but never short.",
+            "keyPoints": [
+              "Short: one byte, -128 to 127, same segment.",
+              "Near: two bytes, -32768 to 32767, same segment.",
+              "Far: four bytes, segment:offset, another segment.",
+              "JMP all three, Jnnn short or near, LOOP short only, CALL near or far."
+            ],
+            "difficulty": "Medium",
+            "topic": "Short, near and far addresses",
+            "source": "Lecture 7, short, near and far addresses and the reach table"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain CMP and how the conditional jumps use its flags, for unsigned and for signed data.",
+            "modelAnswer": "CMP subtracts the second operand from the first, sets AF, CF, OF, PF, SF and ZF, and stores nothing, so the operands are unchanged. The conditional jumps then read those flags. For unsigned data the words are above and below: JA/JNBE needs CF and ZF clear, JAE/JNB and JB/JNAE test CF, and JBE/JNA tests the flags that follow from the subtraction. For signed data the words are greater and less, and the jumps use OF, SF and ZF: JG/JNLE tests all three, JGE/JNL and JL/JNGE test OF and SF, and JLE/JNG tests all three. Equality is ZF in both worlds, which is why JE and JNE appear in both tables.",
+            "keyPoints": [
+              "CMP subtracts and stores nothing, setting six flags.",
+              "Unsigned: JA, JAE, JB, JBE with CF and ZF.",
+              "Signed: JG, JGE, JL, JLE with OF, SF and ZF.",
+              "JE and JNE test ZF and serve both."
+            ],
+            "difficulty": "Hard",
+            "topic": "CMP and conditional jumps",
+            "source": "Lecture 7, CMP and the two jump tables"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Explain what happens on the stack when one procedure calls another, using the lecture's nested-call program.",
+            "modelAnswer": "The main program calls B10, so CALL pushes the address of the instruction after it, 0003, and jumps to B10. B10 calls C10, so its CALL pushes the address of its own next instruction, 000B, and jumps to C10. C10 returns first, and its RET pops 000B, so control comes back into B10 at the instruction after its CALL. B10's RET then pops 0003, returning to the main program. The stack therefore holds the return addresses in the order they were pushed and releases them in the reverse order, which is why the two RETs restore the calls correctly. With the stack starting at SP = 0040H, the first push moves SP to 003EH.",
+            "keyPoints": [
+              "CALL pushes the address of the next instruction.",
+              "Nested calls push their return addresses in order.",
+              "RET pops in the reverse order, so C10 returns to B10 and B10 to main.",
+              "SP moves down by two for each push."
+            ],
+            "difficulty": "Hard",
+            "topic": "CALL and the stack",
+            "source": "Lecture 7, the nested-call program and the stack"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Explain passing parameters by value and by reference, in registers and on the stack.",
+            "modelAnswer": "Passing by value gives the procedure the data itself, so it works on a copy. In registers that means loading the values into registers, as in MOV AX,MULTIPLICAND and MOV BX,MULTIPLIER, then calling the procedure. On the stack it means PUSH MULTIPLICAND and PUSH MULTIPLIER before the call, and the procedure sets up a frame with PUSH BP and MOV BP,SP so that it can read them at BP+6 and BP+4. Passing by reference gives the procedure the addresses instead: in registers with LEA BX,MULTIPLICAND and LEA SI,MULTIPLIER, or on the stack with PUSH OFFSET, after which the procedure loads the addresses into registers and reads through them. By reference lets the procedure change the caller's data; by value cannot.",
+            "keyPoints": [
+              "By value sends a copy, in registers or pushed on the stack.",
+              "The frame makes the pushed arguments reachable at BP+4 and above.",
+              "By reference sends addresses, with LEA or PUSH OFFSET.",
+              "Only by reference can change the original data."
+            ],
+            "difficulty": "Medium",
+            "topic": "Passing parameters",
+            "source": "Lecture 7, passing parameters by value and by reference"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "What is the standard prologue and epilogue for a called procedure, and what does it protect?",
+            "modelAnswer": "The standard practice begins with PUSH BP and MOV BP,SP, which saves the caller's frame pointer and establishes a new frame for this procedure. Then PUSHF and PUSHA save the flags and the eight general registers, and at the end POPA and POPF restore them, followed by POP BP and RET. Saving the registers and flags means the procedure can use them freely without changing what the caller had, so the caller sees nothing of the procedure's work except its result.",
+            "keyPoints": [
+              "PUSH BP and MOV BP,SP set up the frame.",
+              "PUSHF and PUSHA save flags and registers.",
+              "POPA, POPF and POP BP restore them before RET.",
+              "The caller's registers and flags come back unchanged."
+            ],
+            "difficulty": "Medium",
+            "topic": "A common practice",
+            "source": "Lecture 7, a common practice for a called procedure"
+          }
+        ]
+      },
+      "lecture-08": {
+        "lectureId": "lecture-08",
+        "index": 7,
+        "title": "Machine Language: How Instructions Become Bytes",
+        "demo": false,
+        "source": "questions/assembly/lecture-08.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 5,
+          "oral": 4,
+          "total": 19
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "What are the four fields of a 16-bit mode instruction, in order?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Opcode, MOD-REG-R/M, displacement, immediate"
+              },
+              {
+                "label": "B",
+                "text": "Opcode, displacement, immediate, MOD-REG-R/M"
+              },
+              {
+                "label": "C",
+                "text": "Immediate, displacement, opcode, MOD-REG-R/M"
+              },
+              {
+                "label": "D",
+                "text": "MOD-REG-R/M, opcode, immediate, displacement"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slide's Figure 4-1(a) gives opcode (1-2 bytes), MOD-REG-R/M (0-1 byte), displacement (0-1 byte) and immediate (0-2 bytes), in that order. A field that is not needed is left out.",
+            "difficulty": "Easy",
+            "topic": "The instruction format",
+            "source": "Lecture 8, the 16-bit instruction format"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "What does D = 1 mean in an instruction's opcode byte?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The data flows to REG from R/M"
+              },
+              {
+                "label": "B",
+                "text": "The data flows from REG to R/M"
+              },
+              {
+                "label": "C",
+                "text": "A word moves"
+              },
+              {
+                "label": "D",
+                "text": "A byte moves"
+              }
+            ],
+            "answer": "A",
+            "explanation": "D is the direction bit: D = 1 means the data flows to REG from R/M, and D = 0 means it flows from REG to R/M. W is the separate size bit, 1 for word and above, 0 for a byte.",
+            "difficulty": "Easy",
+            "topic": "The D and W bits",
+            "source": "Lecture 8, the D and W bits"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "What does MOD = 01 mean in the MOD-REG-R/M byte?",
+            "options": [
+              {
+                "label": "A",
+                "text": "No displacement"
+              },
+              {
+                "label": "B",
+                "text": "An 8-bit sign-extended displacement follows"
+              },
+              {
+                "label": "C",
+                "text": "A 16-bit signed displacement follows"
+              },
+              {
+                "label": "D",
+                "text": "R/M is a register"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Table 4-1 gives 00 as no displacement, 01 as an 8-bit sign-extended displacement, 10 as a 16-bit signed displacement, and 11 as R/M being a register.",
+            "difficulty": "Easy",
+            "topic": "The MOD field",
+            "source": "Lecture 8, Table 4-1"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "With MOD = 11, which register does the R/M code 101 name when W = 1?",
+            "options": [
+              {
+                "label": "A",
+                "text": "CH"
+              },
+              {
+                "label": "B",
+                "text": "BP"
+              },
+              {
+                "label": "C",
+                "text": "DI"
+              },
+              {
+                "label": "D",
+                "text": "SI"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Table 4-3 gives 101 as CH with W = 0 and BP with W = 1. With MOD = 11 the R/M field is read from that table rather than from the memory modes of Table 4-4.",
+            "difficulty": "Medium",
+            "topic": "The REG and R/M codes",
+            "source": "Lecture 8, Table 4-3"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "What is MOV BP,SP encoded as?",
+            "options": [
+              {
+                "label": "A",
+                "text": "8BEC"
+              },
+              {
+                "label": "B",
+                "text": "8AC3"
+              },
+              {
+                "label": "C",
+                "text": "8CCB"
+              },
+              {
+                "label": "D",
+                "text": "885600"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The opcode byte is 10001011, the MOV bits with D = 1 and W = 1, which is 8BH. The second byte is MOD = 11, REG = 101 for BP and R/M = 100 for SP, which is ECH.",
+            "difficulty": "Medium",
+            "topic": "Worked encodings",
+            "source": "Lecture 8, MOV BP,SP"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "What is MOV AL,BL encoded as?",
+            "options": [
+              {
+                "label": "A",
+                "text": "8BEC"
+              },
+              {
+                "label": "B",
+                "text": "8AC3"
+              },
+              {
+                "label": "C",
+                "text": "8A15"
+              },
+              {
+                "label": "D",
+                "text": "8CCB"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The data flows from BL into AL, so D = 0, and both are bytes, so W = 0, giving the opcode byte 10001010, which is 8AH. The second byte is 11 011 000, MOD = 11, REG = BL, R/M = AL, which is C3H.",
+            "difficulty": "Medium",
+            "topic": "Worked encodings",
+            "source": "Lecture 8, MOV AL,BL"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "MOV DL,[DI] is 8A15 and MOV DL,[DI+1] is 8A5501. What makes the second one a byte longer?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The opcode changed"
+              },
+              {
+                "label": "B",
+                "text": "MOD went from 00 to 01, so a one-byte displacement follows"
+              },
+              {
+                "label": "C",
+                "text": "W changed from 0 to 1"
+              },
+              {
+                "label": "D",
+                "text": "The REG field changed"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The opcode byte and the REG and R/M fields are the same in both. The second byte differs only in MOD: 00 means no displacement, 01 means an 8-bit sign-extended displacement follows, which is the extra byte 01.",
+            "difficulty": "Medium",
+            "topic": "Worked encodings",
+            "source": "Lecture 8, MOV DL,[DI] and MOV DL,[DI+1]"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "What is MOV AX,F000H encoded as, and which template does it use?",
+            "options": [
+              {
+                "label": "A",
+                "text": "B800F0, from the immediate-to-register form 1 0 1 1 w reg"
+              },
+              {
+                "label": "B",
+                "text": "C78700103412, from the immediate-to-memory form"
+              },
+              {
+                "label": "C",
+                "text": "88160010, from the direct addressing form"
+              },
+              {
+                "label": "D",
+                "text": "058947, from the accumulator form"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The immediate-to-register form is 1011 followed by w and reg. With w = 1 and reg = 000 for AX the opcode byte is B8H, and the constant F000H follows low byte first as 00 F0.",
+            "difficulty": "Medium",
+            "topic": "Immediate forms",
+            "source": "Lecture 8, MOV AX,F000H"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "Why is MOV [1000H],DL four bytes long while MOV [BP],DL is three, when both have R/M = 110?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because W differs between them"
+              },
+              {
+                "label": "B",
+                "text": "Because MOD = 00 with R/M = 110 is direct addressing, so a two-byte address follows"
+              },
+              {
+                "label": "C",
+                "text": "Because DL is a byte register in one of them"
+              },
+              {
+                "label": "D",
+                "text": "Because one of them uses a segment override"
+              }
+            ],
+            "answer": "B",
+            "explanation": "With MOD = 00 the R/M code 110 means direct addressing, the special addressing mode, so the instruction carries a two-byte address. With MOD = 01 the same code means SS:[BP] and only a one-byte displacement follows, which is 00.",
+            "difficulty": "Hard",
+            "topic": "Direct addressing",
+            "source": "Lecture 8, MOV [1000H],DL and MOV [BP],DL"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "What is INC AL encoded as, and what does the fixed REG field of its template mean?",
+            "options": [
+              {
+                "label": "A",
+                "text": "FEC0, and REG = 000 because INC names no second operand"
+              },
+              {
+                "label": "B",
+                "text": "40, and REG = 000 because INC names no second operand"
+              },
+              {
+                "label": "C",
+                "text": "FEC0, and REG = 000 names AX as the destination"
+              },
+              {
+                "label": "D",
+                "text": "8AC3, and REG = 011 names BL"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The template is 1111111 W followed by Mod 000 R/M. With W = 0 the opcode byte is FEH, and the second byte is 11 000 000 for MOD = 11 and R/M = AL, which is C0H. The REG bits are fixed at 000 because INC has only one operand.",
+            "difficulty": "Medium",
+            "topic": "INC encoding",
+            "source": "Lecture 8, INC"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "Machine language instructions on the 8086 through the 80286 vary in length from one byte to as many as thirteen bytes.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide gives that range and adds that there are over 100,000 variations of machine language instructions, with no complete list of them.",
+            "difficulty": "Easy",
+            "topic": "What machine language is",
+            "source": "Lecture 8, what machine language is"
+          },
+          {
+            "id": "TF-002",
+            "statement": "In Table 4-4, the R/M code 110 always means the operand is at SS:[BP].",
+            "answer": false,
+            "correction": "The code 110 means SS:[BP] only when MOD is not 00. With MOD = 00 it is the special addressing mode, direct addressing, and a two-byte address follows the operand byte.",
+            "explanation": "The slide's table marks that row with a note pointing to the special addressing mode, and MOV [1000H],DL shows the case in practice.",
+            "difficulty": "Hard",
+            "topic": "The R/M codes",
+            "source": "Lecture 8, Table 4-4 and the direct addressing slide"
+          },
+          {
+            "id": "TF-003",
+            "statement": "In the segment-register MOV, the general register is named in the R/M field and the segment register in the REG field.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "MOV BX,CS is 8C CB: MOD = 11, REG = 001 which Table 4-6 reads as CS, and R/M = 011 which Table 4-3 reads as BX.",
+            "difficulty": "Medium",
+            "topic": "Segment registers",
+            "source": "Lecture 8, MOV BX,CS and Table 4-6"
+          },
+          {
+            "id": "TF-004",
+            "statement": "CS can be loaded with a MOV instruction.",
+            "answer": false,
+            "correction": "MOV CS,R/M and POP CS are not allowed. CS can be read, as in MOV BX,CS, but not loaded that way; a far jump or a far return changes it.",
+            "explanation": "The note on the segment register table states the restriction explicitly.",
+            "difficulty": "Medium",
+            "topic": "Segment registers",
+            "source": "Lecture 8, Table 4-6"
+          },
+          {
+            "id": "TF-005",
+            "statement": "The immediate-to-accumulator form of ADD needs no operand byte, so ADD AX,4789H is three bytes long.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The template is 0000010 W followed directly by the data. With W = 1 the opcode byte is 05H and the constant follows as 89 47, giving 05 89 47.",
+            "difficulty": "Medium",
+            "topic": "ADD encoding",
+            "source": "Lecture 8, ADD AX,4789H"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Take MOV DL,[DI+1] apart into its bytes and explain what each field does.",
+            "modelAnswer": "The instruction is 8A 55 01. The first byte 8AH is 1000 1010: the six MOV opcode bits 100010, then D = 0 and W = 0, which says a byte flows from the REG operand into the R/M operand, so the memory location is the destination. The second byte 55H is 01 010 101: MOD = 01 says a one-byte displacement follows, REG = 010 is DL from Table 4-3 with W = 0, and R/M = 101 is DS:[DI] from Table 4-4. The last byte 01H is the displacement, sign-extended to sixteen bits.",
+            "keyPoints": [
+              "8A: MOV, D = 0, W = 0, so a byte goes to memory.",
+              "MOD = 01 means one displacement byte.",
+              "REG = 010 is DL; R/M = 101 is DS:[DI].",
+              "01 is the displacement."
+            ],
+            "difficulty": "Medium",
+            "topic": "Worked encodings",
+            "source": "Lecture 8, MOV DL,[DI+1]"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain the MOD field, its four values, and why the R/M field has two meanings.",
+            "modelAnswer": "MOD is the first two bits of the MOD-REG-R/M byte. 00 means there is no displacement, 01 means an 8-bit sign-extended displacement follows, 10 means a 16-bit signed displacement follows, and 11 means the R/M field names a register rather than a memory operand. That last value is why the R/M field has two meanings: with MOD = 11 it is read from Table 4-3, the register table, and with 00, 01 or 10 it is read from Table 4-4, the memory addressing modes. One three-bit field, two tables, and MOD decides which one applies.",
+            "keyPoints": [
+              "MOD = 00 no displacement, 01 one sign-extended byte, 10 two signed bytes, 11 register.",
+              "MOD = 11 makes R/M a register from Table 4-3.",
+              "Otherwise R/M is a memory mode from Table 4-4.",
+              "MOD also decides the instruction's length."
+            ],
+            "difficulty": "Medium",
+            "topic": "The MOD field",
+            "source": "Lecture 8, Table 4-1 and the two register tables"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "How do you encode an immediate into a memory location? Use MOV WORD PTR [BX+1000H],1234H.",
+            "modelAnswer": "The immediate-to-R/M template is 1100011 W followed by Mod 000 R/M and then the data, and here W = 1 because a word is written, so the opcode byte is 11000111, which is C7H. The second byte is MOD = 10 because the displacement 1000H needs two bytes, REG = 000 as the fixed marker of this template, and R/M = 111 which is DS:[BX] in Table 4-4, giving 1000 0111, which is 87H. Then come the two displacement bytes 00 10 for 1000H and the two immediate bytes 34 12 for 1234H, both low byte first. The whole instruction is C7 87 00 10 34 12.",
+            "keyPoints": [
+              "Template 1100011 W with the REG bits fixed at 000.",
+              "W = 1 gives the opcode C7.",
+              "MOD = 10 and R/M = 111 give 87, the DS:[BX] mode with a two-byte displacement.",
+              "Displacement then immediate, each low byte first."
+            ],
+            "difficulty": "Hard",
+            "topic": "Immediate to memory",
+            "source": "Lecture 8, MOV WORD PTR [BX+1000H],1234H"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Why does ADD have three code templates while INC has one?",
+            "modelAnswer": "ADD has three because its operand pairs are too different for one encoding: R/M with R, 000000 d W, covers a register or memory destination with a register source and uses d for the direction; immediate to R/M, 100000 s W, covers a constant destination that is not the accumulator and uses s for the size of the constant; and immediate to AC, 0000010 W, is a short form for adding a constant to the accumulator, which needs no operand byte at all. INC has a single operand, so there is no direction to choose and no second register to name: its template is 1111111 W followed by Mod 000 R/M, with the REG bits fixed, and INC AL comes out as FE C0.",
+            "keyPoints": [
+              "ADD: R/M with R, immediate to R/M, immediate to accumulator.",
+              "d chooses direction, s chooses the constant's size.",
+              "The accumulator form needs no operand byte.",
+              "INC has one operand, so its REG bits are fixed at 000."
+            ],
+            "difficulty": "Hard",
+            "topic": "ADD and INC encoding",
+            "source": "Lecture 8, the ADD and INC slides"
+          }
+        ]
+      }
+    }
+  },
+  "computer-networks": {
+    "slug": "computer-networks",
+    "code": "CS",
+    "name": "Computer Networks",
+    "demo": false,
+    "lectures": {
+      "lecture-01": {
+        "lectureId": "lecture-01",
+        "index": 0,
+        "title": "What the Internet Is: Nuts and Bolts, Protocols, Delay and Layering",
+        "demo": false,
+        "source": "questions/computer-networks/lecture-01.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 6,
+          "total": 22
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which of these is the definition of a protocol given in the lecture?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The physical medium that carries bits between a transmitter and a receiver"
+              },
+              {
+                "label": "B",
+                "text": "The format and order of messages exchanged among network entities, and the actions taken on message transmission and receipt"
+              },
+              {
+                "label": "C",
+                "text": "A reserved circuit between a source and a destination for the duration of a call"
+              },
+              {
+                "label": "D",
+                "text": "The table inside a router that maps header values to output links"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The protocol slide defines a protocol as the format and order of messages sent and received among network entities, plus the actions taken on message transmission, receipt, or other events. Option D describes a forwarding table and option C describes circuit switching, which are mechanisms a protocol may use, not the definition.",
+            "difficulty": "Easy",
+            "topic": "What is a protocol",
+            "source": "Chapter 1, slide 7"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "A host sends a 10 Kbit packet into a link whose transmission rate is 100 Mbps. What is the packet transmission delay?",
+            "options": [
+              {
+                "label": "A",
+                "text": "0.1 ms"
+              },
+              {
+                "label": "B",
+                "text": "1 ms"
+              },
+              {
+                "label": "C",
+                "text": "10 ms"
+              },
+              {
+                "label": "D",
+                "text": "100 ms"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Transmission delay is L/R. With L = 10 000 bit and R = 100 000 000 bit/s, L/R = 0.0001 s, which is 0.1 ms. This is the one-hop numerical example on the store-and-forward slide.",
+            "difficulty": "Easy",
+            "topic": "Transmission delay",
+            "source": "Chapter 1, slide 30"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "On a 1 Gb/s link where each user needs 100 Mb/s when active and is active 10% of the time, how many users can be served under circuit switching?",
+            "options": [
+              {
+                "label": "A",
+                "text": "10 users"
+              },
+              {
+                "label": "B",
+                "text": "35 users"
+              },
+              {
+                "label": "C",
+                "text": "100 users"
+              },
+              {
+                "label": "D",
+                "text": "1 user"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Circuit switching reserves 100 Mb/s per user, so a 1 Gb/s link holds 10 circuits. Packet switching, by contrast, serves 35 users with a probability below 0.0004 that more than 10 are active at once.",
+            "difficulty": "Easy",
+            "topic": "Packet switching versus circuit switching",
+            "source": "Chapter 1, slide 35"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Which delay term depends on the length of the physical link and the propagation speed in the medium?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Processing delay"
+              },
+              {
+                "label": "B",
+                "text": "Queueing delay"
+              },
+              {
+                "label": "C",
+                "text": "Transmission delay"
+              },
+              {
+                "label": "D",
+                "text": "Propagation delay"
+              }
+            ],
+            "answer": "D",
+            "explanation": "Propagation delay is d/s, where d is the length of the physical link and s is the propagation speed, about 2 x 10^8 m/s. Transmission delay is L/R and depends on packet length and link rate, not on distance.",
+            "difficulty": "Easy",
+            "topic": "Packet delay: four sources",
+            "source": "Chapter 1, slide 49"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "What does the traffic intensity La/R measure?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The ratio of the bit arrival rate at a link to the link's bit service rate"
+              },
+              {
+                "label": "B",
+                "text": "The number of packets lost in a router's buffer"
+              },
+              {
+                "label": "C",
+                "text": "The time a bit takes to cross the link"
+              },
+              {
+                "label": "D",
+                "text": "The number of users a circuit-switched link can serve"
+              }
+            ],
+            "answer": "A",
+            "explanation": "L is the packet length, a the average arrival rate and R the link rate, so L times a over R is the arrival rate of bits divided by the service rate of bits. When it approaches 1 the average queueing delay becomes large, and above 1 the average delay is infinite.",
+            "difficulty": "Medium",
+            "topic": "Queueing delay",
+            "source": "Chapter 1, slide 52"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "In the traceroute output on the slides, what does a line ending in three stars (`* * *`) mean?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The router is the destination"
+              },
+              {
+                "label": "B",
+                "text": "No response: the probe was lost or the router does not reply"
+              },
+              {
+                "label": "C",
+                "text": "The delay is below one millisecond"
+              },
+              {
+                "label": "D",
+                "text": "The packet was retransmitted by the previous node"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide's footnote says a star means no response, either because the probe was lost or because the router does not reply. In the example this happens at hops 17 and 18, after which the destination at hop 19 still answers.",
+            "difficulty": "Easy",
+            "topic": "Real Internet delays and routes",
+            "source": "Chapter 1, slide 54"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "A server link runs at Rs = 100 Mbps and the client link at Rc = 10 Mbps. What is the average end-to-end throughput?",
+            "options": [
+              {
+                "label": "A",
+                "text": "110 Mbps"
+              },
+              {
+                "label": "B",
+                "text": "100 Mbps"
+              },
+              {
+                "label": "C",
+                "text": "10 Mbps"
+              },
+              {
+                "label": "D",
+                "text": "55 Mbps"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The average end-to-end throughput is min(Rs, Rc). The slower link constrains the path, so it is 10 Mbps, and the client link is the bottleneck.",
+            "difficulty": "Easy",
+            "topic": "Throughput",
+            "source": "Chapter 1, slide 57"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "Which two layers are present in the ISO/OSI reference model but missing from the Internet protocol stack?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Presentation and session"
+              },
+              {
+                "label": "B",
+                "text": "Transport and network"
+              },
+              {
+                "label": "C",
+                "text": "Link and physical"
+              },
+              {
+                "label": "D",
+                "text": "Application and transport"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The OSI model has seven layers. The two the Internet stack does not have are presentation, which lets applications interpret the meaning of data such as encryption and compression, and session, which handles synchronisation, checkpointing and recovery. The slides note that if these services are needed they must be implemented in the application.",
+            "difficulty": "Easy",
+            "topic": "ISO/OSI reference model",
+            "source": "Chapter 1, slide 77"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "In encapsulation, what is the unit called after the network layer adds its header?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Message"
+              },
+              {
+                "label": "B",
+                "text": "Segment"
+              },
+              {
+                "label": "C",
+                "text": "Datagram"
+              },
+              {
+                "label": "D",
+                "text": "Frame"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The application message M becomes a transport segment Ht|M, the segment becomes a network datagram Hn|Ht|M, and the datagram becomes a link frame Hl|Hn|Ht|M. So the network layer produces the datagram.",
+            "difficulty": "Easy",
+            "topic": "Encapsulation",
+            "source": "Chapter 1, slides 71 to 75"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "Which access technology gives each subscriber a dedicated line to the central office rather than sharing the medium with neighbours?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Cable with HFC"
+              },
+              {
+                "label": "B",
+                "text": "DSL"
+              },
+              {
+                "label": "C",
+                "text": "WiFi in the home"
+              },
+              {
+                "label": "D",
+                "text": "4G cellular"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The DSL slide says voice and data are transmitted at different frequencies over a dedicated line to the central office, which is the difference from cable, where homes share the access network to the cable headend.",
+            "difficulty": "Easy",
+            "topic": "Access networks",
+            "source": "Chapter 1, slides 15 and 16"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "Forwarding is the global action of determining the source-to-destination paths taken by packets.",
+            "answer": false,
+            "correction": "Forwarding is the local action of moving an arriving packet from a router's input link to the appropriate output link; routing is the global action that determines the paths.",
+            "explanation": "The two core functions slide separates them exactly this way: forwarding uses the destination address in the header and the local forwarding table, while routing runs algorithms that determine paths.",
+            "difficulty": "Easy",
+            "topic": "The network core",
+            "source": "Chapter 1, slide 27"
+          },
+          {
+            "id": "TF-002",
+            "statement": "In store-and-forward packet switching, an entire packet must arrive at a router before it can be transmitted on the next link.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is the definition given on the store-and-forward slide, and it is why the transmission delay L/R is incurred at every hop.",
+            "difficulty": "Easy",
+            "topic": "Packet switching",
+            "source": "Chapter 1, slide 30"
+          },
+          {
+            "id": "TF-003",
+            "statement": "In FDM each call is allocated periodic time slots, and in TDM each call is allocated its own frequency band.",
+            "answer": false,
+            "correction": "In FDM each call is allocated its own frequency band; in TDM time is divided into slots and each call is allocated periodic slots.",
+            "explanation": "The slide defines FDM as dividing optical or electromagnetic frequencies into narrow bands with one band per call, and TDM as dividing time into slots with each call getting periodic slots.",
+            "difficulty": "Easy",
+            "topic": "Circuit switching: FDM and TDM",
+            "source": "Chapter 1, slide 34"
+          },
+          {
+            "id": "TF-004",
+            "statement": "When the traffic intensity La/R exceeds 1, the average queueing delay becomes infinite.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The queueing delay slide states that when La/R is greater than 1 more work arrives than can be serviced, so the average delay is infinite.",
+            "difficulty": "Easy",
+            "topic": "Queueing delay",
+            "source": "Chapter 1, slide 52"
+          },
+          {
+            "id": "TF-005",
+            "statement": "Packet loss happens because bits in the packet are corrupted in transit.",
+            "answer": false,
+            "correction": "Packet loss happens when a packet arrives at a full buffer and is dropped for lack of space; the packet itself need not be corrupted.",
+            "explanation": "The packet loss slide says the queue preceding a link has finite capacity and a packet arriving at a full queue is dropped. Corruption is a different failure, handled by the error check in processing delay.",
+            "difficulty": "Medium",
+            "topic": "Packet loss",
+            "source": "Chapter 1, slide 55"
+          },
+          {
+            "id": "TF-006",
+            "statement": "The slides state that the Internet protocol stack includes the presentation and session layers.",
+            "answer": false,
+            "correction": "The Internet protocol stack does not include the presentation and session layers; if those services are needed they must be implemented in the application.",
+            "explanation": "The OSI slide lists the two layers as \"not found in Internet protocol stack\" and says the Internet stack is missing them.",
+            "difficulty": "Easy",
+            "topic": "ISO/OSI reference model",
+            "source": "Chapter 1, slide 77"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain the four sources of packet delay and say which one varies with congestion.",
+            "modelAnswer": "The nodal delay at a router is the sum of four terms. Processing delay is the time to check the packet for bit errors and determine its output link, typically under a microsecond. Queueing delay is the time the packet waits at the output link for its turn to be transmitted, and it depends on the congestion level of the router. Transmission delay is L over R, the time needed to push the whole packet onto the link. Propagation delay is d over s, the time for the signal to travel the length of the physical link at the speed of the medium. Queueing is the term that varies with congestion, and it is the only one that can grow without bound as the traffic intensity approaches one.",
+            "keyPoints": [
+              "d_nodal = d_proc + d_queue + d_trans + d_prop",
+              "Processing: bit errors and output link, under a microsecond",
+              "Queueing: depends on congestion, the varying term",
+              "Transmission L/R and propagation d/s are different delays"
+            ],
+            "difficulty": "Medium",
+            "topic": "Packet delay: four sources",
+            "source": "Chapter 1, slides 48 and 49"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Why is packet switching a better fit for bursty data than circuit switching, and what does it cost?",
+            "modelAnswer": "Packet switching shares the network's resources on demand instead of reserving them. A bursty application has data to send only some of the time, so reserving a circuit for it wastes capacity whenever it is silent. The slides' example makes the gain concrete: on a 1 Gb/s link where each user needs 100 Mb/s when active and is active 10 percent of the time, circuit switching serves 10 users while packet switching serves 35 with a probability below 0.0004 that more than 10 are active at once. The cost is that congestion becomes possible: packets can queue and be lost through buffer overflow, which is why protocols for reliable data transfer and congestion control are needed.",
+            "keyPoints": [
+              "Resource sharing instead of reservation",
+              "No call setup, simpler",
+              "10 users with circuits versus 35 users with packets in the slide's example",
+              "The cost is congestion, delay and loss"
+            ],
+            "difficulty": "Medium",
+            "topic": "Packet switching versus circuit switching",
+            "source": "Chapter 1, slides 35 and 36"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Explain how the Internet is structured as a network of networks, and why it evolved that way.",
+            "modelAnswer": "Hosts connect through access ISPs, and access ISPs must be interconnected so that any two hosts can exchange packets. Connecting every access ISP directly to every other would need on the order of N squared links, which does not scale. Connecting each access ISP to one global transit ISP works until competitors appear; the competitors then need to interconnect, which is what Internet exchange points and peering links provide. Regional ISPs arise to aggregate access networks, and content provider networks build their own infrastructure to bring content close to users and often bypass the tier-1 and regional ISPs. At the centre are a small number of well-connected tier-1 ISPs with national and international coverage.",
+            "keyPoints": [
+              "Access ISPs, then regional, then tier-1 ISPs",
+              "O(N squared) direct interconnection does not scale",
+              "IXPs and peering links interconnect competing ISPs",
+              "Content provider networks bypass the hierarchy to reach users directly"
+            ],
+            "difficulty": "Medium",
+            "topic": "Internet structure",
+            "source": "Chapter 1, slides 37 to 45"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What is encapsulation, and how does it explain the difference between what a switch and a router must read?",
+            "modelAnswer": "Encapsulation is each layer adding its own header to the data it receives from the layer above. The application message M becomes a transport segment Ht followed by M, the segment becomes a network datagram Hn followed by Ht followed by M, and the datagram becomes a link frame Hl followed by Hn followed by Ht followed by M. Because each layer treats the layer above's data as opaque payload, a link-layer switch only needs to read the link header Hl to forward a frame to the next hop, while a router must read the network header Hn to decide the next hop across the network. This is also why a layer can be changed without changing the layers above it.",
+            "keyPoints": [
+              "Each layer adds its own header: Ht, Hn, Hl",
+              "The names: message, segment, datagram, frame",
+              "Switch reads the link header; router reads the network header",
+              "Opacity is what gives layering its modularity"
+            ],
+            "difficulty": "Medium",
+            "topic": "Encapsulation",
+            "source": "Chapter 1, slides 71 to 76"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "What is the difference between transmission delay and propagation delay, and why does the lecture insist they are different?",
+            "modelAnswer": "Transmission delay is the time needed to push an entire packet onto the link, and it equals L over R, the packet length in bits divided by the link's transmission rate. Propagation delay is the time for a signal to travel the length of the physical link, and it equals d over s, the link length divided by the propagation speed, about 2 times 10 to the 8 metres per second. They are different because one depends on the packet and the link rate while the other depends on distance and the medium. A short link at a low rate can have a large transmission delay and a small propagation delay, so treating them as one delay would give the wrong answer.",
+            "keyPoints": [
+              "Transmission delay L/R, from packet length and link rate",
+              "Propagation delay d/s, from distance and medium speed",
+              "One depends on the packet, the other on the distance",
+              "The slides stress \"dtrans and dprop very different\""
+            ],
+            "difficulty": "Medium",
+            "topic": "Packet delay: four sources",
+            "source": "Chapter 1, slides 49 and 50"
+          },
+          {
+            "id": "ORAL-006",
+            "question": "How does traceroute measure delay to each router along a path?",
+            "modelAnswer": "Traceroute sends three packets for each hop, and each of those packets has a time-to-live field set to the hop number i. When the time-to-live reaches zero at router i, that router returns a packet to the sender, and the sender measures the interval between sending the probe and receiving the reply. Doing this for i equal to 1, 2, 3 and so on gives the delay to each router along the path in turn, three measurements per hop. A star in the output means no reply came back, either because the probe was lost or because the router does not answer.",
+            "keyPoints": [
+              "Three probes per hop",
+              "Time-to-live set to the hop number",
+              "The router returns a packet; the sender times the round trip",
+              "A star means no response"
+            ],
+            "difficulty": "Medium",
+            "topic": "Real Internet delays and routes",
+            "source": "Chapter 1, slides 53 and 54"
+          }
+        ]
+      },
+      "lecture-02": {
+        "lectureId": "lecture-02",
+        "index": 1,
+        "title": "Applications on the Internet: HTTP, Cookies, DNS, P2P and Sockets",
+        "demo": false,
+        "source": "questions/computer-networks/lecture-02.md",
+        "counts": {
+          "mcq": 11,
+          "tf": 6,
+          "oral": 6,
+          "total": 23
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which identifier does a process need in order to receive messages?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The IP address of its host only"
+              },
+              {
+                "label": "B",
+                "text": "A port number only"
+              },
+              {
+                "label": "C",
+                "text": "Both the IP address of the host and a port number"
+              },
+              {
+                "label": "D",
+                "text": "The MAC address of its network card"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The slides say the identifier includes both the IP address and the port numbers associated with the process on that host, because many processes can run on the same host. HTTP servers use port 80 and mail servers port 25.",
+            "difficulty": "Easy",
+            "topic": "Addressing processes",
+            "source": "Chapter 2, slide 10"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "What is the response time for one object under non-persistent HTTP?",
+            "options": [
+              {
+                "label": "A",
+                "text": "One RTT plus file transmission time"
+              },
+              {
+                "label": "B",
+                "text": "Two RTTs plus file transmission time"
+              },
+              {
+                "label": "C",
+                "text": "Three RTTs plus file transmission time"
+              },
+              {
+                "label": "D",
+                "text": "File transmission time only"
+              }
+            ],
+            "answer": "B",
+            "explanation": "One RTT is needed to initiate the TCP connection and one RTT for the HTTP request and the first bytes of the response, and then the file is transmitted. The slide writes it as 2RTT + file transmission time.",
+            "difficulty": "Easy",
+            "topic": "Non-persistent HTTP",
+            "source": "Chapter 2, slide 24"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Which transport service does UDP provide according to the slides?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Reliable transfer with flow control"
+              },
+              {
+                "label": "B",
+                "text": "Congestion control and timing guarantees"
+              },
+              {
+                "label": "C",
+                "text": "Unreliable data transfer with no reliability, flow control, congestion control, timing or security"
+              },
+              {
+                "label": "D",
+                "text": "Encrypted transfer with connection setup"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The UDP slide lists what UDP does not provide: reliability, flow control, congestion control, timing, throughput guarantee, security and connection setup. It offers unreliable data transfer between the sending and receiving process.",
+            "difficulty": "Easy",
+            "topic": "Internet transport services",
+            "source": "Chapter 2, slide 14"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "In the cookie example, what does the server send in the first HTTP response so the browser will identify itself later?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`cookie: 1678`"
+              },
+              {
+                "label": "B",
+                "text": "`set-cookie: 1678`"
+              },
+              {
+                "label": "C",
+                "text": "`If-modified-since: 1678`"
+              },
+              {
+                "label": "D",
+                "text": "`Host: 1678`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The server creates ID 1678 and returns it in the response header `set-cookie: 1678`. Later requests from that browser carry `cookie: 1678`, which the server uses for a cookie-specific action.",
+            "difficulty": "Easy",
+            "topic": "Cookies",
+            "source": "Chapter 2, slide 34"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "In the caching example, the access link runs at 1.54 Mbps and the average data rate to browsers is 1.50 Mbps. What is the access link utilisation?",
+            "options": [
+              {
+                "label": "A",
+                "text": "0.0097"
+              },
+              {
+                "label": "B",
+                "text": "0.58"
+              },
+              {
+                "label": "C",
+                "text": "0.97"
+              },
+              {
+                "label": "D",
+                "text": "1.54"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Utilisation is the average data rate divided by the link rate: 1.50/1.54 = 0.97. That high utilisation is the problem the slide describes, because queueing delays grow at high utilisation. With a cache and a 0.4 hit rate, the rate over the link becomes 0.9 Mbps and utilisation falls to 0.58.",
+            "difficulty": "Medium",
+            "topic": "Web caches",
+            "source": "Chapter 2, slides 44 and 47"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "What does an HTTP response with status code 304 mean?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The requested object was not found"
+              },
+              {
+                "label": "B",
+                "text": "The object has not been modified since the date in If-modified-since, so no object is sent"
+              },
+              {
+                "label": "C",
+                "text": "The object moved permanently to a new location"
+              },
+              {
+                "label": "D",
+                "text": "The request was not understood by the server"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The conditional GET slide shows `HTTP/1.0 304 Not Modified` as the response when the browser-cached copy is up to date, and 200 OK with the data when the object has changed.",
+            "difficulty": "Easy",
+            "topic": "Conditional GET",
+            "source": "Chapter 2, slide 48"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Which HTTP/2 change addresses head-of-line blocking?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Dividing objects into frames and scheduling the frames"
+              },
+              {
+                "label": "B",
+                "text": "Removing status codes"
+              },
+              {
+                "label": "C",
+                "text": "Requiring a new TCP connection for every object"
+              },
+              {
+                "label": "D",
+                "text": "Sending objects strictly in the order requested"
+              }
+            ],
+            "answer": "A",
+            "explanation": "HTTP/2 divides objects into frames and schedules those frames so that small objects are not stuck behind a large one. The slide shows O2, O3 and O4 delivered quickly while O1 is slightly delayed.",
+            "difficulty": "Easy",
+            "topic": "HTTP/2",
+            "source": "Chapter 2, slides 51 and 52"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "Which DNS record type maps a domain to the hostname of its authoritative name server?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "label": "B",
+                "text": "NS"
+              },
+              {
+                "label": "C",
+                "text": "CNAME"
+              },
+              {
+                "label": "D",
+                "text": "MX"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The record slide gives type=A as hostname to IP address, type=NS as domain to the hostname of the authoritative name server for that domain, type=CNAME as alias to canonical name, and type=MX as the name of the SMTP mail server.",
+            "difficulty": "Easy",
+            "topic": "DNS records",
+            "source": "Chapter 2, slide 75"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "In BitTorrent, which peers does a peer send chunks to under tit-for-tat?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Every peer in the torrent"
+              },
+              {
+                "label": "B",
+                "text": "The four peers currently sending it chunks at the highest rate"
+              },
+              {
+                "label": "C",
+                "text": "The peers with the lowest upload rate"
+              },
+              {
+                "label": "D",
+                "text": "Only the tracker"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide says Alice sends chunks to those four peers currently sending her chunks at the highest rate, and the others are choked. The top four are re-evaluated every 10 seconds, and every 30 seconds one more peer is optimistically unchoked.",
+            "difficulty": "Easy",
+            "topic": "BitTorrent",
+            "source": "Chapter 2, slide 88"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "Why does the TCP server call `accept()` instead of using its welcoming socket for the conversation?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because `accept()` returns a new socket for that particular client, so the welcoming socket stays free for other clients"
+              },
+              {
+                "label": "B",
+                "text": "Because TCP requires two connections per client"
+              },
+              {
+                "label": "C",
+                "text": "Because the welcoming socket cannot send data at all"
+              },
+              {
+                "label": "D",
+                "text": "Because `accept()` converts the socket from UDP to TCP"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slides say that when contacted by a client, the server TCP creates a new socket for the server process to communicate with that particular client, which allows the server to talk with multiple clients. The client's source port and IP address distinguish the clients.",
+            "difficulty": "Medium",
+            "topic": "Socket programming with TCP",
+            "source": "Chapter 2, slides 112 and 113"
+          },
+          {
+            "id": "MCQ-011",
+            "question": "What does DASH put on the client side?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The encoding of the video into chunks"
+              },
+              {
+                "label": "B",
+                "text": "The decision of when to request a chunk, at what rate, and from which server"
+              },
+              {
+                "label": "C",
+                "text": "The storage of all rate encodings in one file"
+              },
+              {
+                "label": "D",
+                "text": "The manifest file itself"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The DASH slides say the intelligence is at the client: the client determines when to request a chunk so the buffer neither starves nor overflows, what encoding rate to request, and where to request it from. The server divides the video into chunks, encodes each at several rates, and provides a manifest.",
+            "difficulty": "Easy",
+            "topic": "Streaming multimedia",
+            "source": "Chapter 2, slides 98 and 99"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "In the peer-to-peer architecture there is an always-on server that peers contact.",
+            "answer": false,
+            "correction": "In the peer-to-peer architecture there is no always-on server; arbitrary end systems communicate directly, each requesting service from other peers and providing service in return.",
+            "explanation": "The P2P slide states there is no always-on server, and lists self scalability and intermittent connectivity as its properties. The always-on server belongs to the client-server architecture.",
+            "difficulty": "Easy",
+            "topic": "Architectures",
+            "source": "Chapter 2, slides 6 and 7"
+          },
+          {
+            "id": "TF-002",
+            "statement": "HTTP is a stateless protocol: the server maintains no information about past client requests.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The HTTP overview slide says HTTP is stateless, and notes that protocols which maintain state are complex because past history must be maintained and reconciled after a crash.",
+            "difficulty": "Easy",
+            "topic": "HTTP overview",
+            "source": "Chapter 2, slide 20"
+          },
+          {
+            "id": "TF-003",
+            "statement": "SMTP is a pull protocol: the client pulls messages from the server.",
+            "answer": false,
+            "correction": "SMTP is a push protocol: the sending mail server pushes the message to the receiving mail server. HTTP is the pull protocol in the comparison.",
+            "explanation": "The SMTP observations slide compares the two directly: HTTP is client pull, SMTP is client push.",
+            "difficulty": "Easy",
+            "topic": "SMTP",
+            "source": "Chapter 2, slide 60"
+          },
+          {
+            "id": "TF-004",
+            "statement": "In an iterated DNS query, the contacted server replies with the name of the server to contact next.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The iterated query slide defines it that way: the contacted server replies with the name of the server to contact, saying it does not know the name but the requester should ask that server.",
+            "difficulty": "Easy",
+            "topic": "DNS resolution",
+            "source": "Chapter 2, slide 72"
+          },
+          {
+            "id": "TF-005",
+            "statement": "In P2P file distribution, the minimum distribution time grows linearly with the number of peers, just as it does in client-server.",
+            "answer": false,
+            "correction": "The P2P time stays nearly flat as the number of peers grows, because each peer adds upload capacity as well as demand. It is the client-server time that grows linearly in N.",
+            "explanation": "The comparison graph shows the client-server curve rising linearly and the P2P curve levelling off. The P2P formula has NF in the numerator but also the sum of peer upload rates in the denominator.",
+            "difficulty": "Medium",
+            "topic": "File distribution",
+            "source": "Chapter 2, slides 83 to 85"
+          },
+          {
+            "id": "TF-006",
+            "statement": "With UDP sockets the client must attach the server address to every datagram it sends.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The UDP slide says there is no connection and the sender explicitly attaches the IP destination address and port number to each packet. The TCP client, by contrast, connects once and then sends without an address.",
+            "difficulty": "Easy",
+            "topic": "Socket programming with UDP",
+            "source": "Chapter 2, slide 108"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain what a cookie is made of and how the four components work together to keep state.",
+            "modelAnswer": "A cookie has four components: a cookie header line in the HTTP response message, a cookie header line in the next HTTP request message, a cookie file kept on the user's host and managed by the browser, and a back-end database at the web site. When the first request arrives, the site creates a unique identifier, stores an entry for it in its database, and returns it in the response with set-cookie. The browser writes it into its cookie file and includes it in every later request to that site. The server reads the identifier, looks up its entry, and performs a cookie-specific action. That is how a stateless protocol supports multi-step transactions such as a shopping cart or an authenticated session.",
+            "keyPoints": [
+              "Set-cookie in the response, cookie in later requests",
+              "A cookie file on the client, a database on the server",
+              "State is carried in the messages, not held at the protocol endpoints",
+              "Used for authorization, carts, recommendations and session state"
+            ],
+            "difficulty": "Medium",
+            "topic": "Cookies",
+            "source": "Chapter 2, slides 32 to 35"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Walk through the caching example and say whether a cache or a faster link is the better answer.",
+            "modelAnswer": "The institution has a 1.54 Mbps access link, a 2 second RTT to the origin server, objects of 100 Kbit and 15 requests per second, so the average data rate is 1.50 Mbps and the access link runs at 0.97 utilisation. At that utilisation queueing delays become large, and the end-to-end delay is 2 seconds plus minutes. Buying a 154 Mbps link drops utilisation to 0.0097 and the delay to milliseconds, but the link is expensive. Installing a cache is cheap: with a hit rate of 0.4, only 60 percent of requests reach the origin, so the rate over the access link is 0.6 times 1.50, which is 0.9 Mbps, and utilisation is 0.9 divided by 1.54, which is 0.58, low enough that queueing is milliseconds. The average end-to-end delay becomes 0.6 times 2.01 plus 0.4 times about a millisecond, roughly 1.2 seconds, which is better than the fast link and cheaper.",
+            "keyPoints": [
+              "1.50/1.54 = 0.97 utilisation is the problem",
+              "Faster link: 0.0097 utilisation, expensive",
+              "Cache with 0.4 hit rate: 0.58 utilisation, cheap",
+              "Average delay about 1.2 s, better than the fast link"
+            ],
+            "difficulty": "Hard",
+            "topic": "Web caches",
+            "source": "Chapter 2, slides 44 to 47"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Describe the DNS hierarchy and explain the difference between an iterated and a recursive query.",
+            "modelAnswer": "DNS is a distributed hierarchical database. At the top are the root name servers, the contact of last resort for names that cannot be resolved; then the top-level domain servers responsible for .com, .org, .edu and the country domains; then the authoritative servers of each organisation, which hold the actual hostname-to-IP mappings. A host sends its query to its local DNS server, which does not strictly belong to the hierarchy. In an iterated query that local server asks each level in turn and each reply names the next server to contact, so the local server does the walking. In a recursive query the contacted server takes on the work of resolution itself and returns the final answer, which places the load on the upper levels of the hierarchy. Caching in any of these servers shortens both, until the record's TTL expires.",
+            "keyPoints": [
+              "Root, top-level domain, authoritative servers, plus the local DNS server",
+              "Iterated: each reply names the next server to ask",
+              "Recursive: the contacted server resolves the name itself",
+              "Caching with TTL shortens resolution but can be stale"
+            ],
+            "difficulty": "Medium",
+            "topic": "DNS",
+            "source": "Chapter 2, slides 64 to 74"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Why is P2P file distribution faster than client-server as N grows, and what does BitTorrent's tit-for-tat add?",
+            "modelAnswer": "In client-server the server must upload N copies, so the distribution time is at least NF over us and grows linearly with N. In P2P the server uploads only one copy, and although the peers together must download NF bits, they also together provide upload capacity, so the bound is NF over us plus the sum of the peers' upload rates. The numerator grows with N and so does the denominator, because each new peer brings capacity as well as demand, which is why the P2P curve stays nearly flat. Tit-for-tat adds the incentive that makes peers actually contribute: a peer sends chunks to the four peers sending to it at the highest rate and chokes the rest, re-evaluating every 10 seconds, and every 30 seconds it optimistically unchokes a random peer so that newcomers can join the top four. A higher upload rate therefore buys better trading partners and a faster download.",
+            "keyPoints": [
+              "Client-server: NF/us, linear in N",
+              "P2P: NF/(us + sum ui), so capacity grows with N",
+              "Tit-for-tat: send to the top four uploaders, choke the rest",
+              "Re-evaluate every 10 s, optimistic unchoke every 30 s"
+            ],
+            "difficulty": "Medium",
+            "topic": "P2P and BitTorrent",
+            "source": "Chapter 2, slides 82 to 89"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Compare the UDP and TCP client-server socket interactions from the slides.",
+            "modelAnswer": "With UDP there is no connection. The server creates a datagram socket, binds it to a port, and then loops on recvfrom, which returns both the message and the client's address; it replies with sendto to that address. The client creates a datagram socket, reads a line, and sends it with sendto, attaching the server name and port every time, then receives the reply and closes. With TCP the server creates a welcoming socket, binds it and listens, then loops on accept; accept returns a new socket for that particular client, and the conversation happens on that socket, so the welcoming socket stays free for others. The client creates a stream socket, connects once to the server's address and port, and then just sends and receives bytes without attaching an address, because the connection already identifies the other end.",
+            "keyPoints": [
+              "UDP: no connection, address attached to each datagram, address learned from recvfrom",
+              "TCP: connect once, then a byte stream",
+              "TCP server: welcoming socket plus a new socket per client from accept",
+              "Both examples uppercase a line and send it back"
+            ],
+            "difficulty": "Medium",
+            "topic": "Socket programming",
+            "source": "Chapter 2, slides 108 to 115"
+          },
+          {
+            "id": "ORAL-006",
+            "question": "What problem does playout buffering solve in streaming stored video?",
+            "modelAnswer": "Streaming stored video has a continuous playout constraint: during playout the timing must match the original timing, but network delays vary from moment to moment, which is jitter. If the client played each frame as it arrived, jitter would show up as stutter. The client therefore buffers received video and starts playout after a delay, so that the buffer can absorb the variation in arrival times while playout continues at the constant encoded rate. The cost is that extra initial delay, and the benefit is smooth playback as long as the buffer never empties.",
+            "keyPoints": [
+              "Continuous playout constraint versus variable network delay (jitter)",
+              "Client-side buffer plus playout delay",
+              "Trade: added start-up delay for smooth playback",
+              "Streaming = encoding + DASH + playout buffering"
+            ],
+            "difficulty": "Medium",
+            "topic": "Video streaming",
+            "source": "Chapter 2, slides 95 to 99"
+          }
+        ]
+      },
+      "lecture-03": {
+        "lectureId": "lecture-03",
+        "index": 2,
+        "title": "The Transport Layer: Multiplexing, Reliable Transfer, TCP and Congestion",
+        "demo": false,
+        "source": "questions/computer-networks/lecture-03.md",
+        "counts": {
+          "mcq": 11,
+          "tf": 6,
+          "oral": 6,
+          "total": 23
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which fields does TCP use to demultiplex an arriving segment to the correct socket?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The destination port number only"
+              },
+              {
+                "label": "B",
+                "text": "The source and destination IP addresses and port numbers"
+              },
+              {
+                "label": "C",
+                "text": "The sequence number and acknowledgement number"
+              },
+              {
+                "label": "D",
+                "text": "The checksum and the receive window"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slides say a TCP socket is identified by the 4-tuple of source IP address, source port number, destination IP address and destination port number, and the receiver uses all four values. UDP, by contrast, uses the destination port only.",
+            "difficulty": "Easy",
+            "topic": "Connection-oriented demultiplexing",
+            "source": "Chapter 3, slides 25 to 27"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "What does the UDP checksum field contain?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The length of the segment in bytes"
+              },
+              {
+                "label": "B",
+                "text": "The one's complement sum of the segment's contents treated as 16-bit integers"
+              },
+              {
+                "label": "C",
+                "text": "The destination port number"
+              },
+              {
+                "label": "D",
+                "text": "A sequence number for the datagram"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The Internet checksum slide says the sender treats the contents of the UDP segment, including header fields and IP addresses, as a sequence of 16-bit integers and puts the one's complement sum in the checksum field.",
+            "difficulty": "Easy",
+            "topic": "UDP checksum",
+            "source": "Chapter 3, slides 36 to 38"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "What is the fatal flaw of rdt2.0?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It has no checksum"
+              },
+              {
+                "label": "B",
+                "text": "It cannot handle a corrupted ACK or NAK"
+              },
+              {
+                "label": "C",
+                "text": "It sends more than one packet at a time"
+              },
+              {
+                "label": "D",
+                "text": "It has no timer"
+              }
+            ],
+            "answer": "B",
+            "explanation": "If the ACK or NAK is corrupted the sender does not know what happened at the receiver, and it cannot simply retransmit because that may duplicate a packet the receiver already delivered. rdt2.1 fixes this with sequence numbers.",
+            "difficulty": "Easy",
+            "topic": "rdt2.0",
+            "source": "Chapter 3, slide 55"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "In Go-Back-N, what does the sender do on timeout(n)?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Retransmits only packet n"
+              },
+              {
+                "label": "B",
+                "text": "Retransmits packet n and all higher sequence number packets in the window"
+              },
+              {
+                "label": "C",
+                "text": "Retransmits nothing and waits for a duplicate ACK"
+              },
+              {
+                "label": "D",
+                "text": "Retransmits the whole file"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The Go-Back-N sender slide states that timeout(n) retransmits packet n and all higher sequence number packets in the window. Selective Repeat, by contrast, retransmits only the single packet whose timer expired.",
+            "difficulty": "Easy",
+            "topic": "Go-Back-N",
+            "source": "Chapter 3, slide 72"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "What does the TCP acknowledgement number contain?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The sequence number of the last byte received"
+              },
+              {
+                "label": "B",
+                "text": "The sequence number of the next byte expected from the other side"
+              },
+              {
+                "label": "C",
+                "text": "The number of bytes in the receive buffer"
+              },
+              {
+                "label": "D",
+                "text": "The number of segments received so far"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slides say the acknowledgement number is the seq # of the next byte expected from the other side, and that TCP ACKs are cumulative. The sequence number, by contrast, counts bytes of data into the byte stream.",
+            "difficulty": "Easy",
+            "topic": "TCP sequence numbers and ACKs",
+            "source": "Chapter 3, slide 84"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "With EstimatedRTT = 100 ms and DevRTT = 10 ms, what is the TCP timeout interval?",
+            "options": [
+              {
+                "label": "A",
+                "text": "100 ms"
+              },
+              {
+                "label": "B",
+                "text": "110 ms"
+              },
+              {
+                "label": "C",
+                "text": "140 ms"
+              },
+              {
+                "label": "D",
+                "text": "400 ms"
+              }
+            ],
+            "answer": "C",
+            "explanation": "TimeoutInterval = EstimatedRTT + 4 times DevRTT, so 100 + 4(10) = 140 ms. The safety margin grows with the variation in the RTT estimate.",
+            "difficulty": "Medium",
+            "topic": "TCP timeout",
+            "source": "Chapter 3, slide 88"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "What triggers TCP fast retransmit?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A timeout on the oldest unacknowledged segment"
+              },
+              {
+                "label": "B",
+                "text": "Receipt of three additional ACKs for the same data"
+              },
+              {
+                "label": "C",
+                "text": "A zero receive window"
+              },
+              {
+                "label": "D",
+                "text": "A SYN segment arriving out of order"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The fast retransmit slide says that if the sender receives three additional ACKs for the same data (triple duplicate ACKs), it resends the unacknowledged segment with the smallest sequence number without waiting for the timer.",
+            "difficulty": "Easy",
+            "topic": "TCP fast retransmit",
+            "source": "Chapter 3, slide 93"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "What does the rwnd field in the TCP header advertise?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The congestion window the sender should use"
+              },
+              {
+                "label": "B",
+                "text": "The number of bytes the receiver is willing to accept, based on free buffer space"
+              },
+              {
+                "label": "C",
+                "text": "The maximum segment size"
+              },
+              {
+                "label": "D",
+                "text": "The number of retransmissions allowed"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The flow control slides say the receiver advertises free buffer space in the rwnd field, and the sender limits unacknowledged in-flight data to the received rwnd, which guarantees the receive buffer will not overflow.",
+            "difficulty": "Easy",
+            "topic": "TCP flow control",
+            "source": "Chapter 3, slide 99"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "How does TCP Tahoe react to a loss detected by timeout?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It cuts cwnd in half"
+              },
+              {
+                "label": "B",
+                "text": "It cuts cwnd to 1 MSS"
+              },
+              {
+                "label": "C",
+                "text": "It keeps cwnd unchanged"
+              },
+              {
+                "label": "D",
+                "text": "It doubles cwnd"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The AIMD slide says the sending rate is cut in half on loss detected by triple duplicate ACK (TCP Reno) and cut to 1 MSS when loss is detected by timeout (TCP Tahoe).",
+            "difficulty": "Easy",
+            "topic": "TCP congestion control",
+            "source": "Chapter 3, slide 125"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "How many round trips does QUIC need to establish reliability, congestion control, authentication and encryption state?",
+            "options": [
+              {
+                "label": "A",
+                "text": "One"
+              },
+              {
+                "label": "B",
+                "text": "Two serial handshakes"
+              },
+              {
+                "label": "C",
+                "text": "Three"
+              },
+              {
+                "label": "D",
+                "text": "None"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The QUIC slides say connection establishment sets up reliability, congestion control, authentication, encryption and state in one RTT, compared with HTTP over TCP which needs a TCP handshake followed by a TLS handshake, two serial handshakes.",
+            "difficulty": "Easy",
+            "topic": "QUIC",
+            "source": "Chapter 3, slides 143 and 144"
+          },
+          {
+            "id": "MCQ-011",
+            "question": "What is the utilization of stop-and-wait on a 1 Gbps link with a 15 ms propagation delay and 8000-bit packets?",
+            "options": [
+              {
+                "label": "A",
+                "text": "About 0.027 percent"
+              },
+              {
+                "label": "B",
+                "text": "About 27 percent"
+              },
+              {
+                "label": "C",
+                "text": "About 2.7 percent"
+              },
+              {
+                "label": "D",
+                "text": "About 100 percent"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Transmission time is 8000/10^9 = 8 microseconds and the round trip is 30 ms, so utilization is about 0.008/30.008, which is 0.00027 or 0.027 percent. The slides use this number to conclude that rdt3.0's performance stinks.",
+            "difficulty": "Medium",
+            "topic": "Stop-and-wait performance",
+            "source": "Chapter 3, slides 67 to 69"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "UDP demultiplexes arriving segments using the destination port number only.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The summary slide states that UDP demultiplexing uses the destination port number only, so datagrams with the same destination port but different source addresses go to the same socket.",
+            "difficulty": "Easy",
+            "topic": "Multiplexing and demultiplexing",
+            "source": "Chapter 3, slides 23 and 27"
+          },
+          {
+            "id": "TF-002",
+            "statement": "In rdt2.2 the receiver sends a NAK when a packet arrives corrupted.",
+            "answer": false,
+            "correction": "rdt2.2 is NAK-free: instead of a NAK the receiver sends an ACK for the last packet received correctly, including its sequence number, and a duplicate ACK at the sender causes a retransmission.",
+            "explanation": "The rdt2.2 slide says it has the same functionality as rdt2.1 using ACKs only, and that TCP uses this approach to be NAK-free.",
+            "difficulty": "Easy",
+            "topic": "rdt2.2",
+            "source": "Chapter 3, slide 59"
+          },
+          {
+            "id": "TF-003",
+            "statement": "Selective Repeat retransmits only the packet whose timer expired.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The Selective Repeat slide says the sender maintains a timer for each unacknowledged packet and on timeout retransmits the single unacknowledged packet associated with that timeout.",
+            "difficulty": "Easy",
+            "topic": "Selective Repeat",
+            "source": "Chapter 3, slide 75"
+          },
+          {
+            "id": "TF-004",
+            "statement": "TCP acknowledgements are cumulative.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The TCP overview lists cumulative ACKs, and the sequence and ACK slide shows an ACK covering an earlier lost ACK: a cumulative ACK for 120 covers the earlier data.",
+            "difficulty": "Easy",
+            "topic": "TCP overview",
+            "source": "Chapter 3, slides 82 and 92"
+          },
+          {
+            "id": "TF-005",
+            "statement": "Congestion control and flow control are the same thing.",
+            "answer": false,
+            "correction": "Flow control is about one sender being too fast for one receiver; congestion control is about too many senders sending too fast for the network.",
+            "explanation": "The congestion slide draws the distinction directly: congestion control is too many senders, sending too fast, while flow control is one sender too fast for one receiver.",
+            "difficulty": "Easy",
+            "topic": "Congestion",
+            "source": "Chapter 3, slide 110"
+          },
+          {
+            "id": "TF-006",
+            "statement": "The TCP three-way handshake lets the client send data in the third segment.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The three-way handshake slide says the third segment, the ACK for the SYNACK, may contain client-to-server data.",
+            "difficulty": "Medium",
+            "topic": "TCP connection management",
+            "source": "Chapter 3, slide 106"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain how rdt2.0 evolves into rdt3.0, and why each step is needed.",
+            "modelAnswer": "rdt2.0 handles a channel that can corrupt bits. It uses a checksum to detect corruption, ACKs and NAKs for feedback, and stop-and-wait so only one packet is in flight. Its fatal flaw is that the ACK or NAK itself can be corrupted, leaving the sender unable to tell what the receiver did; it cannot just retransmit, because that may duplicate a packet already delivered. rdt2.1 adds a sequence number of 0 or 1 to each packet and each acknowledgement so the receiver can detect duplicates, at the cost of twice as many states, since each side must remember which sequence number it expects. rdt2.2 removes the NAK by acknowledging the sequence number of the last correctly received packet, so a duplicate ACK acts as a NAK. rdt3.0 then assumes the channel can also lose packets: it adds a timer, and the sender retransmits if no ACK arrives in a reasonable time, with the sequence numbers handling the duplicates a premature timeout can create.",
+            "keyPoints": [
+              "rdt2.0: checksum, ACK/NAK, stop-and-wait",
+              "Flaw: corrupted feedback is ambiguous",
+              "rdt2.1: sequence numbers and duplicate detection",
+              "rdt2.2: ACK-only, NAK-free",
+              "rdt3.0: timers for loss"
+            ],
+            "difficulty": "Medium",
+            "topic": "Reliable data transfer",
+            "source": "Chapter 3, slides 49 to 64"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Compare Go-Back-N and Selective Repeat, and explain the window-size requirement in Selective Repeat.",
+            "modelAnswer": "Both protocols pipeline, keeping a window of up to N consecutive sequence numbers, and both need a larger sequence number space than stop-and-wait. Go-Back-N uses cumulative acknowledgements and a single timer for the oldest in-flight packet; on a timeout it retransmits that packet and every higher packet in the window, and the receiver only acknowledges the highest in-order packet, discarding or buffering out-of-order ones. Selective Repeat acknowledges each correctly received packet individually, keeps a timer per packet, buffers out-of-order packets, and on a timeout resends only the missing packet, so it does not waste bandwidth. The cost is more state, and it needs a sequence number space at least twice the window size: with four sequence numbers and a window of three, the slides show a retransmitted packet being accepted as a new one, because the receiver cannot tell the old copy from a new packet.",
+            "keyPoints": [
+              "Both use a window of N and pipeline",
+              "GBN: cumulative ACKs, one timer, resends n and above",
+              "SR: individual ACKs, per-packet timers, resends only n",
+              "SR needs sequence space larger than the window"
+            ],
+            "difficulty": "Hard",
+            "topic": "Pipelined protocols",
+            "source": "Chapter 3, slides 72 to 80"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "How does TCP estimate the round-trip time and choose its timeout?",
+            "modelAnswer": "TCP measures SampleRTT as the time from transmitting a segment to receiving its acknowledgement, ignoring retransmissions. Because SampleRTT varies, TCP keeps an exponential weighted moving average, EstimatedRTT, updated as (1 minus alpha) times the old estimate plus alpha times the new sample, with alpha typically 0.125, so the influence of past samples decays exponentially. It also keeps DevRTT, an EWMA of the absolute difference between SampleRTT and EstimatedRTT, with beta typically 0.25. The timeout interval is EstimatedRTT plus four times DevRTT: the estimate plus a safety margin that grows when the RTT is varying a lot, so TCP does not retransmit prematurely.",
+            "keyPoints": [
+              "SampleRTT, retransmissions ignored",
+              "EstimatedRTT is an EWMA with alpha 0.125",
+              "DevRTT is an EWMA of the deviation, beta 0.25",
+              "TimeoutInterval = EstimatedRTT + 4 DevRTT"
+            ],
+            "difficulty": "Medium",
+            "topic": "TCP timeout",
+            "source": "Chapter 3, slides 86 to 88"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Explain how TCP's congestion control works from connection start to steady state.",
+            "modelAnswer": "TCP starts in slow start with cwnd = 1 MSS and doubles cwnd every RTT, so the rate grows exponentially until it reaches ssthresh. From then on it is in congestion avoidance and increases cwnd linearly, by about one MSS per RTT. On a loss event it reacts multiplicatively: a timeout sets ssthresh to half of cwnd and cwnd to 1 MSS, while three duplicate ACKs set ssthresh to half of cwnd and cwnd to ssthresh plus three and retransmit the missing segment immediately, which is fast retransmit. The result is the AIMD sawtooth, rising linearly and dropping at each loss, which probes for available bandwidth and has been shown to optimise flow rates network-wide and to be stable.",
+            "keyPoints": [
+              "Slow start: cwnd = 1 MSS, doubling every RTT",
+              "Switch to linear at ssthresh",
+              "Multiplicative decrease on loss: half on triple duplicate ACK, 1 MSS on timeout",
+              "AIMD produces the sawtooth and is stable"
+            ],
+            "difficulty": "Medium",
+            "topic": "TCP congestion control",
+            "source": "Chapter 3, slides 124 to 129"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Why is a two-way handshake not enough, and what does the third message add?",
+            "modelAnswer": "A two-way handshake fails because the network has variable delays, retransmitted messages after loss, and reordering, and neither side can see the other. The slides show two failures: a half-open connection, where the server keeps state for a client that has already terminated after a retransmitted request, and a case where duplicate data is accepted. The third message of the three-way handshake fixes this. The client sends a SYN with its initial sequence number x, the server replies with a SYNACK carrying its own initial sequence number y and acknowledging x+1, and the client acknowledges y+1. Now each side knows the other's initial sequence number has arrived and that the other is live, and the third segment may already carry data.",
+            "keyPoints": [
+              "Two-way fails: variable delay, retransmission, reordering, no visibility",
+              "Failures: half-open connection, duplicate data accepted",
+              "Three-way: SYN, SYNACK, ACK",
+              "Third segment can carry data"
+            ],
+            "difficulty": "Medium",
+            "topic": "TCP connection management",
+            "source": "Chapter 3, slides 102 to 108"
+          },
+          {
+            "id": "ORAL-006",
+            "question": "What are the costs of congestion, and how do end-end and network-assisted control differ?",
+            "modelAnswer": "Congestion means too many sources sending too much data too fast. Its costs build up in the slides' three scenarios: with infinite buffers, delay grows as the arrival rate approaches capacity; with finite buffers, retransmissions and unneeded duplicates waste capacity and lower the achievable throughput; and with multi-hop paths, a packet dropped downstream has already consumed upstream transmission capacity and buffering, so that work is wasted. End-end congestion control, which TCP uses, gets no explicit feedback from the network and infers congestion from observed loss or delay. Network-assisted control has routers give direct feedback to the hosts, either indicating the congestion level or explicitly setting a sending rate, as with TCP ECN, ATM and DECbit.",
+            "keyPoints": [
+              "Costs: delay, loss, wasted retransmissions, wasted upstream capacity",
+              "End-end: infer from loss or delay, no explicit feedback",
+              "Network-assisted: routers signal congestion, e.g. ECN",
+              "TCP uses AIMD as its end-end approach"
+            ],
+            "difficulty": "Medium",
+            "topic": "Congestion control",
+            "source": "Chapter 3, slides 110 to 122"
+          }
+        ]
+      },
+      "lecture-04": {
+        "lectureId": "lecture-04",
+        "index": 3,
+        "title": "The Network Layer, Data Plane: Routers, IP, NAT and Generalized Forwarding",
+        "demo": false,
+        "source": "questions/computer-networks/lecture-04.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 5,
+          "oral": 5,
+          "total": 20
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which of these is a function of the data plane rather than the control plane?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Running a routing algorithm that computes paths across the network"
+              },
+              {
+                "label": "B",
+                "text": "Deciding, for each arriving datagram, which output port it goes to"
+              },
+              {
+                "label": "C",
+                "text": "Installing forwarding tables from a remote controller"
+              },
+              {
+                "label": "D",
+                "text": "Deciding the route from source host to destination host"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slides define the data plane as the local, per-router function that determines how a datagram arriving on an input port is forwarded to an output port, working in nanoseconds. Routing algorithms, remote controllers and end-to-end path decisions are control-plane functions working in milliseconds.",
+            "difficulty": "Easy",
+            "topic": "Data plane and control plane",
+            "source": "Chapter 4, slide 6"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "What does longest prefix matching do?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Uses the longest address prefix that matches the destination address"
+              },
+              {
+                "label": "B",
+                "text": "Uses the first entry in the forwarding table"
+              },
+              {
+                "label": "C",
+                "text": "Uses the shortest matching prefix"
+              },
+              {
+                "label": "D",
+                "text": "Matches the whole 32-bit address exactly"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slide defines it directly: when looking for the forwarding table entry for a given destination address, use the longest address prefix that matches the destination address. It is what handles ranges that do not divide up neatly.",
+            "difficulty": "Easy",
+            "topic": "Longest prefix matching",
+            "source": "Chapter 4, slides 18 and 19"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "What is head-of-line blocking?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A packet at the front of a queue preventing the packets behind it from moving forward"
+              },
+              {
+                "label": "B",
+                "text": "A packet being dropped because the buffer is full"
+              },
+              {
+                "label": "C",
+                "text": "A routing loop between two routers"
+              },
+              {
+                "label": "D",
+                "text": "A link being slower than the switch fabric"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The input port queuing slide defines HOL blocking as a queued datagram at the front of a queue preventing others in the queue from moving forward, even when their own output ports are free.",
+            "difficulty": "Easy",
+            "topic": "Input port queuing",
+            "source": "Chapter 4, slide 30"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Which scheduling policy gives each class a share of service proportional to a weight, providing a minimum bandwidth guarantee per class?",
+            "options": [
+              {
+                "label": "A",
+                "text": "FCFS"
+              },
+              {
+                "label": "B",
+                "text": "Priority scheduling"
+              },
+              {
+                "label": "C",
+                "text": "Round robin"
+              },
+              {
+                "label": "D",
+                "text": "Weighted fair queueing"
+              }
+            ],
+            "answer": "D",
+            "explanation": "The WFQ slide says each class has a weight wi and receives a weighted amount of service in each cycle, which gives a minimum bandwidth guarantee per traffic class. Round robin sends one complete packet from each class in turn, without weights.",
+            "difficulty": "Easy",
+            "topic": "Packet scheduling",
+            "source": "Chapter 4, slide 38"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "In an IPv4 datagram, which field is decremented at each router and used by traceroute?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The fragment offset"
+              },
+              {
+                "label": "B",
+                "text": "The time to live"
+              },
+              {
+                "label": "C",
+                "text": "The header checksum"
+              },
+              {
+                "label": "D",
+                "text": "The type of service"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The IP datagram format slide labels the time to live as the remaining max hops, decremented at each router. The earlier chapter's traceroute works by setting it to each hop number in turn.",
+            "difficulty": "Easy",
+            "topic": "IP datagram format",
+            "source": "Chapter 4, slide 44"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "What is a subnet, according to the slides?",
+            "options": [
+              {
+                "label": "A",
+                "text": "All the hosts in one building"
+              },
+              {
+                "label": "B",
+                "text": "Device interfaces that can physically reach each other without passing through an intervening router"
+              },
+              {
+                "label": "C",
+                "text": "Any group of addresses with the same first octet"
+              },
+              {
+                "label": "D",
+                "text": "The set of routers in one ISP"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The subnet slide defines a subnet as device interfaces that can physically reach each other without passing through an intervening router, and gives the recipe: detach each interface, and each isolated network is a subnet.",
+            "difficulty": "Easy",
+            "topic": "Subnets",
+            "source": "Chapter 4, slide 48"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "How does 200.23.16.0/23 differ from 200.23.16.0/20?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The /23 has a longer subnet portion, so fewer host addresses"
+              },
+              {
+                "label": "B",
+                "text": "The /23 has a shorter subnet portion"
+              },
+              {
+                "label": "C",
+                "text": "They are the same block"
+              },
+              {
+                "label": "D",
+                "text": "The /23 is an IPv6 address"
+              }
+            ],
+            "answer": "A",
+            "explanation": "In CIDR the number after the slash is the number of bits in the subnet portion. /23 means 23 subnet bits, leaving 9 host bits, while /20 leaves 12 host bits, so the /23 is the smaller block.",
+            "difficulty": "Medium",
+            "topic": "CIDR",
+            "source": "Chapter 4, slides 51 and 59"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "What does the NAT router change in an outgoing datagram?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The destination IP address only"
+              },
+              {
+                "label": "B",
+                "text": "The source IP address and source port number"
+              },
+              {
+                "label": "C",
+                "text": "The TTL only"
+              },
+              {
+                "label": "D",
+                "text": "The checksum only"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The NAT slides say the router replaces the (source IP address, port number) of every outgoing datagram with (NAT IP address, new port number), records the pair in the translation table, and reverses it for incoming datagrams.",
+            "difficulty": "Easy",
+            "topic": "NAT",
+            "source": "Chapter 4, slides 67 and 68"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "Which fields are missing from the IPv6 header compared with IPv4?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Source and destination addresses"
+              },
+              {
+                "label": "B",
+                "text": "The checksum, fragmentation and options"
+              },
+              {
+                "label": "C",
+                "text": "The version and payload length"
+              },
+              {
+                "label": "D",
+                "text": "The hop limit and next header"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The IPv6 datagram slide lists what is missing: no checksum, to speed processing at routers; no fragmentation or reassembly; and no options, which are available as an upper-layer next-header protocol.",
+            "difficulty": "Easy",
+            "topic": "IPv6",
+            "source": "Chapter 4, slide 71"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "In the match-plus-action abstraction, what does the action field of a flow table entry allow?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Only forward or drop"
+              },
+              {
+                "label": "B",
+                "text": "Forward to a port, drop, modify header fields, or send the packet to a controller"
+              },
+              {
+                "label": "C",
+                "text": "Only modify header fields"
+              },
+              {
+                "label": "D",
+                "text": "Only send to a controller"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The OpenFlow flow table slide lists four actions: forward the packet to port(s), drop the packet, modify fields in header(s), and encapsulate and forward to the controller.",
+            "difficulty": "Easy",
+            "topic": "Generalized forwarding",
+            "source": "Chapter 4, slide 82"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "The Internet's network-layer service model guarantees in-order delivery of datagrams.",
+            "answer": false,
+            "correction": "The Internet's model is best effort, with no guarantees on bandwidth, loss, order or timing.",
+            "explanation": "The service model table gives the Internet \"best effort\" with none for bandwidth and no for loss, order and timing, while architectures such as ATM Constant Bit Rate and Internet Intserv guarantee more.",
+            "difficulty": "Easy",
+            "topic": "Service model",
+            "source": "Chapter 4, slides 10 and 11"
+          },
+          {
+            "id": "TF-002",
+            "statement": "Switching via memory is limited by memory bandwidth because each datagram crosses the bus twice.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The switching via memory slide says the packet is copied to system memory and that speed is limited by memory bandwidth, with two bus crossings per datagram.",
+            "difficulty": "Easy",
+            "topic": "Switching fabrics",
+            "source": "Chapter 4, slide 26"
+          },
+          {
+            "id": "TF-003",
+            "statement": "An IP address is associated with a host rather than with an interface.",
+            "answer": false,
+            "correction": "An IP address is a 32-bit identifier associated with each host or router interface; a router typically has multiple interfaces, and each has its own address.",
+            "explanation": "The IP addressing introduction slide defines the address as associated with an interface, and notes that routers typically have multiple interfaces while hosts have one or two.",
+            "difficulty": "Easy",
+            "topic": "IP addressing",
+            "source": "Chapter 4, slide 45"
+          },
+          {
+            "id": "TF-004",
+            "statement": "DHCP can return the address of the first-hop router and the address of a DNS server, not just an IP address.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The DHCP slide says it can return the address of the first-hop router for the client, the name and IP address of the DNS server, and the network mask.",
+            "difficulty": "Easy",
+            "topic": "DHCP",
+            "source": "Chapter 4, slide 56"
+          },
+          {
+            "id": "TF-005",
+            "statement": "Tunneling carries an IPv6 datagram as the payload of an IPv4 datagram between IPv4 routers.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The transition slide describes tunneling as the IPv6 datagram carried as payload in an IPv4 datagram among IPv4 routers, a packet within a packet.",
+            "difficulty": "Easy",
+            "topic": "IPv6 transition",
+            "source": "Chapter 4, slide 72"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Walk through what happens to a datagram inside a router, from the input port to the output link.",
+            "modelAnswer": "The datagram arrives at an input port, which terminates the physical line and processes the link-layer header. The port then does decentralized switching: it uses header field values, in destination-based forwarding the destination IP address, to look up the output port in the forwarding table held in the port's memory, which is the match-plus-action abstraction. The goal is to finish that at line speed. The switching fabric then moves the datagram to the chosen output port, and the output port buffers it if the fabric delivers faster than the link can transmit, then schedules it for transmission. If the fabric is slower than the input ports combined, queues build at the inputs, and if the output link is slower than the fabric, queues build at the outputs; both cause delay and loss, and head-of-line blocking can hold up packets behind a blocked one.",
+            "keyPoints": [
+              "Input port: line termination, link layer, lookup at line speed",
+              "Match plus action, destination-based forwarding",
+              "Switching fabric: memory, bus or interconnection network",
+              "Output port: buffering and scheduling",
+              "Queues at both sides, and head-of-line blocking at the input"
+            ],
+            "difficulty": "Medium",
+            "topic": "Router internals",
+            "source": "Chapter 4, slides 14 to 32"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain longest prefix matching and why hierarchical addressing depends on it.",
+            "modelAnswer": "Longest prefix matching means that when a router looks up a destination address, it uses the longest address prefix in the table that matches, which is the most specific entry. That is how routers handle address ranges that do not divide up neatly: the table holds prefixes rather than exact ranges, and the most specific one wins. Hierarchical addressing depends on it because an ISP can advertise one aggregate prefix for all its customers, and when one customer moves to another ISP, the new ISP advertises a more specific prefix for that customer alone. Longest prefix matching then sends that customer's traffic to the new ISP while everything else still follows the aggregate route, with no change to any other router's table.",
+            "keyPoints": [
+              "Longest matching prefix wins",
+              "Handles ranges that do not divide neatly",
+              "Aggregation: one route for a whole ISP block",
+              "More specific route for a moved customer, chosen automatically"
+            ],
+            "difficulty": "Medium",
+            "topic": "Forwarding",
+            "source": "Chapter 4, slides 19 to 23 and 60 to 62"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "What is NAT, how does it work, and what are its costs?",
+            "modelAnswer": "NAT lets all the devices in a local network share one IPv4 address as far as the outside world is concerned. Inside, the devices use private addresses from the 10/8, 172.16/12 or 192.168/16 spaces. The NAT router rewrites the source IP address and port number of every outgoing datagram to its own public address and a new port number, and records the mapping in a translation table. When a reply comes back to that public address and port, the router rewrites the destination fields back to the internal address and port. It saves addresses, hides the internal network and lets the ISP change without changing internal addresses. The costs are that the router is modifying transport-layer fields, which violates the layer boundary and the end-to-end argument, and that a client outside cannot easily connect to a server behind NAT.",
+            "keyPoints": [
+              "One public address for many private devices",
+              "Rewrite source IP and port outbound, destination inbound",
+              "Translation table records the pairs",
+              "Costs: layer violation, end-to-end argument, NAT traversal"
+            ],
+            "difficulty": "Medium",
+            "topic": "NAT",
+            "source": "Chapter 4, slides 65 to 69"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What is the end-to-end argument, and how does it explain the Internet's best-effort network layer?",
+            "modelAnswer": "The end-to-end argument says that some functions, such as reliable data transfer and congestion control, can be implemented completely and correctly only with the knowledge and help of the applications standing at the endpoints of the communication. Providing such a function as a feature of the communication system itself is therefore not possible, although an incomplete version inside the network may still be useful as a performance enhancement. It explains why the Internet's network layer is best effort: reliability, ordering and congestion response are implemented in the endpoints, in TCP, rather than in the routers. It also explains why middleboxes that inspect and modify transport headers are treated as a departure from the architecture, even though they are now everywhere.",
+            "keyPoints": [
+              "Function needs endpoint knowledge to be complete",
+              "In-network version can only be a performance enhancement",
+              "Best effort plus TCP at the endpoints",
+              "Middleboxes are the architectural exception"
+            ],
+            "difficulty": "Medium",
+            "topic": "Architectural principles",
+            "source": "Chapter 4, slides 95 to 97"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "How does a host get an IP address, and how does a network get its block of addresses?",
+            "modelAnswer": "A host gets its address either hard-coded by an administrator in a configuration file or dynamically through DHCP. DHCP has four messages: the host broadcasts a discover, the server offers an address, the host requests it, and the server acknowledges it, and the first two can be skipped when a client reuses a previously allocated address. DHCP can also return the first-hop router, the DNS server and the network mask. A network gets its block from its provider ISP, which allocates a portion of its own address space, for example an ISP with 200.23.16.0/20 handing out eight /23 blocks. Above that, ISPs get blocks from ICANN through five regional registries, and ICANN also manages the DNS root zone.",
+            "keyPoints": [
+              "Host: hard-coded or DHCP",
+              "DHCP: discover, offer, request, ack",
+              "Network: allocated from the provider ISP's block",
+              "ISP: from ICANN through regional registries"
+            ],
+            "difficulty": "Medium",
+            "topic": "Address allocation",
+            "source": "Chapter 4, slides 52 to 63"
+          }
+        ]
+      },
+      "lecture-05": {
+        "lectureId": "lecture-05",
+        "index": 4,
+        "title": "Network Protocols in Practice: ARP to TCP/IP and the LAN Standards",
+        "demo": false,
+        "source": "questions/computer-networks/lecture-05.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 6,
+          "total": 22
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "The slide asks whether an address in a packet header identifies the way forward or the message's final destination. Which element of a protocol does that question belong to?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Syntax"
+              },
+              {
+                "label": "B",
+                "text": "Semantics"
+              },
+              {
+                "label": "C",
+                "text": "Timing"
+              },
+              {
+                "label": "D",
+                "text": "Topology"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Semantics is the semantic meaning of each bit section: how a pattern is interpreted and what actions to take based on that interpretation. Syntax is the data structure and the order in which the parts occur, and timing is the third element, so the meaning of a field is a semantic question.",
+            "difficulty": "Easy",
+            "topic": "Protocol elements",
+            "source": "Chapter 5, slides 104 and 105"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "In the layer comparison on the slide, which OSI layers are marked as not present in the TCP/IP model?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Data link and physical"
+              },
+              {
+                "label": "B",
+                "text": "Transport and network"
+              },
+              {
+                "label": "C",
+                "text": "Presentation and session"
+              },
+              {
+                "label": "D",
+                "text": "Application only"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The slide's two-column figure maps OSI's application, presentation and session layers onto the single TCP/IP application layer and marks presentation and session as not present in the model. Data link and physical are present, folded into host-to-network.",
+            "difficulty": "Easy",
+            "topic": "OSI and TCP/IP models",
+            "source": "Chapter 5, slide 107"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "A host needs to send a frame to another host on the same LAN and knows only its IP address. What does ARP do first?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Broadcasts an ARP request to the whole network"
+              },
+              {
+                "label": "B",
+                "text": "Checks its ARP cache for an IP-to-MAC mapping"
+              },
+              {
+                "label": "C",
+                "text": "Asks a DNS server for the MAC address"
+              },
+              {
+                "label": "D",
+                "text": "Sends the frame with a broadcast MAC address"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide's ARP sequence starts with the cache: the device first checks its ARP cache, a table of IP-to-MAC mappings, and only if the address is not there does it broadcast an ARP request. The reply then updates the cache so later traffic needs no new request.",
+            "difficulty": "Medium",
+            "topic": "ARP",
+            "source": "Chapter 5, slides 108, 109 and 121"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "RARP is used when a device knows its physical address and needs its logical address. Where does the answer come from?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The device's own configuration file on disk"
+              },
+              {
+                "label": "B",
+                "text": "Another device acting as a server that holds the IP addresses"
+              },
+              {
+                "label": "C",
+                "text": "The DNS server for the domain"
+              },
+              {
+                "label": "D",
+                "text": "The default gateway, in the frame header"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide says the device creates a RARP request packet and transmits it, and another device on the network that works as a server and has all the IP addresses responds with a RARP response packet containing the sender's IP address. The configuration file on disk is the normal place for a logical address, which is exactly what a device that needs RARP does not have.",
+            "difficulty": "Medium",
+            "topic": "RARP",
+            "source": "Chapter 5, slides 108 and 110"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "How do ICMP messages travel, according to the slides?",
+            "options": [
+              {
+                "label": "A",
+                "text": "In their own link-layer frame type, separate from IP"
+              },
+              {
+                "label": "B",
+                "text": "Inside IP datagrams, in the datagram's data area"
+              },
+              {
+                "label": "C",
+                "text": "As TCP segments on port 1"
+              },
+              {
+                "label": "D",
+                "text": "As raw bits on the physical medium, below IP"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide shows the ICMP message inside an IP packet after the IP header, and states that datagrams carrying ICMP messages are routed exactly like datagrams carrying user data, so they may be lost or discarded; the only difference is that they will not generate another ICMP message.",
+            "difficulty": "Easy",
+            "topic": "ICMP",
+            "source": "Chapter 5, slide 111"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "What is the size of the UDP header, and what follows it?",
+            "options": [
+              {
+                "label": "A",
+                "text": "4 bytes, then the port numbers"
+              },
+              {
+                "label": "B",
+                "text": "8 bytes, then the data"
+              },
+              {
+                "label": "C",
+                "text": "20 bytes, then the data"
+              },
+              {
+                "label": "D",
+                "text": "8 bytes, then the IP header"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide draws the user datagram as an eight-byte header plus data, and the header holds source port number, destination port number, total length and checksum, 16 bits each. The IP header is not part of the UDP header.",
+            "difficulty": "Easy",
+            "topic": "UDP",
+            "source": "Chapter 5, slides 112 and 114"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Which protocol uses two separate channels, one for commands and responses and one for the actual file?",
+            "options": [
+              {
+                "label": "A",
+                "text": "SMTP"
+              },
+              {
+                "label": "B",
+                "text": "TFTP"
+              },
+              {
+                "label": "C",
+                "text": "FTP"
+              },
+              {
+                "label": "D",
+                "text": "SNMP"
+              }
+            ],
+            "answer": "C",
+            "explanation": "FTP uses a control channel, which handles commands and responses between client and server, and a data channel, which is responsible for transferring the actual files. TFTP is a smaller utility, and SMTP and SNMP are mail and management protocols.",
+            "difficulty": "Easy",
+            "topic": "FTP",
+            "source": "Chapter 5, slides 130 and 131"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "In the DHCP exchange shown on the slide, what is the order of the four messages?",
+            "options": [
+              {
+                "label": "A",
+                "text": "DISCOVER, OFFER, REQUEST, ACK"
+              },
+              {
+                "label": "B",
+                "text": "OFFER, DISCOVER, ACK, REQUEST"
+              },
+              {
+                "label": "C",
+                "text": "DISCOVER, REQUEST, OFFER, ACK"
+              },
+              {
+                "label": "D",
+                "text": "REQUEST, OFFER, DISCOVER, ACK"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The figure numbers the messages: 1 DHCP DISCOVER, an IP address request; 2 DHCP OFFER, an IP address offer; 3 DHCP REQUEST, an IP address selection; 4 DHCP Ack, an IP address acknowledgement. That order is the DORA sequence.",
+            "difficulty": "Easy",
+            "topic": "DHCP",
+            "source": "Chapter 5, slide 134"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "Which IEEE standard does the slide give for Token Ring?",
+            "options": [
+              {
+                "label": "A",
+                "text": "802.3"
+              },
+              {
+                "label": "B",
+                "text": "802.2"
+              },
+              {
+                "label": "C",
+                "text": "802.5"
+              },
+              {
+                "label": "D",
+                "text": "802.1Q"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The slide states that the IEEE has defined the Token Ring technology as standard 802.5, and the table beside it lists token passing, 4 and 16 Mbps, star topology and differential Manchester encoding. 802.3 is Ethernet and 802.2 is the LLC header inside an 802.3 frame.",
+            "difficulty": "Easy",
+            "topic": "Frame specifications",
+            "source": "Chapter 5, slides 146 and 147"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "In the CSMA/CD flowchart, what happens immediately after a collision is detected?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The transmission continues to the end of the frame"
+              },
+              {
+                "label": "B",
+                "text": "A jam signal is sent, then the host waits according to the backoff strategy"
+              },
+              {
+                "label": "C",
+                "text": "The host sends the frame again at once"
+              },
+              {
+                "label": "D",
+                "text": "The host gives up and drops the frame"
+              }
+            ],
+            "answer": "B",
+            "explanation": "On the flowchart, the collision branch goes to \"Send Jam signal\", then up to \"Wait according to Backoff strategy\", and back to the test of whether the transmission medium is free. The slide's text adds that after a collision each host waits a short time interval and broadcasts the data again.",
+            "difficulty": "Medium",
+            "topic": "CSMA/CD",
+            "source": "Chapter 5, slides 160 and 161"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "UDP provides sequencing and acknowledgements to make delivery reliable.",
+            "answer": false,
+            "correction": "UDP has no windowing, no sequencing and no acknowledgements, which reduces overhead traffic; datagrams are sent independently and the receiving side gets no guarantee of order or reliability.",
+            "explanation": "The UDP slides list the absence of windowing, sequencing and acknowledgements as the protocol's defining properties, and say it suits applications that put low latency first, such as audio and video streaming or online gaming.",
+            "difficulty": "Easy",
+            "topic": "UDP",
+            "source": "Chapter 5, slides 112 to 114"
+          },
+          {
+            "id": "TF-002",
+            "statement": "According to the comparison table, the OSI transport layer guarantees delivery of packets while the TCP/IP transport layer does not.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Point 2 of the slide's ten-point comparison says exactly that: in the OSI model the transport layer guarantees the delivery of packets, and in the TCP/IP model the transport layer does not guarantee delivery of packets.",
+            "difficulty": "Easy",
+            "topic": "OSI and TCP/IP compared",
+            "source": "Chapter 5, slide 157"
+          },
+          {
+            "id": "TF-003",
+            "statement": "HDLC is a bit-oriented protocol that can run in both half-duplex and full-duplex.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The DLC slide describes HDLC as a bit-oriented protocol, where the data frame is interpreted as a series of bits, which can be communicated in both half-duplex and full-duplex and ensures the data is received in the correct order without error losses.",
+            "difficulty": "Easy",
+            "topic": "Data link control",
+            "source": "Chapter 5, slides 117 and 118"
+          },
+          {
+            "id": "TF-004",
+            "statement": "SMTP uses TCP port 25 by default.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The SMTP slide ends with the line \"Default SMTP uses TCP port 25\", and adds that the protocol is simple and text-based and that Telnet can be used to verify the connection.",
+            "difficulty": "Easy",
+            "topic": "SMTP",
+            "source": "Chapter 5, slide 128"
+          },
+          {
+            "id": "TF-005",
+            "statement": "An FDDI network contains two token rings, with the main ring running at 100 Mbit/s.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The FDDI slide says an FDDI network contains two token rings, that the main ring has a 100 Mbit/s capacity, and that FDDI is an ANSI standard supporting 500 stations at 2 kilometres.",
+            "difficulty": "Easy",
+            "topic": "FDDI",
+            "source": "Chapter 5, slide 137"
+          },
+          {
+            "id": "TF-006",
+            "statement": "ATM transmits data in variable-length packets, unlike other protocols that use fixed-size packets.",
+            "answer": false,
+            "correction": "ATM transmits all data into small packets of a fixed size, while other protocols transfer variable-length packets.",
+            "explanation": "The ATM slide states the fixed-size cell as the protocol's defining difference from other protocols, along with its 155 Mbps rate and its compatibility with video, CD and image.",
+            "difficulty": "Easy",
+            "topic": "ATM",
+            "source": "Chapter 5, slide 143"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "What is a protocol, and what are its essential elements? Give the slide's example of each.",
+            "modelAnswer": "A protocol is a set of rules for communication between computers on a network: rules that regulate and govern the characteristics of the network, the allowed physical topologies, the access method and the cable type. Its essential elements are semantics, syntax and timing. Syntax is the data structure or format and the order in which the parts occur; the slide's example is a simple protocol that expects the first eight bits of data to be the sender's address, the second eight bits to be the destination address, and the rest of the stream to be the message itself. Semantics is the meaning of each bit section, how a pattern is interpreted and what actions follow from that interpretation; the slide's example is whether an address identifies the way forward or the message's final destination. Protocols are implemented in either hardware or software, and a protocol stack is a collection of protocols defining the interfaces between all the layers.",
+            "keyPoints": [
+              "Rules covering topologies, access method and cable type",
+              "Syntax: structure, format and order of the fields",
+              "Semantics: meaning of each bit section and the action it triggers",
+              "Timing as the third element",
+              "Protocols in hardware or software, collected into a stack with interfaces"
+            ],
+            "difficulty": "Medium",
+            "topic": "Protocol elements",
+            "source": "Chapter 5, slides 104 to 106"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain ARP and RARP, including the packets each one sends.",
+            "modelAnswer": "Data packets travel through different physical networks, and on the physical level routers and hosts are identified by a physical address, a local address that can only reach a target on the same network. Communication between different networks needs both the physical MAC address and the logical IP address, so a host must be able to give one from the other. ARP maps the logical address to a physical address: each time a server or router needs the physical address of another host or router, it broadcasts an ARP query packet containing the IP address, all devices on the network receive it and check the address, and the device that owns it replies with an ARP response packet carrying its IP and physical address, after which the sender can send everything addressed to that receiver. The second ARP slide adds the cache: the device checks its ARP cache first, broadcasts only on a miss, and stores the reply so later traffic needs no new request. RARP does the reverse, assigning the physical address to a logical address: a device starts and reads the physical address of its NIC, creates a RARP request packet and transmits it, and another device working as a server, which holds all the IP addresses, answers with a RARP response packet containing the sender's IP address.",
+            "keyPoints": [
+              "Physical address is local; reaching another network needs both addresses",
+              "ARP: broadcast query with the IP address, unicast reply with the MAC address",
+              "ARP cache checked first, updated from the reply",
+              "RARP: request from a device that has just booted, answered by a server holding the address table"
+            ],
+            "difficulty": "Medium",
+            "topic": "ARP and RARP",
+            "source": "Chapter 5, slides 108 to 110 and 121 to 122"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Describe the UDP header and explain what UDP does not provide.",
+            "modelAnswer": "UDP is a transport layer connectionless protocol that uses port numbers to make process-to-process communication available. Its user datagram is an eight-byte header plus the data, and the header holds the source port number (16 bits), the destination port number (16 bits), the total length (16 bits) and the checksum (16 bits). UDP supports smaller process units, and if it detects errors in a data unit that unit is dropped. Datagrams are sent independently and are unrelated to each other even when they come from the same application code and arrive at the same destination. It has no windowing, no sequencing and no acknowledgements, which reduces overhead traffic; it uses IP as its transport and sits at layer 4. On the receiving side the destination port number identifies the application or service, and the datagrams are passed up independently without any guarantee of order or reliability, which suits applications that prioritise low latency and real-time data, such as audio and video streaming or online gaming. The slide's note is that TCP and UDP both carry source and destination port numbers and a checksum field.",
+            "keyPoints": [
+              "Eight-byte header: two ports, total length, checksum",
+              "Connectionless, no windowing, no sequencing, no acknowledgements",
+              "Datagrams independent of each other, dropped on error",
+              "Port numbers do process-to-process multiplexing",
+              "Fits low-latency real-time traffic"
+            ],
+            "difficulty": "Medium",
+            "topic": "UDP",
+            "source": "Chapter 5, slides 112 to 114"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Explain DHCP and the DORA exchange, and say what else besides an address a client gets.",
+            "modelAnswer": "DHCP, the Dynamic Host Configuration Protocol, is a set of rules used by a communication device such as a router adapter or a computer on a network that allows the device to request and obtain an IP address from a server. It gives the device an IP address and other settings: a gateway, DNS and the subnet mask. DHCP ensures that all IP addresses are unique and that address management is done centrally, and the allocation of addresses expires after a determined time. It works in four phases known as DORA: the client sends a DHCP DISCOVER, which the figure labels an IP address request; the server answers with a DHCP OFFER, an IP address offer; the client sends a DHCP REQUEST, an IP address selection; and the server closes with a DHCP ACK, an IP address acknowledgement. The figure shows the exchange on one LAN segment, a server and a client joined by a hub, with a sniffer attached, which is possible because the early messages are broadcast.",
+            "keyPoints": [
+              "DHCP hands out an address plus gateway, DNS and subnet mask",
+              "Addresses are unique and centrally managed, and leases expire",
+              "Four messages: DISCOVER, OFFER, REQUEST, ACK",
+              "The client asks, the server offers, the client chooses, the server confirms"
+            ],
+            "difficulty": "Medium",
+            "topic": "DHCP",
+            "source": "Chapter 5, slides 133 and 134"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Compare the Ethernet and Token Ring frame specifications as the slides present them.",
+            "modelAnswer": "The two main frame types are Ethernet and Token Ring, and there are four different types of Ethernet frames, the most popular being the one described in the IEEE 802.3 standards. The Ethernet frame is a preamble of 8 bytes, of which the last byte is the start-of-frame delimiter, a 6-byte destination address, a 6-byte source address, a 2-byte field that is a type in older Ethernet standards or a length in 802.3, 46 to 1500 bytes of data, and a 4-byte frame check sequence. In the 802.3 form an 802.2 LLC header of 3 or 8 bytes follows the addresses, carrying information about the protocols framed by the packet, which is not present in older Ethernet packets. Token Ring is IEEE standard 802.5: data rates of 4 and 16 Mbps, up to 260 stations per segment on shielded twisted pair or 250 on unshielded, star topology, twisted pair medium, baseband signalling, token passing as the access method, and differential Manchester encoding.",
+            "keyPoints": [
+              "Ethernet and Token Ring are the two frame families",
+              "Ethernet frame: preamble, addresses, type or length, data, FCS",
+              "802.3 replaces the type field's role with a length and adds an 802.2 LLC header",
+              "Token Ring is 802.5: token passing, 4 and 16 Mbps, star on twisted pair, differential Manchester"
+            ],
+            "difficulty": "Hard",
+            "topic": "Frame specifications",
+            "source": "Chapter 5, slides 145 to 147"
+          },
+          {
+            "id": "ORAL-006",
+            "question": "How does the TCP/IP suite relate to the OSI model, and how does a message travel through TCP/IP?",
+            "modelAnswer": "TCP/IP is considered an enhanced mode for the OSI model, but OSI has a standard of seven layers and TCP/IP has four. OSI provides layer functioning and defines the functions of all the layers, while TCP/IP is more based on protocols and its protocols are not flexible with other layers; OSI's transport layer guarantees delivery while TCP/IP's does not; OSI follows a horizontal approach and TCP/IP a vertical one; OSI has a separate presentation layer and TCP/IP does not; OSI is a general model and TCP/IP cannot be used in any other application; OSI's network layer gives both connection-oriented and connectionless service while TCP/IP's gives connectionless; OSI has the problem of fitting protocols into the model while TCP/IP does not fit any protocol; protocols are hidden in OSI and easily replaced while in TCP/IP replacing a protocol is not easy; and OSI separates services, interfaces and protocols clearly while TCP/IP does not. Inside TCP/IP, the top layer, TCP, manages assembling a message or file, breaks it into smaller packets for transmission and reassembles the received packets into the original message; the lower layer, IP, handles the address part of each packet so it reaches the right destination, and each gateway checks that address to decide where to forward the message. Packets of the same message may be routed differently, but all reassembly happens at the destination. The suite's application layer holds Telnet, FTP, SMTP, DNS, RIP and SNMP, the transport layer holds TCP, UDP, IGMP and ICMP, the internet layer holds IP and IPSEC, and the network interface layer holds Ethernet, Token Ring, Frame Relay and ATM.",
+            "keyPoints": [
+              "Seven layers against four, with presentation and session folded in",
+              "OSI is a general model; TCP/IP is protocol-based and hard to change",
+              "TCP segments and reassembles; IP addresses and routes",
+              "Packets may take different paths, reassembly at the destination",
+              "The suite's four layers and the protocols in each"
+            ],
+            "difficulty": "Hard",
+            "topic": "TCP/IP and OSI",
+            "source": "Chapter 5, slides 148 to 157"
+          }
+        ]
+      },
+      "lecture-06": {
+        "lectureId": "lecture-06",
+        "index": 5,
+        "title": "IP Addressing: Classes, Masks, Subnets, NAT and IPv6",
+        "demo": false,
+        "source": "questions/computer-networks/lecture-06.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 5,
+          "total": 21
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "What does the first three bytes of an Ethernet MAC address hold?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The vendor-assigned serial number"
+              },
+              {
+                "label": "B",
+                "text": "The 24-bit OUI that identifies the manufacturer"
+              },
+              {
+                "label": "C",
+                "text": "The host's IP address"
+              },
+              {
+                "label": "D",
+                "text": "The subnet mask"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The OUI is a 24-bit number that uniquely identifies a supplier or manufacturer, bought from the IEEE authority. In a MAC address it is combined with a 24-bit vendor-assigned number, and the first three bytes are the OUI.",
+            "difficulty": "Easy",
+            "topic": "MAC addresses",
+            "source": "Chapter 7, slide 178"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which part of an IP address identifies the network a computer is connected to?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The suffix"
+              },
+              {
+                "label": "B",
+                "text": "The prefix"
+              },
+              {
+                "label": "C",
+                "text": "The checksum"
+              },
+              {
+                "label": "D",
+                "text": "The port number"
+              }
+            ],
+            "answer": "B",
+            "explanation": "An IP address consists of a prefix and a suffix: the prefix identifies the network to which the computer is connected, and the suffix identifies the computer within that network.",
+            "difficulty": "Easy",
+            "topic": "IP address structure",
+            "source": "Chapter 7, slide 179"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "What class is the address 193.131.27.255?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Class A"
+              },
+              {
+                "label": "B",
+                "text": "Class B"
+              },
+              {
+                "label": "C",
+                "text": "Class C"
+              },
+              {
+                "label": "D",
+                "text": "Class D"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The class comes from the first dotted decimal number: 0 to 127 is A, 128 to 191 is B, 192 to 223 is C, 224 to 239 is D and 240 to 255 is E. 193 falls in the class C range.",
+            "difficulty": "Easy",
+            "topic": "Address classes",
+            "source": "Chapter 7, slides 184 and 191"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "What does an address with a network prefix and an all-1s suffix mean?",
+            "options": [
+              {
+                "label": "A",
+                "text": "This computer, used during bootstrap"
+              },
+              {
+                "label": "B",
+                "text": "The network itself"
+              },
+              {
+                "label": "C",
+                "text": "A directed broadcast on the specified network"
+              },
+              {
+                "label": "D",
+                "text": "Loopback, used for testing"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The special address table gives: network prefix with all-1s suffix is a directed broadcast on the specified network, while all-1s prefix with all-1s suffix is the limited broadcast on the local network.",
+            "difficulty": "Easy",
+            "topic": "Special addresses",
+            "source": "Chapter 7, slide 185"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "A router is connected to three networks. How many IP addresses does it have?",
+            "options": [
+              {
+                "label": "A",
+                "text": "One, the address of the box"
+              },
+              {
+                "label": "B",
+                "text": "One per interface, so three"
+              },
+              {
+                "label": "C",
+                "text": "One per host on each network"
+              },
+              {
+                "label": "D",
+                "text": "None, routers are addressed by MAC only"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide states that an IP address specifies an interface or network attachment point, not a computer, and a router has multiple IP addresses, one for each interface. The figure shows one router with 131.108.99.5, 223.240.129.17 and 78.0.0.17.",
+            "difficulty": "Medium",
+            "topic": "Routers and addressing",
+            "source": "Chapter 7, slide 186"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "What is the default mask of a class B network, and what CIDR prefix does it correspond to?",
+            "options": [
+              {
+                "label": "A",
+                "text": "255.0.0.0, /8"
+              },
+              {
+                "label": "B",
+                "text": "255.255.0.0, /16"
+              },
+              {
+                "label": "C",
+                "text": "255.255.255.0, /24"
+              },
+              {
+                "label": "D",
+                "text": "255.255.255.255, /32"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide's structure table gives class A as 255.0.0.0 with /8, class B as 255.255.0.0 with /16 and class C as 255.255.255.0 with /24.",
+            "difficulty": "Easy",
+            "topic": "Masks",
+            "source": "Chapter 7, slide 188"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Which of these addresses is written incorrectly?",
+            "options": [
+              {
+                "label": "A",
+                "text": "111.56.45.78"
+              },
+              {
+                "label": "B",
+                "text": "221.34.7.8.20"
+              },
+              {
+                "label": "C",
+                "text": "75.45.301.14"
+              },
+              {
+                "label": "D",
+                "text": "14.23.120.8"
+              }
+            ],
+            "answer": "B",
+            "explanation": "An address has at most four numbers, so 221.34.7.8.20 is malformed. The other errors the slide names are a leading zero (111.56.045.78), a number above 255 (75.45.301.14) and mixing binary with dotted decimal.",
+            "difficulty": "Medium",
+            "topic": "Dotted decimal notation",
+            "source": "Chapter 7, slide 190"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "For the block 205.16.37.39/28, what is the last address?",
+            "options": [
+              {
+                "label": "A",
+                "text": "205.16.37.32"
+              },
+              {
+                "label": "B",
+                "text": "205.16.37.47"
+              },
+              {
+                "label": "C",
+                "text": "205.16.37.63"
+              },
+              {
+                "label": "D",
+                "text": "205.16.37.255"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Setting the rightmost 32 - 28 = 4 bits to 1 gives 11001101 00010000 00100101 00101111, which is 205.16.37.47. The first address, with those bits set to 0, is 205.16.37.32.",
+            "difficulty": "Medium",
+            "topic": "Classless addressing",
+            "source": "Chapter 7, slides 196 and 197"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "In the ISP example, the block 190.100.0.0/16 is divided among three groups. How many addresses are still available afterwards?",
+            "options": [
+              {
+                "label": "A",
+                "text": "8,192"
+              },
+              {
+                "label": "B",
+                "text": "16,384"
+              },
+              {
+                "label": "C",
+                "text": "24,576"
+              },
+              {
+                "label": "D",
+                "text": "40,960"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The three groups take 16,384, 16,384 and 8,192 addresses, which is 40,960 allocated. Of the 65,536 granted, 65,536 minus 40,960 leaves 24,576 available.",
+            "difficulty": "Hard",
+            "topic": "Subnet design",
+            "source": "Chapter 7, slides 198 to 200"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "Why does a NAT translation table need the transport port as well as the addresses?",
+            "options": [
+              {
+                "label": "A",
+                "text": "To encrypt the payload"
+              },
+              {
+                "label": "B",
+                "text": "To tell apart two internal hosts that share the same external address"
+              },
+              {
+                "label": "C",
+                "text": "To give each host a MAC address"
+              },
+              {
+                "label": "D",
+                "text": "To choose the subnet mask"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The table has private address, private port, external address, external port and protocol, and the slide's two rows map 172.18.3.1:1400 and 172.18.3.2:1401 to the same external address and port. Without the port the router could not know which internal host a reply belongs to.",
+            "difficulty": "Medium",
+            "topic": "NAT",
+            "source": "Chapter 7, slide 202"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "Host addresses cannot be reused on different networks, because every host address must be globally unique.",
+            "answer": false,
+            "correction": "Host addresses can be reused on different networks; it is the combination of network number prefix and host address suffix that is unique, and host allocation can be managed locally.",
+            "explanation": "The properties slide lists network numbers as globally coordinated and host addresses as locally managed, precisely because the prefix makes the whole address unique.",
+            "difficulty": "Easy",
+            "topic": "IP address properties",
+            "source": "Chapter 7, slide 180"
+          },
+          {
+            "id": "TF-002",
+            "statement": "Class D addresses are used for multicast, where routers deliver a single packet from the source to all members of the group.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide describes class D as multicast, a limited form of broadcast: internet hosts join a multicast group, packets are delivered to all members, and routers manage the delivery of a single packet to all members.",
+            "difficulty": "Easy",
+            "topic": "Address classes",
+            "source": "Chapter 7, slide 182"
+          },
+          {
+            "id": "TF-003",
+            "statement": "A classless block must have a number of addresses that is a power of 2, and its first address must be evenly divisible by that number.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Those are two of the three restrictions the slide gives, the third being that the addresses in the block must be contiguous.",
+            "difficulty": "Easy",
+            "topic": "Classless addressing",
+            "source": "Chapter 7, slide 195"
+          },
+          {
+            "id": "TF-004",
+            "statement": "The first address of a classless block is found by ORing the given address with the mask.",
+            "answer": false,
+            "correction": "The first address is found by ANDing the address with the mask; the last address is found by ORing the address with the complement of the mask.",
+            "explanation": "The slide works both: address AND mask gives 205.16.37.32, address OR mask complement gives 205.16.37.47 for the block 205.16.37.39/28.",
+            "difficulty": "Medium",
+            "topic": "Classless addressing",
+            "source": "Chapter 7, slide 197"
+          },
+          {
+            "id": "TF-005",
+            "statement": "IPv6 addresses are 128 bits long, written as eight groups of four hexadecimal digits.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide gives 128 bits as 16 bytes or 32 hex digits, and hexadecimal colon notation as eight groups separated by colons, with leading zeros droppable and one run of zero groups replaceable by a double colon.",
+            "difficulty": "Easy",
+            "topic": "IPv6",
+            "source": "Chapter 7, slide 203"
+          },
+          {
+            "id": "TF-006",
+            "statement": "In classful addressing the address space is divided into five classes, and the class is identified by the first four bits.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide says the class of an address is identified by the first four bits, and that classful addressing divides the space into classes A, B, C, D and E.",
+            "difficulty": "Easy",
+            "topic": "Classful addressing",
+            "source": "Chapter 7, slides 181 and 189"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain the structure of an IP address and why the designers split the 32 bits into classes.",
+            "modelAnswer": "An IP address is a 32-bit number assigned to each host and unique throughout the internet. It consists of a prefix and a suffix: the prefix identifies the network the computer is connected to, and the suffix identifies the computer within that network, which is what makes routing efficient. Each network has a unique number and each host on that network has a unique number; network numbers must be coordinated globally, while host addresses can be reused on different networks and managed locally, because the prefix and suffix together are what has to be unique. The designers chose 32 bits and then had to allocate some to the prefix and some to the suffix: a large prefix with a small suffix gives many networks with few hosts each, and a small prefix with a large suffix gives few networks with many hosts each. Because a variety of technologies needed both large and small networks, they chose a compromise of multiple address formats, the classes A, B and C, with class D for multicast and class E reserved.",
+            "keyPoints": [
+              "32 bits, unique throughout the internet",
+              "Prefix names the network, suffix names the host",
+              "Network numbers coordinated globally, host addresses managed locally",
+              "Big prefix means many small networks, small prefix means few large ones",
+              "Classes are the compromise, identified by the first four bits"
+            ],
+            "difficulty": "Medium",
+            "topic": "IP address structure",
+            "source": "Chapter 7, slides 179 to 182"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "How do you find the class of an address, and what is each class used for?",
+            "modelAnswer": "The class is identified by the first four bits: class A starts with 0, class B with 10, class C with 110, class D with 1110 and class E with 1111. In dotted decimal it is enough to look at the first number: 0 through 127 is class A, 128 through 191 is B, 192 through 223 is C, 224 through 239 is D and 240 through 255 is E. Classes A, B and C are the primary classes, used for ordinary host addressing, and they break between prefix and suffix on a byte boundary: one byte of network in A, two in B, three in C. Class D is used for multicast, a limited form of broadcast in which hosts join a multicast group, packets go to all members, and routers manage the delivery of a single packet from the source to all members. Class E is reserved.",
+            "keyPoints": [
+              "First four bits, or the first dotted decimal number",
+              "A 0 to 127, B 128 to 191, C 192 to 223, D 224 to 239, E 240 to 255",
+              "A, B and C are primary classes with byte-boundary splits",
+              "D is multicast, E is reserved"
+            ],
+            "difficulty": "Easy",
+            "topic": "Address classes",
+            "source": "Chapter 7, slides 181, 182 and 184"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "What do the special IP addresses mean?",
+            "modelAnswer": "Five combinations of prefix and suffix are reserved. An all-0s prefix with an all-0s suffix means this computer, and is used during bootstrap. A network prefix with an all-0s suffix identifies a network. A network prefix with an all-1s suffix is a directed broadcast, broadcast on the specified network. An all-1s prefix with an all-1s suffix is the limited broadcast, broadcast on the local network. A prefix of 127 with any suffix is loopback, used for testing. The difference between the two broadcasts is reach: the directed broadcast names one network and goes to every host on it, while the limited broadcast stays on the local network.",
+            "keyPoints": [
+              "All-0s, all-0s: this computer, bootstrap",
+              "Network, all-0s: the network itself",
+              "Network, all-1s: directed broadcast on that network",
+              "All-1s, all-1s: limited broadcast, local only",
+              "127 with any suffix: loopback"
+            ],
+            "difficulty": "Easy",
+            "topic": "Special addresses",
+            "source": "Chapter 7, slide 185"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Work through the block 205.16.37.39/28: give the mask, the first address, the last address and the number of addresses.",
+            "modelAnswer": "A /28 mask is 28 consecutive 1s followed by 4 zeros, which is 11111111 11111111 11111111 11110000, or 255.255.255.240. The first address is the given address ANDed with the mask: 11001101 00010000 00100101 00100111 AND the mask gives 11001101 00010000 00100101 00100000, which is 205.16.37.32. The last address is the given address ORed with the complement of the mask, 00000000 00000000 00000000 00001111, giving 11001101 00010000 00100101 00101111, which is 205.16.37.47. The number of addresses is the complement read as a decimal plus 1, so 15 plus 1, which is 16, the same as 2 to the power 32 minus 28. The block therefore runs from 205.16.37.32 to 205.16.37.47 and holds 16 addresses.",
+            "keyPoints": [
+              "/28 mask is 255.255.255.240",
+              "First address: address AND mask gives 205.16.37.32",
+              "Last address: address OR mask complement gives 205.16.37.47",
+              "Number of addresses: 2^4 = 16, or complement plus 1",
+              "The three classless restrictions: contiguous, power of two, first address divisible by the size"
+            ],
+            "difficulty": "Medium",
+            "topic": "Classless addressing",
+            "source": "Chapter 7, slides 195 to 198"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Explain NAT and the translation table.",
+            "modelAnswer": "Network Address Translation lets a site use private addresses internally and a single address externally. Its benefits are that one IP address can be shared among many devices in a network, and that a home user can share a dynamic IP address. The private ranges are 10.0.0.0 to 10.255.255.255, 172.16.0.0 to 172.31.255.255 and 192.168.0.0 to 192.168.255.255. In the slide's figure, hosts at 172.18.3.1, 172.18.3.2 and 172.18.3.20 sit behind a NAT router whose inside address is 172.18.3.30 and whose outside address is 200.24.5.8: a packet leaving the site has its source translated to the public address, and the reply has its destination translated back. The translation table has five columns, private address, private port, external address, external port and transport protocol, and the port is what distinguishes two internal hosts that are both talking to the same external address and port.",
+            "keyPoints": [
+              "One public address for many private hosts",
+              "Private ranges 10/8, 172.16/12, 192.168/16",
+              "Source rewritten on the way out, destination on the way back",
+              "Five-column table: private address and port, external address and port, protocol"
+            ],
+            "difficulty": "Medium",
+            "topic": "NAT",
+            "source": "Chapter 7, slides 200 to 202"
+          }
+        ]
+      },
+      "lecture-07": {
+        "lectureId": "lecture-07",
+        "index": 6,
+        "title": "Routing: Delivery Schemes, Distance Vector, Link State and Path Vector",
+        "demo": false,
+        "source": "questions/computer-networks/lecture-07.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 5,
+          "total": 21
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which delivery scheme sends a message to a single specific node?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Anycast"
+              },
+              {
+                "label": "B",
+                "text": "Unicast"
+              },
+              {
+                "label": "C",
+                "text": "Multicast"
+              },
+              {
+                "label": "D",
+                "text": "Geocast"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide lists unicast as delivery to a single specific node, anycast to anyone out of a group, multicast to a group that has expressed interest, geocast to a geographic area and broadcast to all nodes. Unicast is the dominant form on the Internet.",
+            "difficulty": "Easy",
+            "topic": "Delivery schemes",
+            "source": "Chapter 8, slide 208"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which algorithm does distance vector routing use?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Dijkstra's shortest path"
+              },
+              {
+                "label": "B",
+                "text": "Bellman-Ford"
+              },
+              {
+                "label": "C",
+                "text": "A* search"
+              },
+              {
+                "label": "D",
+                "text": "Valiant's paradigm"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide states that the distance vector algorithm uses the Bellman-Ford algorithm, assigning a cost number to each link and sending information along the route with the lowest total cost.",
+            "difficulty": "Easy",
+            "topic": "Distance vector",
+            "source": "Chapter 8, slide 209"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "In link state routing, what does each node build before computing paths?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A vector of distances from its neighbours"
+              },
+              {
+                "label": "B",
+                "text": "A graphical map of the network from flooded link information"
+              },
+              {
+                "label": "C",
+                "text": "An administrative distance table"
+              },
+              {
+                "label": "D",
+                "text": "A path attribute listing routing domains"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Each node floods the network with information about its neighbouring nodes and each node independently constructs a map from that information, then runs a shortest path algorithm such as Dijkstra's on it.",
+            "difficulty": "Easy",
+            "topic": "Link state",
+            "source": "Chapter 8, slide 213"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "What does OLSR use to detect 2-hop neighbour information and select multipoint relays?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Hello messages"
+              },
+              {
+                "label": "B",
+                "text": "Dijkstra's algorithm"
+              },
+              {
+                "label": "C",
+                "text": "Routing table broadcasts"
+              },
+              {
+                "label": "D",
+                "text": "Path attributes"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Using hello messages, each node detects 2-hop neighbour information and selects a series of multipoint relays, and MPR is what distinguishes OLSR from other link-state routing protocols. TC messages propagate the link state.",
+            "difficulty": "Medium",
+            "topic": "OLSR",
+            "source": "Chapter 8, slides 213 and 214"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "Why are distance vector and link state routing not used between autonomous systems?",
+            "options": [
+              {
+                "label": "A",
+                "text": "They cannot carry IP addresses"
+              },
+              {
+                "label": "B",
+                "text": "Distance vector is unstable beyond a few hops and link state needs huge resources and floods traffic"
+              },
+              {
+                "label": "C",
+                "text": "They only work on circuit-switched networks"
+              },
+              {
+                "label": "D",
+                "text": "They have no metrics"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide says both are cumbersome on large networks: distance vector routing is unstable if there are more than a few jumps in the domain, and link state routing requires huge resources to calculate the routing table, with more traffic from flooding. Path vector routing is used for interdomain routing instead.",
+            "difficulty": "Medium",
+            "topic": "Path vector",
+            "source": "Chapter 8, slide 214"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "In path vector routing, what does a speaker node advertise to neighbouring autonomous systems?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The metric to each node inside its system"
+              },
+              {
+                "label": "B",
+                "text": "Its route, as a destination with the path of domains it crossed"
+              },
+              {
+                "label": "C",
+                "text": "The full topology map"
+              },
+              {
+                "label": "D",
+                "text": "The MAC addresses of its border routers"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The speaker node announces its route, not the metric of a node, and the advertisement is a destination address with a route description: the sequence of routing domains the reachability information passed through, carried in a path attribute.",
+            "difficulty": "Medium",
+            "topic": "Path vector",
+            "source": "Chapter 8, slides 214 and 215"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Two routes to the same destination differ in prefix length. Which one is preferred?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The one with the shorter prefix"
+              },
+              {
+                "label": "B",
+                "text": "The one with the longer prefix"
+              },
+              {
+                "label": "C",
+                "text": "The one with the lower administrative distance"
+              },
+              {
+                "label": "D",
+                "text": "The one learned most recently"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide gives prefix length as the first selection factor: the long subnet mask takes precedence, regardless of whether the routes are within one routing protocol or another.",
+            "difficulty": "Medium",
+            "topic": "Path selection",
+            "source": "Chapter 8, slide 216"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "What is administrative distance used for?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Comparing metrics inside one routing protocol"
+              },
+              {
+                "label": "B",
+                "text": "Choosing between routes learned from different routing protocols"
+              },
+              {
+                "label": "C",
+                "text": "Counting hops in a distance vector table"
+              },
+              {
+                "label": "D",
+                "text": "Measuring the length of a subnet mask"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Administrative distance is valid only between different routing protocols: routes learned from more reliable protocols have priority, and on Cisco routers the lower the administrative distance the more the route is trusted. Metric comparison is valid only within one protocol.",
+            "difficulty": "Medium",
+            "topic": "Path selection",
+            "source": "Chapter 8, slide 216"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "What does convergence mean?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Two routers using the same metric"
+              },
+              {
+                "label": "B",
+                "text": "Routers agreeing on the best path and updating their tables after a change"
+              },
+              {
+                "label": "C",
+                "text": "A network using both static and dynamic routing"
+              },
+              {
+                "label": "D",
+                "text": "The moment a routing loop forms"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The twenty-line summary defines convergence as routers agreeing on the best path and updating their routing tables after a network change or failure.",
+            "difficulty": "Easy",
+            "topic": "Routing concepts",
+            "source": "Chapter 8, slide 212"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "Why do large-scale systems use hop-by-hop routing?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because a central device can compute every path quickly"
+              },
+              {
+                "label": "B",
+                "text": "Because there are too many connections, changing too often, to know how all devices are connected"
+              },
+              {
+                "label": "C",
+                "text": "Because hop-by-hop routing needs no routing table"
+              },
+              {
+                "label": "D",
+                "text": "Because circuit switching is cheaper"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide says that in a large-scale system there are too many connections between devices, and they change frequently, so it is impossible to know how all the devices are connected; these systems generally use hop-by-hop routing.",
+            "difficulty": "Medium",
+            "topic": "Routing models",
+            "source": "Chapter 8, slides 217 and 218"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "Multicast delivers a message to all nodes in the network.",
+            "answer": false,
+            "correction": "Multicast delivers to a group of nodes that have expressed interest in receiving the message; broadcast delivers to all nodes in the network.",
+            "explanation": "The slide separates the two: multicast is for a group that asked for the traffic, broadcast is everyone.",
+            "difficulty": "Easy",
+            "topic": "Delivery schemes",
+            "source": "Chapter 8, slide 208"
+          },
+          {
+            "id": "TF-002",
+            "statement": "Dynamic routing builds the routing table automatically from information carried by routing protocols, and it dominates the Internet.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide says dynamic routing automatically constructs the routing table from the information carried by the routing protocols, keeps the network running almost autonomously to avoid faults and blocks, and dominates the Internet, with examples RIP, OSPF and EIGRP.",
+            "difficulty": "Easy",
+            "topic": "Static and dynamic routing",
+            "source": "Chapter 8, slides 208 and 209"
+          },
+          {
+            "id": "TF-003",
+            "statement": "In link state routing, the result of the shortest path computation is a tree rooted at the current node.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide says the result is a tree graph with the current node as the root, and the path through the tree from the root to another node is the minimum cost path to that node, used to build the routing table.",
+            "difficulty": "Easy",
+            "topic": "Link state",
+            "source": "Chapter 8, slide 213"
+          },
+          {
+            "id": "TF-004",
+            "statement": "Path vector routing is described in RFC 1322 and is used for intradomain routing.",
+            "answer": false,
+            "correction": "Path vector routing is used for interdomain routing; the slide says it is described in RFC 1322.",
+            "explanation": "The slide introduces path vector precisely because distance vector and link state are intradomain protocols that cannot be used between autonomous systems.",
+            "difficulty": "Easy",
+            "topic": "Path vector",
+            "source": "Chapter 8, slides 214 and 215"
+          },
+          {
+            "id": "TF-005",
+            "statement": "Metric comparison between routes is valid only within the same routing protocol.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide marks the metric factor as valid only within the same routing protocol, and says that because a metric is specific to its protocol, a multiprotocol router must use external heuristics such as administrative distance to choose between protocols.",
+            "difficulty": "Medium",
+            "topic": "Path selection",
+            "source": "Chapter 8, slide 216"
+          },
+          {
+            "id": "TF-006",
+            "statement": "A deterministic routing algorithm always selects the same route to a given endpoint until it learns that another route is superior.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "That is the slide's description of deterministic dynamic routing, contrasted with randomised algorithms such as Valiant's paradigm that route through randomly chosen intermediate targets to avoid hotspots.",
+            "difficulty": "Easy",
+            "topic": "Routing models",
+            "source": "Chapter 8, slide 218"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain routing, packet forwarding and the routing table.",
+            "modelAnswer": "Routing is choosing the traffic route within a network or across multiple networks, and it happens in circuit-switched networks such as the PSTN, in computer networks such as the Internet, and in transport networks. In a packet-switched network, routing is the high-level decision to forward packets from a source to a destination through an intermediate network node using a specific packet-forwarding mechanism. Packet forwarding is the narrower act of transferring logically directed packets from one network interface to another. The intermediate nodes are network hardware devices such as routers, bridges, gateways, firewalls and switches, and a general-purpose computer can also transfer packets and route without specialised hardware. Routing directs packets according to a routing table that tracks routes to multiple network destinations, which is why constructing and maintaining the table in the router's memory matters for efficient routing. Routing is often contrasted with bridging, on the assumption that network addresses are structured and that similar addresses mean proximity, and a structured address lets one table entry represent a route to a group of devices.",
+            "keyPoints": [
+              "Routing chooses the route, forwarding moves the packet between interfaces",
+              "Intermediate nodes: routers, bridges, gateways, firewalls, switches",
+              "The routing table in the router's memory drives the decision",
+              "Structured addresses let one entry stand for many devices, which is why routing beats bridging in large networks"
+            ],
+            "difficulty": "Medium",
+            "topic": "Routing basics",
+            "source": "Chapter 8, slides 207 and 208"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Describe the five delivery schemes and say which one the Internet uses most.",
+            "modelAnswer": "Routing schemes differ in how they deliver messages. Unicast delivers a message to a single specific node. Anycast delivers a message to anyone out of a group of nodes, typically the one nearest to the source. Multicast delivers to a group of nodes that have expressed interest in receiving the message. Geocast delivers to a geographic area. Broadcast delivers to all nodes in the network. Unicast is the dominant form of message delivery on the Internet, and the chapter's routing algorithms are unicast algorithms.",
+            "keyPoints": [
+              "Unicast: one specific node",
+              "Anycast: one of a group, typically the nearest",
+              "Multicast: a group that expressed interest",
+              "Geocast: a geographic area",
+              "Broadcast: all nodes; unicast dominates the Internet"
+            ],
+            "difficulty": "Easy",
+            "topic": "Delivery schemes",
+            "source": "Chapter 8, slide 208"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Compare distance vector and link state routing.",
+            "modelAnswer": "Distance vector routing uses the Bellman-Ford algorithm: it assigns a cost number to each link, and a node sends information through the route that gives the lowest total cost. A node starts knowing only its immediate neighbours and the direct cost of reaching them, and holds a distance table of destination, total cost and next hop; each node regularly evaluates its cost against what its neighbours send, keeps the information only when it is an improvement, and over time every node learns the best next hop and lowest cost to every destination. When a node goes down, the node that used it as a next hop discards the entry and propagates the update. Link state routing works differently: each node floods the entire network with information about its neighbouring nodes, every node independently builds a graphical map of the network, and each router runs a standard shortest path algorithm such as Dijkstra's to find its minimum cost path to all other nodes, producing a tree rooted at that node, which is used to build the routing table. So distance vector exchanges vectors of distances with neighbours, while link state distributes the topology and computes from the map.",
+            "keyPoints": [
+              "Distance vector: Bellman-Ford, distance vectors from neighbours, next hop and total cost",
+              "Link state: flood link information, build a map, run Dijkstra, get a shortest path tree",
+              "Distance vector knows only what neighbours claim; link state knows the whole topology",
+              "Link state costs more resources and floods more traffic"
+            ],
+            "difficulty": "Hard",
+            "topic": "Routing algorithms",
+            "source": "Chapter 8, slides 209 to 213"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Why does interdomain routing use path vector, and how does it work?",
+            "modelAnswer": "Distance vector and link state are both intradomain routing protocols: they are used within an autonomous system and are not used between autonomous systems, and both are cumbersome on large networks. Distance vector routing is unstable if there are more than a few hops in the domain, and link state routing requires huge resources to calculate the routing table and adds traffic through flooding. Path vector routing is used for interdomain routing. It is similar to distance vector routing, but assumes that one node, possibly several, in each autonomous system operates on behalf of the whole system: the speaker node. The speaker node creates a routing table and advertises it to speaker nodes in neighbouring autonomous systems, so only speaker nodes communicate with each other, and a speaker announces its route rather than a metric. The advertisement is a destination address plus a route description, the sequence of routing domains the reachability information has crossed, carried in a path attribute. Path vector routing is described in RFC 1322.",
+            "keyPoints": [
+              "Distance vector and link state are intradomain and do not scale to interdomain",
+              "One speaker node per autonomous system advertises on its behalf",
+              "What is advertised is a destination with a path of domains, not a metric",
+              "Described in RFC 1322"
+            ],
+            "difficulty": "Hard",
+            "topic": "Path vector",
+            "source": "Chapter 8, slides 214 and 215"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "In what order are overlapping routes selected?",
+            "modelAnswer": "To select a route you apply routing metrics to several routes and pick the best. Metrics are calculated by the routing algorithms and can include bandwidth, network delay, number of hops, path cost, load, MTU, reliability and cost of communication; the routing table stores only the best route, while the link-state database can hold all the information. For overlapping or equivalent routes the algorithm considers three factors in order. First, prefix length: the longer subnet mask takes precedence, whether the routes are within one routing protocol or from different ones. Second, metric: the lower metric or cost has priority, and this is valid only within the same routing protocol. Third, administrative distance: routes learned from more reliable routing protocols have priority, valid only between different routing protocols. Because a metric is specific to its protocol, a multiprotocol router needs external heuristics, and on Cisco routers an administrative distance is assigned to each route, where lower means more trusted.",
+            "keyPoints": [
+              "Prefix length first, longer mask wins, within or across protocols",
+              "Metric second, lower wins, only within one protocol",
+              "Administrative distance third, only between protocols, lower is more trusted",
+              "Metrics include bandwidth, delay, hop count, cost, load, MTU, reliability"
+            ],
+            "difficulty": "Medium",
+            "topic": "Path selection",
+            "source": "Chapter 8, slides 215 and 216"
+          }
+        ]
+      },
+      "lecture-08": {
+        "lectureId": "lecture-08",
+        "index": 7,
+        "title": "Ethernet Technologies: CSMA/CD, Fast Ethernet and Gigabit Ethernet",
+        "demo": false,
+        "source": "questions/computer-networks/lecture-08.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 5,
+          "total": 21
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which IEEE standard defines Ethernet?",
+            "options": [
+              {
+                "label": "A",
+                "text": "802.3"
+              },
+              {
+                "label": "B",
+                "text": "802.5"
+              },
+              {
+                "label": "C",
+                "text": "802.11"
+              },
+              {
+                "label": "D",
+                "text": "802.2"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slide says Ethernet LANs are defined in IEEE 802.3 and Token Ring LANs in IEEE 802.5, and that IEEE 802.3 LANs are now the dominant LAN type.",
+            "difficulty": "Easy",
+            "topic": "LAN standards",
+            "source": "Chapter 9, slide 221"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which two media access control methods does the slide name?",
+            "options": [
+              {
+                "label": "A",
+                "text": "CSMA/CD and token passing"
+              },
+              {
+                "label": "B",
+                "text": "TDMA and FDMA"
+              },
+              {
+                "label": "C",
+                "text": "CSMA/CA and ALOHA"
+              },
+              {
+                "label": "D",
+                "text": "Polling and priority queuing"
+              }
+            ],
+            "answer": "A",
+            "explanation": "To share bandwidth equally among all connected stations, several media access control methods are used, including carrier sense multiple access with collision detection (CSMA/CD) and token passing.",
+            "difficulty": "Easy",
+            "topic": "Media access control",
+            "source": "Chapter 9, slide 220"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Why does the slide say IEEE 802.3 LANs became the dominant LAN type?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because they need no addressing"
+              },
+              {
+                "label": "B",
+                "text": "Because CSMA/CD can operate at much higher bit rates"
+              },
+              {
+                "label": "C",
+                "text": "Because they use only fibre optic cable"
+              },
+              {
+                "label": "D",
+                "text": "Because they use a central controller"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide says 802.3 LANs are now dominant mainly because the CSMA/CD MAC method can operate at much higher bit rates, which became possible thanks to advances in transmission technology.",
+            "difficulty": "Easy",
+            "topic": "LAN standards",
+            "source": "Chapter 9, slide 221"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "How does an Ethernet network coordinate transmission?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A central controller grants turns to each station"
+              },
+              {
+                "label": "B",
+                "text": "All stations participate in a distributed scheme called CSMA"
+              },
+              {
+                "label": "C",
+                "text": "Each station has a fixed time slot"
+              },
+              {
+                "label": "D",
+                "text": "A token circulates around the cable"
+              }
+            ],
+            "answer": "B",
+            "explanation": "An Ethernet network does not have a centralised controller that tells each station how to take its turn. Instead all computers connected to the network participate in a distributed coordinated scheme called Carrier Sense Multiple Access.",
+            "difficulty": "Easy",
+            "topic": "CSMA",
+            "source": "Chapter 9, slides 222 and 223"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "In the CSMA/CD flowchart, what does a station do when it detects a collision?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Finishes the current frame and stops"
+              },
+              {
+                "label": "B",
+                "text": "Sends a jam signal, then waits according to the backoff strategy"
+              },
+              {
+                "label": "C",
+                "text": "Switches to the token method"
+              },
+              {
+                "label": "D",
+                "text": "Increases its transmission speed"
+              }
+            ],
+            "answer": "B",
+            "explanation": "On the collision branch the station sends a jam signal, then waits according to the backoff strategy and returns to checking whether the medium is free.",
+            "difficulty": "Easy",
+            "topic": "CSMA/CD",
+            "source": "Chapter 9, slide 225"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "What happens to data when two stations transmit at the same time on a shared Ethernet medium?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The frames are queued and both are delivered"
+              },
+              {
+                "label": "B",
+                "text": "They collide and are destroyed, so the data must be retransmitted"
+              },
+              {
+                "label": "C",
+                "text": "The later frame is discarded and the earlier one delivered"
+              },
+              {
+                "label": "D",
+                "text": "The medium switches to full duplex"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide says that if two sets of data are placed on the environment at the same time they will collide, destroying data, and if data are destroyed during transmission they must be retransmitted; after the collision each host waits a short time interval and broadcasts again.",
+            "difficulty": "Easy",
+            "topic": "CSMA/CD",
+            "source": "Chapter 9, slides 225 and 226"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "What transmission speed does Fast Ethernet support?",
+            "options": [
+              {
+                "label": "A",
+                "text": "10 Mbps"
+              },
+              {
+                "label": "B",
+                "text": "100 Mbps"
+              },
+              {
+                "label": "C",
+                "text": "1 Gbps"
+              },
+              {
+                "label": "D",
+                "text": "155 Mbps"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The Ethernet protocol gained a new standard supporting 100 Mbps, commonly called Fast Ethernet, which requires more expensive concentrators and hubs as well as network interface cards.",
+            "difficulty": "Easy",
+            "topic": "Fast Ethernet",
+            "source": "Chapter 9, slides 225 and 226"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "What is Gigabit Ethernet mainly used for at the time of the slide?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Connections to workstations"
+              },
+              {
+                "label": "B",
+                "text": "Backbones on a network"
+              },
+              {
+                "label": "C",
+                "text": "Wireless access points"
+              },
+              {
+                "label": "D",
+                "text": "Telephone lines"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Gigabit Ethernet, at 1 Gbps, is mainly used for backbones on a network at this time, and in the future it is likely to be used for connections to workstations and servers.",
+            "difficulty": "Easy",
+            "topic": "Gigabit Ethernet",
+            "source": "Chapter 9, slide 226"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "Which wireless LAN standard does the slide say is compatible with IEEE 802.3 LANs?",
+            "options": [
+              {
+                "label": "A",
+                "text": "IEEE 802.11"
+              },
+              {
+                "label": "B",
+                "text": "IEEE 802.5"
+              },
+              {
+                "label": "C",
+                "text": "IEEE 802.2"
+              },
+              {
+                "label": "D",
+                "text": "IEEE 802.1Q"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slide says several wireless LANs have been developed and the one compatible with IEEE 802.3 LANs is defined in IEEE 802.11.",
+            "difficulty": "Easy",
+            "topic": "Wireless LANs",
+            "source": "Chapter 9, slides 221 and 222"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "Why is a LAN usually built from several segments rather than one shared cable?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because each MAC method fixes a maximum number of stations and a maximum medium length"
+              },
+              {
+                "label": "B",
+                "text": "Because segments are cheaper than cable"
+              },
+              {
+                "label": "C",
+                "text": "Because routing requires multiple segments"
+              },
+              {
+                "label": "D",
+                "text": "Because Ethernet cannot use repeaters"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Both MAC methods have a defined maximum number of connected stations and a maximum length of the transmission medium, and in practice the maximum distance is relatively small, so most LANs of this type comprise multiple segments interconnected by repeaters, bridges or high-speed switches.",
+            "difficulty": "Medium",
+            "topic": "LAN structure",
+            "source": "Chapter 9, slide 220"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "An Ethernet network has a centralised controller that decides which station transmits next.",
+            "answer": false,
+            "correction": "An Ethernet network does not have a centralised controller; all computers participate in a distributed coordinated scheme called Carrier Sense Multiple Access.",
+            "explanation": "The slide makes the absence of a central controller the interesting part of Ethernet's coordination mechanism.",
+            "difficulty": "Easy",
+            "topic": "CSMA",
+            "source": "Chapter 9, slides 222 and 223"
+          },
+          {
+            "id": "TF-002",
+            "statement": "Token Ring LANs are defined in IEEE 802.5.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide states that Ethernet LANs are defined in IEEE 802.3 and Token Ring LANs in IEEE 802.5.",
+            "difficulty": "Easy",
+            "topic": "LAN standards",
+            "source": "Chapter 9, slide 221"
+          },
+          {
+            "id": "TF-003",
+            "statement": "All IEEE 802.3 LANs use fixed wiring, such as coaxial cable, twisted pair or optical fibre.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide says all IEEE 802.3 LANs use fixed wiring such as coaxial cable, twisted pair and, most recently, optical fibre, and that wireless LANs were developed separately, with 802.11 compatible with 802.3.",
+            "difficulty": "Easy",
+            "topic": "Media",
+            "source": "Chapter 9, slides 221 and 222"
+          },
+          {
+            "id": "TF-004",
+            "statement": "After a collision, a station sends a jam signal before waiting according to the backoff strategy.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The flowchart's collision branch goes to Send Jam signal and then to Wait according to Backoff strategy, before the station tests the medium again.",
+            "difficulty": "Easy",
+            "topic": "CSMA/CD",
+            "source": "Chapter 9, slide 225"
+          },
+          {
+            "id": "TF-005",
+            "statement": "Gigabit Ethernet supports 1 Gbps and can run over both fibre optic cable and copper.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide gives 1 Gbps for Gigabit Ethernet and says it can be used with fibre optic cables and copper, naming 1000BaseTX as the copper wire whose formal standard was expected in 1999.",
+            "difficulty": "Easy",
+            "topic": "Gigabit Ethernet",
+            "source": "Chapter 9, slide 226"
+          },
+          {
+            "id": "TF-006",
+            "statement": "Fast Ethernet requires cheaper hubs and network interface cards than earlier Ethernet.",
+            "answer": false,
+            "correction": "Fast Ethernet requires other, more expensive network concentrators and hubs, as well as network interface cards.",
+            "explanation": "The slide's point is that the tenfold speed increase was bought with new, more expensive hardware at both the hub and the network card.",
+            "difficulty": "Easy",
+            "topic": "Fast Ethernet",
+            "source": "Chapter 9, slides 225 and 226"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain the IEEE 802 series and how bandwidth is shared on a LAN.",
+            "modelAnswer": "The body responsible for international LAN standards is the IEEE, and all the different types of LAN are part of the IEEE 802 series. They operate over one network of high-speed shared transmission of bits, with all stations and their associated information frames sharing the transmission sessions. To ensure the transmission bandwidth is shared equally among all connected stations, several media access control methods are used, including carrier sense multiple access with collision detection (CSMA/CD) and token passing. Both have a defined maximum number of connected stations and a maximum length of the associated transmission medium, and in practice the maximum distance is relatively small, so most LANs of this type comprise multiple LAN segments interconnected by devices such as repeaters or bridges and high-speed switches.",
+            "keyPoints": [
+              "IEEE sets the LAN standards, all in the 802 series",
+              "One shared high-speed medium, bandwidth shared among stations",
+              "Two MAC methods: CSMA/CD and token passing",
+              "Each method fixes a maximum station count and medium length",
+              "Therefore LANs are multiple segments joined by repeaters, bridges or switches"
+            ],
+            "difficulty": "Medium",
+            "topic": "LAN standards",
+            "source": "Chapter 9, slide 220"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Compare IEEE 802.3 and IEEE 802.5, and explain why one became dominant.",
+            "modelAnswer": "Ethernet LANs are defined in IEEE 802.3 and Token Ring LANs in IEEE 802.5. The 802.3 family uses the CSMA/CD media access method, while the 802.5 family uses token control. IEEE 802.3 LANs are now the dominant LAN type, mainly because the CSMA/CD MAC method can operate at much higher bit rates, which have become possible thanks to advances in transmission technology in recent years. All IEEE 802.3 LANs use fixed wiring such as coaxial cable, twisted pair and, most recently, optical fibre, and the wireless standard compatible with 802.3 is defined in IEEE 802.11.",
+            "keyPoints": [
+              "802.3 is Ethernet with CSMA/CD, 802.5 is Token Ring with a token",
+              "802.3 dominates because CSMA/CD scales to higher bit rates",
+              "802.3 media: coax, twisted pair, fibre",
+              "802.11 is the compatible wireless standard"
+            ],
+            "difficulty": "Medium",
+            "topic": "LAN standards",
+            "source": "Chapter 9, slides 221 and 222"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Explain CSMA and then CSMA/CD, including what happens after a collision.",
+            "modelAnswer": "CSMA is Carrier Sense Multiple Access. The most interesting aspect of Ethernet is the mechanism used to coordinate transmission: there is no centralised controller telling each station how to take its turn on the shared cable, and instead all computers connected to the network participate in a distributed coordinated scheme. Carrier sense means a station listens to the medium before sending; multiple access means every station is attached to the same medium and can transmit on it. CSMA/CD adds collision detection: a node ready to transmit asks whether the medium is free, waits according to a backoff strategy if it is not, and starts sending if it is. While sending it checks for a collision; if two sets of data were placed on the environment at the same time they collide and are destroyed, so the station sends a jam signal, waits according to the backoff strategy, and tries again. If there is no collision it waits for the end of transmission, and network access is finished. After a collision each host waits a short time interval and broadcasts the data again.",
+            "keyPoints": [
+              "No central controller, a distributed scheme",
+              "Carrier sense: listen before sending; multiple access: everyone on the medium",
+              "Collision detection: two transmissions destroy each other",
+              "Jam signal, then backoff, then retry",
+              "Data destroyed in a collision must be retransmitted"
+            ],
+            "difficulty": "Medium",
+            "topic": "CSMA/CD",
+            "source": "Chapter 9, slides 222 to 226"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Describe Fast Ethernet and Gigabit Ethernet and what each one requires.",
+            "modelAnswer": "The Ethernet protocol gained a new standard that supports 100 Mbps, developed to enable a higher transmission speed, commonly called Fast Ethernet. Fast Ethernet requires other, more expensive network concentrators and hubs, as well as network interface cards, and the slide adds a requirement about the cable. The latest development in the Ethernet standard is a protocol with a transmission speed of 1 Gbps, Gigabit Ethernet, which is mainly used for backbones on a network at this time and is likely in future to be used for connections to workstations and servers. It can be used with fibre optic cables and copper, and the 1000BaseTX copper wire used for Gigabit Ethernet expects its formal standard in 1999. In both cases the MAC method stays the same and the hardware and medium change.",
+            "keyPoints": [
+              "Fast Ethernet: 100 Mbps, needs more expensive hubs, concentrators and NICs",
+              "Gigabit Ethernet: 1 Gbps, used for backbones, fibre or copper",
+              "1000BaseTX is the copper standard, expected in 1999",
+              "Same MAC method, faster hardware underneath"
+            ],
+            "difficulty": "Medium",
+            "topic": "Ethernet speeds",
+            "source": "Chapter 9, slides 225 and 226"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "What does the slide say about wireless LANs and their relation to Ethernet?",
+            "modelAnswer": "All IEEE 802.3 LANs use fixed wiring as a transmission medium: coaxial cable, twisted pair, and, most recently, optical fibre. However, the advent of sophisticated palmtops and laptops means that in addition to operating as handheld devices they often need to communicate with computers connected to a wired LAN, so several wireless LANs have been developed, and the one compatible with IEEE 802.3 LANs is defined in IEEE 802.11.",
+            "keyPoints": [
+              "802.3 is wired: coax, twisted pair, fibre",
+              "Laptops and palmtops need to reach the wired LAN",
+              "Several wireless LANs were developed",
+              "802.11 is the one compatible with 802.3"
+            ],
+            "difficulty": "Easy",
+            "topic": "Wireless LANs",
+            "source": "Chapter 9, slides 221 and 222"
+          }
+        ]
+      }
+    }
+  },
+  "logic-programming": {
+    "slug": "logic-programming",
+    "code": "CS313P",
+    "name": "Logic Programming",
+    "demo": false,
+    "lectures": {
+      "lecture-01": {
+        "lectureId": "lecture-01",
+        "index": 0,
+        "title": "Declarative vs Imperative Programming, Logic and Reasoning",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-01.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 5,
+          "total": 21
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "In imperative programs, how are WHAT is to be computed and HOW it is to be computed related?",
+            "options": [
+              {
+                "label": "A",
+                "text": "WHAT is separated from HOW, and the interpreter decides HOW"
+              },
+              {
+                "label": "B",
+                "text": "The description of WHAT is intertwined with HOW, which involves organizing data and sequencing instructions"
+              },
+              {
+                "label": "C",
+                "text": "HOW is left entirely to the compiler and never appears in the program"
+              },
+              {
+                "label": "D",
+                "text": "WHAT is expressed as predicates and HOW as constraints"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture defines imperative programs as those where the description of WHAT is to be computed is intertwined with HOW it is to be computed, the latter involving organization of data and sequencing of instructions in one module or more.",
+            "difficulty": "Easy",
+            "topic": "Imperative vs declarative programming",
+            "source": "Slide 3"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "In declarative programming, who is responsible for HOW the computation is carried out?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The programmer"
+              },
+              {
+                "label": "B",
+                "text": "The interpreter or compiler"
+              },
+              {
+                "label": "C",
+                "text": "The operating system scheduler"
+              },
+              {
+                "label": "D",
+                "text": "The database administrator"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Declarative programs separate WHAT from HOW: the former is the programmer's responsibility, whereas the latter is the interpreter's or compiler's responsibility, like Prolog and Visual Prolog.",
+            "difficulty": "Easy",
+            "topic": "Imperative vs declarative programming",
+            "source": "Slide 3"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "According to the comparison table, which statement describes control flow in declarative programming?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Explicit control flow using loops, conditionals and function calls"
+              },
+              {
+                "label": "B",
+                "text": "Control flow is impossible to express"
+              },
+              {
+                "label": "C",
+                "text": "Implicit control flow: the language runtime determines the order of execution"
+              },
+              {
+                "label": "D",
+                "text": "Control flow is written by the programmer in assembly"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The table lists declarative control flow as implicit, with the language runtime determining the order of execution, while imperative control flow is explicit using loops, conditionals and function calls.",
+            "difficulty": "Easy",
+            "topic": "Comparison of the two paradigms",
+            "source": "Slide 4"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Which group lists only declarative paradigm examples as given in the lecture?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Procedural programming, object-oriented programming"
+              },
+              {
+                "label": "B",
+                "text": "Functional programming, logic programming, database query languages"
+              },
+              {
+                "label": "C",
+                "text": "Structured programming, modular programming"
+              },
+              {
+                "label": "D",
+                "text": "Assembly, machine code"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The table gives functional programming, logic programming and database query languages as declarative paradigm examples, and procedural and object-oriented programming on the imperative side.",
+            "difficulty": "Easy",
+            "topic": "Comparison of the two paradigms",
+            "source": "Slide 5"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "In the declarative style, what does a variable stand for?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A memory location that can be reassigned"
+              },
+              {
+                "label": "B",
+                "text": "An arbitrary value, used to abbreviate an infinite collection of equations"
+              },
+              {
+                "label": "C",
+                "text": "A pointer to another variable"
+              },
+              {
+                "label": "D",
+                "text": "A loop counter"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide states that in declarative style a variable stands for an arbitrary value and is used to abbreviate an infinite collection of equations, as in `for all x : 0 + x = x`.",
+            "difficulty": "Medium",
+            "topic": "Role of variables and immutability",
+            "source": "Slide 7"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "The lecture describes a declarative variable as which of the following?",
+            "options": [
+              {
+                "label": "A",
+                "text": "An assign-only-once imperative variable"
+              },
+              {
+                "label": "B",
+                "text": "A variable that can be assigned any number of times"
+              },
+              {
+                "label": "C",
+                "text": "A constant with no value"
+              },
+              {
+                "label": "D",
+                "text": "A function of time"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slide states that a declarative variable can be viewed as an assign-only-once imperative variable, because it is not a location whose contents are replaced.",
+            "difficulty": "Medium",
+            "topic": "Role of variables and immutability",
+            "source": "Slide 7"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "How does the lecture define logic?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A programming language for databases"
+              },
+              {
+                "label": "B",
+                "text": "A means of formalizing the human thought process, the science of reasoning"
+              },
+              {
+                "label": "C",
+                "text": "A method of measuring the complexity of algorithms"
+              },
+              {
+                "label": "D",
+                "text": "A branch of mathematics concerned only with numbers"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The definition on the slide is that logic means a means of formalizing the human thought process, that is, it is the science of reasoning, or the study of correct reasoning.",
+            "difficulty": "Easy",
+            "topic": "Logic definition",
+            "source": "Slide 8"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "Which statement about informal logic is correct according to the lecture?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It uses deductive reasoning and requires premises that must be true"
+              },
+              {
+                "label": "B",
+                "text": "It is what is typically used in daily reasoning and may yield incorrect conclusions"
+              },
+              {
+                "label": "C",
+                "text": "It replaces ambiguous words with the symbols ∧, ∨ and →"
+              },
+              {
+                "label": "D",
+                "text": "It is the broader category that contains formal logic"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Informal logic is the reasoning used in personal exchanges; it teaches quick methods for detecting bad reasoning and may yield incorrect conclusions, as in the penicillin example.",
+            "difficulty": "Easy",
+            "topic": "Logic types",
+            "source": "Slide 10"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "What is the relationship between formal logic and symbolic logic?",
+            "options": [
+              {
+                "label": "A",
+                "text": "They are unrelated subjects"
+              },
+              {
+                "label": "B",
+                "text": "Symbolic logic is the broader category and formal logic is one of its types"
+              },
+              {
+                "label": "C",
+                "text": "Formal logic is the broader category, and symbolic logic is a type of formal logic that uses symbols as its primary tool"
+              },
+              {
+                "label": "D",
+                "text": "Formal logic uses only natural language and symbolic logic uses only arithmetic"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The slide states that formal logic is the broader category, the study of reasoning using formal systems with precise rules, and that symbolic logic is a type of formal logic, the specific implementation that uses symbols as its primary tool.",
+            "difficulty": "Medium",
+            "topic": "Logic types",
+            "source": "Slide 15"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "\"The grass is wet. The most likely explanation is that it rained.\" Which type of reasoning does the lecture use this example for?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Deductive reasoning"
+              },
+              {
+                "label": "B",
+                "text": "Inductive reasoning"
+              },
+              {
+                "label": "C",
+                "text": "Abductive reasoning"
+              },
+              {
+                "label": "D",
+                "text": "Reasoning by analogy"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Abductive reasoning begins with an observation and seeks the simplest and most likely explanation, which provides the best prediction; the wet grass example is the slide's example of it.",
+            "difficulty": "Medium",
+            "topic": "Reasoning types",
+            "source": "Slide 17"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "Declarative programming avoids or minimizes mutable state and emphasizes immutability.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is the \"State\" row of the lecture's comparison table.",
+            "difficulty": "Easy",
+            "topic": "Comparison of the two paradigms",
+            "source": "Slide 4"
+          },
+          {
+            "id": "TF-002",
+            "statement": "The lecture lists \"harder to parallelize\" among the advantages of imperative programming.",
+            "answer": false,
+            "correction": "The lecture lists \"harder to parallelize\" among the disadvantages (cons) of imperative programming; easier parallelization is an advantage of declarative programming.",
+            "explanation": "The pros and cons slide places \"harder to parallelize\" under imperative cons and \"easier to parallelize (due to immutability)\" under declarative pros.",
+            "difficulty": "Easy",
+            "topic": "Pros and cons",
+            "source": "Slide 6"
+          },
+          {
+            "id": "TF-003",
+            "statement": "Formal logic eliminates natural-language difficulties by using a formal language for encoding information.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide states exactly this, and gives propositional logic and predicate logic as examples of formal logic.",
+            "difficulty": "Easy",
+            "topic": "Logic types",
+            "source": "Slide 11"
+          },
+          {
+            "id": "TF-004",
+            "statement": "Symbolic logic was developed before logic was ever studied using natural language.",
+            "answer": false,
+            "correction": "Before the development of symbolic logic, logic was studied primarily using natural language, which is often ambiguous.",
+            "explanation": "The slide says logic was studied primarily using natural language before symbolic logic was developed.",
+            "difficulty": "Easy",
+            "topic": "Logic types",
+            "source": "Slide 13"
+          },
+          {
+            "id": "TF-005",
+            "statement": "An inductive conclusion is certain when the premises are true.",
+            "answer": false,
+            "correction": "An inductive conclusion is probabilistic; it is deductive reasoning that reaches a certain conclusion when the premises are true.",
+            "explanation": "The reasoning-types diagram labels deductive conclusions \"(Certain)\" and inductive conclusions \"(Probabilistic)\".",
+            "difficulty": "Medium",
+            "topic": "Reasoning types",
+            "source": "Slide 16"
+          },
+          {
+            "id": "TF-006",
+            "statement": "The lecture gives program verification and proving properties as uses of the logic of computation.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Under uses of logic, the slide lists logic of computation as program verification and proving properties, and computational logic as the direct use of logic as a programming tool.",
+            "difficulty": "Easy",
+            "topic": "Logic definition",
+            "source": "Slide 8"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain the difference between declarative and imperative programming, with an example of the same task in both.",
+            "modelAnswer": "In imperative programming the description of what is to be computed is intertwined with how it is to be computed: the programmer organizes the data and sequences the instructions, as in structured or object-oriented programming. In declarative programming the what is separated from the how: the programmer states the logic, and the interpreter or compiler determines the order of execution, as in Prolog. To sum a list, the imperative programmer writes a counter and a loop over the elements, while the declarative programmer writes `sum(list)` or a relation and leaves the traversal to the engine.",
+            "keyPoints": [
+              "Imperative: WHAT and HOW intertwined, programmer controls the sequence.",
+              "Declarative: WHAT separated from HOW, runtime decides execution order.",
+              "Same example in both styles, for instance summing or filtering a list."
+            ],
+            "difficulty": "Medium",
+            "topic": "Imperative vs declarative programming",
+            "source": "Slides 3-5"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "What are the types of logic, and how do they differ?",
+            "modelAnswer": "Logic is divided into formal, informal and symbolic. Informal logic is the reasoning used in daily life and personal exchanges; it teaches quick methods for detecting bad reasoning but may yield incorrect conclusions. Formal logic uses deductive reasoning with premises that must be true, and eliminates natural-language difficulties through a formal language; propositional logic and predicate logic are examples of it. Symbolic logic is the use of symbolic notation and a calculus of mechanical rules, and it is a type of formal logic, the specific implementation that uses symbols as its primary tool.",
+            "keyPoints": [
+              "Three types: formal, informal, symbolic.",
+              "Informal: daily reasoning, may be incorrect.",
+              "Formal: deductive, premises must be true, formal language.",
+              "Symbolic: symbols plus a calculus; a type of formal logic."
+            ],
+            "difficulty": "Medium",
+            "topic": "Logic types",
+            "source": "Slides 9-15"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Name the types of reasoning and give the lecture's example of each.",
+            "modelAnswer": "Deductive reasoning starts with a general rule and applies it to a specific situation: all men are mortal, Socrates is a man, therefore Socrates is mortal. Inductive reasoning draws a general conclusion from specific observations: every swan I have seen is white, therefore all swans are white. Abductive reasoning begins with an observation and seeks the most likely explanation: the grass is wet, so it most likely rained. The lecture also names reasoning by analogy, which reasons from the similarity of two situations, as when wires are treated like pipes and the current is concluded to be proportional to the diameter.",
+            "keyPoints": [
+              "Deductive: general rule to certain specific conclusion.",
+              "Inductive: specific observations to probable general conclusion.",
+              "Abductive: observation to most likely explanation.",
+              "Analogy: similarity of two situations."
+            ],
+            "difficulty": "Medium",
+            "topic": "Reasoning types",
+            "source": "Slides 17-18"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What does the lecture mean by immutability, and how does it explain the difference between a declarative and an imperative variable?",
+            "modelAnswer": "In declarative style a variable stands for an arbitrary value and is used to abbreviate an infinite collection of equations, so `for all x : 0 + x = x` describes every value of x at once and is never updated. In imperative style a variable is a location that can hold a value and can be changed through an assignment such as `x := x + 1`. That is why a declarative variable can be viewed as an assign-only-once imperative variable, and why declarative programs emphasize immutability and are easier to parallelize.",
+            "keyPoints": [
+              "Declarative variable: name for any value, abbreviates infinitely many equations.",
+              "Imperative variable: a location changed by assignment.",
+              "Declarative variable equals an assign-only-once imperative variable.",
+              "Immutability is why declarative code parallelizes more easily."
+            ],
+            "difficulty": "Medium",
+            "topic": "Role of variables and immutability",
+            "source": "Slides 4, 6, 7"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Why is logic important for computer science? Give the applications the lecture lists.",
+            "modelAnswer": "Logic formalizes human reasoning, so it allows us to reason about the correctness of programs and to represent problems and solve them. The lecture separates the logic of computation, which is program verification and proving properties, from computational logic, which is the direct use of logic as a programming tool. It applies logic in artificial intelligence, mathematics, where automated reasoning programs can check and even produce proofs, software analysis, where properties such as correctness, termination and complexity are verified, law and business through expert systems, hardware engineering for simulation, configuration, simplification and diagnosis, and databases.",
+            "keyPoints": [
+              "Logic gives a formal basis for reasoning about programs.",
+              "Logic of computation: verification and proving properties.",
+              "Computational logic: logic as a programming tool.",
+              "Applications: AI, mathematics, software analysis, law and business, hardware engineering, databases."
+            ],
+            "difficulty": "Easy",
+            "topic": "Applications of logic",
+            "source": "Slides 8, 19-21"
+          }
+        ]
+      },
+      "lecture-02": {
+        "lectureId": "lecture-02",
+        "index": 1,
+        "title": "Propositional Logic: Syntax and Semantics",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-02.md",
+        "counts": {
+          "mcq": 9,
+          "tf": 5,
+          "oral": 5,
+          "total": 19
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "What are the fundamental building blocks of propositional logic?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Predicates and quantifiers"
+              },
+              {
+                "label": "B",
+                "text": "Entire propositions, declarative statements that can be either true or false"
+              },
+              {
+                "label": "C",
+                "text": "Functions and variables"
+              },
+              {
+                "label": "D",
+                "text": "Clauses and literals"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Propositional logic's building blocks are entire propositions combined with logical operators, and it treats each proposition as an indivisible unit.",
+            "difficulty": "Easy",
+            "topic": "Propositional logic definition",
+            "source": "Slide 3"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which connective is represented by the symbol →?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Conjunction, AND"
+              },
+              {
+                "label": "B",
+                "text": "Disjunction, OR"
+              },
+              {
+                "label": "C",
+                "text": "Implication, IF...THEN"
+              },
+              {
+                "label": "D",
+                "text": "Biconditional, IF AND ONLY IF"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The connectives table gives implication as →, meaning IF...THEN, with the example \"If it is raining, then the ground is wet\" as P → Q.",
+            "difficulty": "Easy",
+            "topic": "Connectives",
+            "source": "Slide 4"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "According to the syntax rules, which of these is a well-formed formula?",
+            "options": [
+              {
+                "label": "A",
+                "text": "pqr"
+              },
+              {
+                "label": "B",
+                "text": "¬pv"
+              },
+              {
+                "label": "C",
+                "text": "¬pv¬p"
+              },
+              {
+                "label": "D",
+                "text": "(p&q)v(p¬&q)"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The lecture's check table marks ¬pv¬p as wff, and marks pqr, ¬pv and (p&q)v(p¬&q) as not wff.",
+            "difficulty": "Medium",
+            "topic": "Syntax",
+            "source": "Slide 10"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "How many truth assignments does a sentence with three distinct statement letters have?",
+            "options": [
+              {
+                "label": "A",
+                "text": "3"
+              },
+              {
+                "label": "B",
+                "text": "6"
+              },
+              {
+                "label": "C",
+                "text": "8"
+              },
+              {
+                "label": "D",
+                "text": "9"
+              }
+            ],
+            "answer": "C",
+            "explanation": "If a wff has n distinct statement letters the number of possible assignments is 2^n, so for three letters it is 2^3 = 8.",
+            "difficulty": "Easy",
+            "topic": "Semantics",
+            "source": "Slide 18"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "Under what single condition is the implication P → Q false?",
+            "options": [
+              {
+                "label": "A",
+                "text": "P is true and Q is false"
+              },
+              {
+                "label": "B",
+                "text": "P is false and Q is true"
+              },
+              {
+                "label": "C",
+                "text": "Both are false"
+              },
+              {
+                "label": "D",
+                "text": "Both are true"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Implication is defined to be false only when P is true and Q is false; the slide's way of remembering it is \"a true promise cannot be broken\".",
+            "difficulty": "Easy",
+            "topic": "Truth tables",
+            "source": "Slide 16"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "What is satisfaction, as the lecture defines it?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Determining the truth value of a compound sentence given an assignment"
+              },
+              {
+                "label": "B",
+                "text": "Beginning with one or more compound sentences and finding which truth assignments satisfy them"
+              },
+              {
+                "label": "C",
+                "text": "Replacing a formula by a shorter equivalent one"
+              },
+              {
+                "label": "D",
+                "text": "Assigning letters to atomic propositions"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Satisfaction is the opposite of evaluation: we begin with one or more compound sentences and try to figure out which truth assignments satisfy those sentences.",
+            "difficulty": "Medium",
+            "topic": "Semantics",
+            "source": "Slide 18"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Which formula is the lecture's example of a tautology?",
+            "options": [
+              {
+                "label": "A",
+                "text": "P ∧ ¬P"
+              },
+              {
+                "label": "B",
+                "text": "P ∨ ¬P"
+              },
+              {
+                "label": "C",
+                "text": "P ∧ Q"
+              },
+              {
+                "label": "D",
+                "text": "¬(P ∧ Q)"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The table gives P ∨ ¬P, the Law of Excluded Middle, as the tautology, and P ∧ ¬P, the Law of Non-Contradiction, as the self-contradiction.",
+            "difficulty": "Easy",
+            "topic": "Logical properties",
+            "source": "Slide 22"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "In PL', how is conjunction (α & β) defined using only negation and implication?",
+            "options": [
+              {
+                "label": "A",
+                "text": "¬α → β"
+              },
+              {
+                "label": "B",
+                "text": "¬(α → ¬β)"
+              },
+              {
+                "label": "C",
+                "text": "¬α → ¬β"
+              },
+              {
+                "label": "D",
+                "text": "α → ¬β"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture defines AND as ¬(α → ¬β): \"φ and ψ\" is equivalent to \"It is not true that if φ then not ψ\", and the equivalence table confirms the two columns match.",
+            "difficulty": "Medium",
+            "topic": "PL' (reduced language)",
+            "source": "Slides 25, 26"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "The sign '|' in PL'' is called the Sheffer stroke and is equivalent to which operator?",
+            "options": [
+              {
+                "label": "A",
+                "text": "NOR"
+              },
+              {
+                "label": "B",
+                "text": "XOR"
+              },
+              {
+                "label": "C",
+                "text": "NAND"
+              },
+              {
+                "label": "D",
+                "text": "Biconditional"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The slide states that '|' is the Sheffer stroke and is equivalent to NAND; '↓' is the Sheffer dagger and is equivalent to NOR.",
+            "difficulty": "Easy",
+            "topic": "PL'' (single operator)",
+            "source": "Slides 30, 32"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "Propositional logic focuses on the internal structure of statements, such as their subject and predicate.",
+            "answer": false,
+            "correction": "Propositional logic focuses on the relationships between whole statements, not the internal structure of those statements; it treats each proposition as an indivisible unit.",
+            "explanation": "The definition slide says exactly that it treats each proposition as an indivisible unit, which is why it is the simplest form of formal logic.",
+            "difficulty": "Easy",
+            "topic": "Propositional logic definition",
+            "source": "Slide 3"
+          },
+          {
+            "id": "TF-002",
+            "statement": "A statement letter is any lower-case letter written with or without a numerical subscript, so p, q, p2 and p14 are all statement letters.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is the note on the syntax slide, with the same examples.",
+            "difficulty": "Easy",
+            "topic": "Syntax",
+            "source": "Slide 6"
+          },
+          {
+            "id": "TF-003",
+            "statement": "Negation has the lowest precedence of the five logical operators.",
+            "answer": false,
+            "correction": "Negation has the highest precedence; the order from highest to lowest is negation, conjunction, disjunction, implication, biconditional.",
+            "explanation": "The precedence slide lists negation first, then conjunction, disjunction, implication and biconditional.",
+            "difficulty": "Easy",
+            "topic": "Precedence",
+            "source": "Slide 14"
+          },
+          {
+            "id": "TF-004",
+            "statement": "PL has no simple sign for \"or\" in the exclusive sense, but exclusive or can be represented by negating the biconditional.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide states that (α ↔ β) can be used to represent the exclusive or relation by negating it, and its table shows ¬(P ↔ Q) true exactly when the two differ.",
+            "difficulty": "Medium",
+            "topic": "Semantics",
+            "source": "Slide 20"
+          },
+          {
+            "id": "TF-005",
+            "statement": "The advantage of PL' and PL'' is that they conform better with our ordinary reasoning and thinking habits.",
+            "answer": false,
+            "correction": "That is the advantage of PL. The advantage of PL' and PL'' is that they simplify the logical language, which makes the work of the deductive systems easier.",
+            "explanation": "The comparison slide gives ordinary reasoning habits to PL and simpler deductive work to PL' and PL''.",
+            "difficulty": "Medium",
+            "topic": "PL versus PL' and PL''",
+            "source": "Slide 34"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "State the syntax rules of propositional logic and use them to show that ¬p ∧ (q → s) is a well-formed formula.",
+            "modelAnswer": "The rules are: any statement letter is a WFF; if α is a WFF then (α) is a WFF; if α is a WFF then ¬α is a WFF; if α and β are WFFs then α & β, α v β, α → β and α ↔ β are WFFs; and nothing that cannot be built by these rules is a WFF. For ¬p ∧ (q → s): p, q and s are WFFs by rule 1; ¬p is a WFF by rule 3; q → s is a WFF by rule 4; (q → s) is a WFF by rule 2; and since ¬p and (q → s) are both WFFs, ¬p ∧ (q → s) is a WFF by rule 4.",
+            "keyPoints": [
+              "The five syntax rules, in order.",
+              "Atoms first, then negation, then the implication, then the parentheses.",
+              "The final step joins two WFFs with a binary connective."
+            ],
+            "difficulty": "Medium",
+            "topic": "Syntax",
+            "source": "Slides 7-9"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain the truth tables of the five connectives and why implication is defined as it is.",
+            "modelAnswer": "Negation gives the opposite truth value. Conjunction is true only when both parts are true. Disjunction is true when at least one part is true, in the inclusive sense. Implication is false only when the antecedent is true and the consequent false, and true in the other three rows. The biconditional is true only when the two parts have the same truth value. Implication is defined that way because a promise is only broken when the condition holds and the result does not; if the antecedent is false, nothing was promised, so the implication is not false.",
+            "keyPoints": [
+              "Negation flips; conjunction needs both; disjunction needs one.",
+              "Implication false only in the T-F row.",
+              "Biconditional is equality of truth values.",
+              "\"A true promise cannot be broken\" is the lecture's memory aid."
+            ],
+            "difficulty": "Medium",
+            "topic": "Truth tables",
+            "source": "Slides 15-16"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "What is the difference between evaluation and satisfaction, and how many assignments does a formula with n letters need?",
+            "modelAnswer": "Evaluation determines the truth values of compound sentences given a truth assignment for the truth values of the propositional constants, so it substitutes known values and reduces the formula. Satisfaction is the opposite: we begin with one or more compound sentences and try to figure out which truth assignments satisfy them. A wff with n distinct statement letters has 2^n possible assignments, which is why a formula such as (p & q) → ¬r with three letters needs eight rows.",
+            "keyPoints": [
+              "Evaluation: assignment known, formula's value computed.",
+              "Satisfaction: formula known, assignments that make it true found.",
+              "Number of assignments is 2^n."
+            ],
+            "difficulty": "Medium",
+            "topic": "Semantics",
+            "source": "Slides 17-19"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Define tautology, self-contradiction, contingency and logical equivalence, with an example of each from the lecture.",
+            "modelAnswer": "A tautology is a wff that is true in every possible interpretation, so every row of its truth table is T, for example P ∨ ¬P, the Law of Excluded Middle. A self-contradiction is false in every interpretation, for example P ∧ ¬P, the Law of Non-Contradiction. A contingency is true in some interpretations and false in others, for example P ∧ Q. Two wffs are logically equivalent when they have the same truth value in every possible assignment, for example p → q and ¬p ∨ q, or ¬(P ∧ Q) ≡ ¬P ∨ ¬Q by De Morgan's Law.",
+            "keyPoints": [
+              "Tautology: always true, P ∨ ¬P.",
+              "Self-contradiction: always false, P ∧ ¬P.",
+              "Contingency: mixed, P ∧ Q.",
+              "Equivalence: identical tables, p → q ≡ ¬p ∨ q."
+            ],
+            "difficulty": "Medium",
+            "topic": "Logical properties",
+            "source": "Slide 22"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "What is PL'', and how can all the operators of PL be defined using a single operator?",
+            "modelAnswer": "PL'' reduces all logical operators down to a single primitive operator. The Sheffer stroke '|' is equivalent to NAND, and the Sheffer dagger '↓' is equivalent to NOR. One operator is enough because negation comes free: α | α is the negation of α. From negation plus the stroke, conjunction is (α | β) | (α | β), disjunction is (α | α) | (β | β), implication is α | (β | β), and the biconditional is ((α | α) | (β | β)) | (α | β). The lecture's advantage of this form is that simplifying the logical language makes the work of deductive systems easier.",
+            "keyPoints": [
+              "PL'': one primitive operator.",
+              "'|' is NAND (Sheffer stroke), '↓' is NOR (Sheffer dagger).",
+              "α | α gives negation, and the rest follow.",
+              "Simpler language, easier deductive systems."
+            ],
+            "difficulty": "Hard",
+            "topic": "PL'' (single operator)",
+            "source": "Slides 30-34"
+          }
+        ]
+      },
+      "lecture-03": {
+        "lectureId": "lecture-03",
+        "index": 2,
+        "title": "Natural Deduction: Inference Rules, Replacement Rules and Reasoning Procedures",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-03.md",
+        "counts": {
+          "mcq": 9,
+          "tf": 5,
+          "oral": 5,
+          "total": 19
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "What is the main goal of natural deduction?",
+            "options": [
+              {
+                "label": "A",
+                "text": "To enumerate every truth assignment of a formula"
+              },
+              {
+                "label": "B",
+                "text": "To prove the validity of arguments by mirroring the way humans naturally reason"
+              },
+              {
+                "label": "C",
+                "text": "To translate formulas into Prolog programs"
+              },
+              {
+                "label": "D",
+                "text": "To compute the complexity of a proof"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Natural deduction is a formal system of logic for proving the validity of arguments, and its main goal is to mirror the way humans naturally reason and construct arguments.",
+            "difficulty": "Easy",
+            "topic": "Natural deduction",
+            "source": "Slide 3"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which rule has the form P → Q, ¬Q ∴ ¬P?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Modus Ponens"
+              },
+              {
+                "label": "B",
+                "text": "Disjunctive Syllogism"
+              },
+              {
+                "label": "C",
+                "text": "Modus Tollens"
+              },
+              {
+                "label": "D",
+                "text": "Hypothetical Syllogism"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Modus Tollens, \"the mode of denying\", says that from a conditional and the denial of its consequent you may conclude the denial of the antecedent.",
+            "difficulty": "Easy",
+            "topic": "Rules of inference",
+            "source": "Slide 10"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "\"Either my phone is broken, or the network is down. If my phone is broken, then I need to buy a new one. If the network is down, then I need to find a Wi-Fi spot. Therefore, either I need to buy a new phone, or I need to find a Wi-Fi spot.\" Which rule does this illustrate?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Absorption"
+              },
+              {
+                "label": "B",
+                "text": "Constructive Dilemma, standard form"
+              },
+              {
+                "label": "C",
+                "text": "Addition"
+              },
+              {
+                "label": "D",
+                "text": "Simplification"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Constructive Dilemma's standard form is (P ∨ Q), (P → R), (Q → S) ∴ (R ∨ S), which is exactly the shape of this argument.",
+            "difficulty": "Medium",
+            "topic": "Rules of inference",
+            "source": "Slides 19-20"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "What distinguishes rules of replacement from rules of inference?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Replacement rules work only on whole lines and only in one direction"
+              },
+              {
+                "label": "B",
+                "text": "Replacement rules substitute a logically equivalent expression anywhere in a proof, in either direction"
+              },
+              {
+                "label": "C",
+                "text": "Replacement rules are used only in indirect proofs"
+              },
+              {
+                "label": "D",
+                "text": "Replacement rules derive new conclusions from premises"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Replacement rules allow a logical expression to be replaced with a perfectly equivalent one anywhere in a proof, even part of a larger expression, and they are two-way and based on logical equivalence.",
+            "difficulty": "Medium",
+            "topic": "Rules of replacement",
+            "source": "Slides 23-27"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "Which replacement rule states that (P → Q) :: (¬Q → ¬P)?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Material Implication"
+              },
+              {
+                "label": "B",
+                "text": "Exportation"
+              },
+              {
+                "label": "C",
+                "text": "Transposition"
+              },
+              {
+                "label": "D",
+                "text": "Distribution"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The replacement table lists Transposition as (P → Q) :: (¬Q → ¬P).",
+            "difficulty": "Easy",
+            "topic": "Rules of replacement",
+            "source": "Slide 24"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "In the lecture's conditional proof example, what is assumed on line 4?",
+            "options": [
+              {
+                "label": "A",
+                "text": "¬p"
+              },
+              {
+                "label": "B",
+                "text": "p, the antecedent of the conclusion p → r"
+              },
+              {
+                "label": "C",
+                "text": "r"
+              },
+              {
+                "label": "D",
+                "text": "q ∨ r"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Line 4 assumes p as the antecedent, because the conclusion to prove is the conditional p → r; the proof then derives r and closes with CP.",
+            "difficulty": "Medium",
+            "topic": "Conditional proof",
+            "source": "Slides 32-35"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "In an indirect proof, what form must the derived contradiction take?",
+            "options": [
+              {
+                "label": "A",
+                "text": "α → ¬α"
+              },
+              {
+                "label": "B",
+                "text": "α & ¬α"
+              },
+              {
+                "label": "C",
+                "text": "α ∨ ¬α"
+              },
+              {
+                "label": "D",
+                "text": "¬α"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture says that if on the basis of the assumption we can demonstrate an obvious contradiction, a statement of the form α & ¬α, we conclude that the assumed statement must be false.",
+            "difficulty": "Easy",
+            "topic": "Indirect proof",
+            "source": "Slide 36"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "In the lecture's second direct deduction, which rule produces line 6 (d) from lines 1 (c ∨ d) and 5 (¬c)?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Modus Ponens"
+              },
+              {
+                "label": "B",
+                "text": "Modus Tollens"
+              },
+              {
+                "label": "C",
+                "text": "Disjunctive Syllogism"
+              },
+              {
+                "label": "D",
+                "text": "Conjunction"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Line 6 applies DS to the disjunction c ∨ d and the denial of one disjunct, leaving d.",
+            "difficulty": "Medium",
+            "topic": "Direct deduction",
+            "source": "Slides 28-29"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "What does the lecture say about the number of derivations for a given conclusion from a given set of premises?",
+            "options": [
+              {
+                "label": "A",
+                "text": "There is exactly one"
+              },
+              {
+                "label": "B",
+                "text": "There is no unique derivation"
+              },
+              {
+                "label": "C",
+                "text": "There are at most two"
+              },
+              {
+                "label": "D",
+                "text": "A derivation exists only for conditionals"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture gives a second solution to the same example and states that there is no unique derivation for a given conclusion from a given set of premises.",
+            "difficulty": "Easy",
+            "topic": "Direct deduction",
+            "source": "Slide 30"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "An inference rule is validity-preserving when, if the premises are true, the conclusion must be true.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is the characteristic of inference rules given on the reasoning-procedures slide.",
+            "difficulty": "Easy",
+            "topic": "Rules of inference",
+            "source": "Slide 7"
+          },
+          {
+            "id": "TF-002",
+            "statement": "Addition allows you to infer P from P ∨ Q.",
+            "answer": false,
+            "correction": "Addition allows you to infer P ∨ Q from P; going the other way is not valid, because a disjunction does not say which disjunct is true.",
+            "explanation": "The rule is P ∴ P ∨ Q, as in \"It is Tuesday, therefore it is either Tuesday or Wednesday\".",
+            "difficulty": "Easy",
+            "topic": "Rules of inference",
+            "source": "Slide 12"
+          },
+          {
+            "id": "TF-003",
+            "statement": "Constructive Dilemma in its common consequence form concludes R from (P ∨ Q), (P → R) and (Q → R).",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture's \"heads I win, tails you lose\" example uses exactly this form and concludes R.",
+            "difficulty": "Medium",
+            "topic": "Rules of inference",
+            "source": "Slide 19"
+          },
+          {
+            "id": "TF-004",
+            "statement": "A direct deduction may contain an assumption that is discharged later in the same derivation.",
+            "answer": false,
+            "correction": "A direct deduction is an ordered sequence in which each line is a premise or is derived from earlier lines by an inference or replacement rule; assumptions that are later discharged belong to conditional proof and indirect proof.",
+            "explanation": "The definition of DD lists premises and derived lines only, with the conclusion as the final step; CP and IP are the procedures that use sub-derivations.",
+            "difficulty": "Medium",
+            "topic": "Reasoning procedures",
+            "source": "Slides 26-29"
+          },
+          {
+            "id": "TF-005",
+            "statement": "In an indirect proof, the sub-derivation begins by assuming the opposite of the WFF that is being proved.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide says we begin by assuming the opposite of that which we are trying to prove, and conclude that the assumed statement must be false when it leads to a contradiction.",
+            "difficulty": "Easy",
+            "topic": "Indirect proof",
+            "source": "Slide 36"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "State the rules of inference Modus Ponens, Modus Tollens and Disjunctive Syllogism with their forms, and explain why each is valid.",
+            "modelAnswer": "Modus Ponens: from P → Q and P, infer Q; it is valid because the only row where a conditional is false is the row where the antecedent is true and the consequent false, and P rules that row out. Modus Tollens: from P → Q and ¬Q, infer ¬P; if P were true the consequent would have to be true, contradicting ¬Q, so P must be false. Disjunctive Syllogism: from P ∨ Q and ¬P, infer Q; a disjunction needs at least one true disjunct, and ¬P removes the first, leaving the second.",
+            "keyPoints": [
+              "MP: P → Q, P ∴ Q.",
+              "MT: P → Q, ¬Q ∴ ¬P.",
+              "DS: P ∨ Q, ¬P ∴ Q.",
+              "Each is validity-preserving: true premises force a true conclusion."
+            ],
+            "difficulty": "Medium",
+            "topic": "Rules of inference",
+            "source": "Slides 9-11"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain the difference between rules of inference and rules of replacement, using the lecture's comparison.",
+            "modelAnswer": "A rule of inference derives a new conclusion from premises, is applied to entire lines of a proof, is one-way from premises to conclusion, and rests on argument validity; it is like a chess move, where a piece goes to a new square. A rule of replacement substitutes an expression with a perfectly equivalent one, may be applied to whole lines or to parts of a line, is reversible in both directions, and rests on logical equivalence written with the double colon; it is like an algebraic identity, where x + y is rewritten as y + x.",
+            "keyPoints": [
+              "Inference: new conclusion, whole lines, one-way, validity.",
+              "Replacement: equivalent substitution, any part of a line, two-way, equivalence.",
+              "Chess move versus algebraic identity."
+            ],
+            "difficulty": "Medium",
+            "topic": "Rules of replacement",
+            "source": "Slide 27"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Prove by conditional proof: from p → (q ∨ r), p → ¬s and s ↔ q, derive p → r.",
+            "modelAnswer": "Assume p as the antecedent. By MP on lines 1 and 4 we get q ∨ r, and by MP on lines 2 and 4 we get ¬s. From s ↔ q, Material Equivalence gives (s → q) & (q → s), and Simplification gives q → s. With ¬s, Modus Tollens gives ¬q. From q ∨ r and ¬q, Disjunctive Syllogism gives r, which is the consequent. The sub-derivation is then closed by CP to give p → r, with the assumption discharged.",
+            "keyPoints": [
+              "Assume the antecedent p.",
+              "Use MP twice, then Equiv and Simp.",
+              "MT gives ¬q, and DS gives r.",
+              "CP closes lines 4 to 10 as p → r."
+            ],
+            "difficulty": "Hard",
+            "topic": "Conditional proof",
+            "source": "Slides 32-35"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Prove by indirect proof: from p → q and p → (q → ¬p), derive ¬p.",
+            "modelAnswer": "Assume p, the negation of the conclusion. By MP on line 1 we get q, and by MP on line 2 we get q → ¬p. Applying MP to those two gives ¬p. Conjoining the assumption and its negation gives p & ¬p, which is the contradiction. Since the assumption leads to a contradiction, the assumption is false, so ¬p is proved by indirect proof.",
+            "keyPoints": [
+              "Assume the opposite of the goal.",
+              "Two applications of MP produce q and q → ¬p.",
+              "A third MP gives ¬p, which contradicts the assumption.",
+              "The contradiction licenses the negation of the assumption."
+            ],
+            "difficulty": "Hard",
+            "topic": "Indirect proof",
+            "source": "Slides 37-38"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Explain direct deduction and give the lecture's first example in full.",
+            "modelAnswer": "A direct deduction of a conclusion from a set of premises is an ordered sequence of WFFs in which each line is a premise, or is derived from earlier lines by an inference rule, or is derived from an earlier line by a replacement rule, and the conclusion is the final step. In the lecture's example the premises are t ∨ w, ¬d and w → d, and the goal is t. Modus Tollens on lines 2 and 3 gives ¬w, and Disjunctive Syllogism on lines 1 and 4 gives t, which is the conclusion.",
+            "keyPoints": [
+              "Definition: ordered sequence of WFFs, each justified, conclusion last.",
+              "MT on ¬d and w → d gives ¬w.",
+              "DS on t ∨ w and ¬w gives t.",
+              "No assumptions are used inside a direct deduction."
+            ],
+            "difficulty": "Medium",
+            "topic": "Direct deduction",
+            "source": "Slides 29-30"
+          }
+        ]
+      },
+      "lecture-04": {
+        "lectureId": "lecture-04",
+        "index": 3,
+        "title": "First Order Logic: Predicates, Quantifiers and Reasoning",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-04.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 6,
+          "total": 22
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which of the following is NOT one of the drawbacks of propositional logic listed in the lecture?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Inability to represent the internal structure of propositions"
+              },
+              {
+                "label": "B",
+                "text": "Inability to express quantifiers"
+              },
+              {
+                "label": "C",
+                "text": "Combinatorial explosion"
+              },
+              {
+                "label": "D",
+                "text": "Inability to assign truth values to connectives"
+              }
+            ],
+            "answer": "D",
+            "explanation": "The lecture's list of drawbacks is: inability to represent internal structure, inability to express quantifiers, combinatorial explosion, cannot model relations, and inefficient reasoning. PL does assign truth values to connectives perfectly well; that is what its truth tables do.",
+            "difficulty": "Easy",
+            "topic": "Propositional logic drawbacks",
+            "source": "\"Propositional Logic Drawbacks\" slides"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "In the formula `give(ahmed, book, ali)`, what is the arity of the predicate?",
+            "options": [
+              {
+                "label": "A",
+                "text": "1"
+              },
+              {
+                "label": "B",
+                "text": "2"
+              },
+              {
+                "label": "C",
+                "text": "3"
+              },
+              {
+                "label": "D",
+                "text": "4"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The predicate has three arguments (ahmed, book, ali), so it is a ternary predicate with arity 3.",
+            "difficulty": "Easy",
+            "topic": "Predicates and arity",
+            "source": "\"Predicates\" slides, ternary predicate example"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Why is `x > 1` not a proposition?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because it uses a relation rather than a predicate"
+              },
+              {
+                "label": "B",
+                "text": "Because the variable x has no assigned value or quantifier, so it has no truth value"
+              },
+              {
+                "label": "C",
+                "text": "Because it is not written with an uppercase variable"
+              },
+              {
+                "label": "D",
+                "text": "Because comparisons cannot appear in first order logic"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture states that a predicate with variables is not a proposition, and that for `x > 1` to be a proposition either a value must be assigned to the variable or the variable must be quantified.",
+            "difficulty": "Easy",
+            "topic": "Predicates and propositions",
+            "source": "\"Quantifiers\" slide"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Over a universe that can be listed, `∀x P(X)` is equivalent to which formula?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`P(x₁) ∨ P(x₂) ∨ ... ∨ P(xₙ)`"
+              },
+              {
+                "label": "B",
+                "text": "`P(x₁) & P(x₂) & ... & P(xₙ)`"
+              },
+              {
+                "label": "C",
+                "text": "`¬P(x₁) & ¬P(x₂) & ... & ¬P(xₙ)`"
+              },
+              {
+                "label": "D",
+                "text": "`P(x₁) → P(x₂) → ... → P(xₙ)`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The universal quantifier behaves like a conjunction over the universe: `∀x P(X)` is equivalent to `P(x₁) & P(x₂) & P(x₃) & ... P(xₙ)`.",
+            "difficulty": "Easy",
+            "topic": "Universal quantifier",
+            "source": "\"Universal Quantifier\" slide"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "Which formula correctly translates \"Some integers are odd\", with `I(X)`: x is an integer and `O(X)`: x is odd?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`∃X[I(X) → O(X)]`"
+              },
+              {
+                "label": "B",
+                "text": "`∃X[I(X) & O(X)]`"
+              },
+              {
+                "label": "C",
+                "text": "`∀X[I(X) → O(X)]`"
+              },
+              {
+                "label": "D",
+                "text": "`∀X[I(X) & O(X)]`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "\"Some\" takes the existential quantifier with a conjunction, so the formula says there is an object that is both an integer and odd. Option A would be true for any non-integer, because the implication would have a false antecedent.",
+            "difficulty": "Medium",
+            "topic": "Translation",
+            "source": "Translation slides"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "In the formula `∀x[∃y P(x,y) v Q(x,y)]`, which variable is free?",
+            "options": [
+              {
+                "label": "A",
+                "text": "x, because it is bound by ∀x only inside the brackets"
+              },
+              {
+                "label": "B",
+                "text": "The y in `P(x,y)`"
+              },
+              {
+                "label": "C",
+                "text": "The y in `Q(x,y)`"
+              },
+              {
+                "label": "D",
+                "text": "No variable is free"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The scope of `∃y` is only `P(x,y)`, so the y inside P is bound. The y in `Q(x,y)` is outside that scope and no other quantifier binds it, so it is free. The x is bound by `∀x`, whose scope is the whole bracket.",
+            "difficulty": "Hard",
+            "topic": "Bound and free variables",
+            "source": "\"Scope of a Quantifier\" slide"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "The WFF `∀x P(X)`, with `P(X)` meaning \"x is positive\", is false under which interpretation?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Universe {1, 2, 3}"
+              },
+              {
+                "label": "B",
+                "text": "Universe {-1, 3, 5}"
+              },
+              {
+                "label": "C",
+                "text": "Universe {2, 4, 6}"
+              },
+              {
+                "label": "D",
+                "text": "Universe {7}"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Over {-1, 3, 5} the instance for -1 is false, so the conjunction of instances is false. The other three universes contain only positive numbers, so every instance is true.",
+            "difficulty": "Medium",
+            "topic": "Interpretation",
+            "source": "\"Interpretation\" slide"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "For a language with m relations of arity k and a universe of n objects, how many facts can a binary relation have at most?",
+            "options": [
+              {
+                "label": "A",
+                "text": "m × n"
+              },
+              {
+                "label": "B",
+                "text": "m × n²"
+              },
+              {
+                "label": "C",
+                "text": "m × n³"
+              },
+              {
+                "label": "D",
+                "text": "m + n²"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The maximum-facts table gives m × n^k for a k-ary relation. For a binary relation k = 2, so the maximum is m × n².",
+            "difficulty": "Medium",
+            "topic": "Satisfaction and number of facts",
+            "source": "\"Satisfaction\" slides"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "Which rule allows the step from `∃x P(x)` to `P(c)`?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Universal Instantiation"
+              },
+              {
+                "label": "B",
+                "text": "Universal Generalization"
+              },
+              {
+                "label": "C",
+                "text": "Existential Generalization"
+              },
+              {
+                "label": "D",
+                "text": "Existential Instantiation"
+              }
+            ],
+            "answer": "D",
+            "explanation": "Existential instantiation goes from an existential statement to an instance with a new constant. Universal instantiation needs a universal premise, and existential generalization goes in the opposite direction.",
+            "difficulty": "Easy",
+            "topic": "Quantifier rules",
+            "source": "\"Axioms\" slides"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "Which of these is equivalent to `¬∀x P(x)`?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`∀x ¬P(x)`"
+              },
+              {
+                "label": "B",
+                "text": "`∃x ¬P(x)`"
+              },
+              {
+                "label": "C",
+                "text": "`¬∃x P(x)`"
+              },
+              {
+                "label": "D",
+                "text": "`∃x P(x)`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Negating a universal statement flips the quantifier to existential and moves the negation onto the body: `¬∀x P(x) ≡ ∃x ¬P(x)`. Option A is stronger (\"everything is not P\"), and option C is the negation of the existential.",
+            "difficulty": "Easy",
+            "topic": "Negation of quantified statements",
+            "source": "\"Negation of Quantified Statements\" slides"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "A predicate with variables, such as `P(X)`, is a proposition.",
+            "answer": false,
+            "correction": "A predicate with variables is an atomic formula, not a proposition; it becomes a proposition only when its variables are assigned values or quantified.",
+            "explanation": "The lecture states explicitly that a predicate with variables is not a proposition, which is why quantification or assignment is needed.",
+            "difficulty": "Easy",
+            "topic": "Predicates",
+            "source": "\"Quantifiers\" slide"
+          },
+          {
+            "id": "TF-002",
+            "statement": "The universal quantifier distributes over conjunction, so `∀x[P(x) & Q(x)]` is equivalent to `∀x P(x) & ∀x Q(x)`.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This equivalence is listed on the equivalence slide and is the one the first reasoning example relies on. The universal quantifier does not distribute over disjunction.",
+            "difficulty": "Medium",
+            "topic": "Quantifier equivalences",
+            "source": "Equivalence slides"
+          },
+          {
+            "id": "TF-003",
+            "statement": "The scope of a quantifier, when no square brackets are used, is the whole formula that follows it.",
+            "answer": false,
+            "correction": "Without square brackets the scope is understood to be the smallest WFF following the quantifier, not the whole formula.",
+            "explanation": "The lecture defines the scope as the extent of the quantifier's effect, indicated by brackets, and otherwise as the smallest WFF following the quantifier.",
+            "difficulty": "Medium",
+            "topic": "Scope",
+            "source": "\"Scope of a Quantifier\" slide"
+          },
+          {
+            "id": "TF-004",
+            "statement": "A formula is valid when at least one interpretation and variable assignment makes it true.",
+            "answer": false,
+            "correction": "That is satisfiability. A formula is valid when every interpretation and variable assignment makes it true.",
+            "explanation": "The lecture distinguishes the two: satisfiable needs some interpretation, valid needs all of them, unsatisfiable needs none.",
+            "difficulty": "Easy",
+            "topic": "Satisfiability and validity",
+            "source": "Satisfiability slides"
+          },
+          {
+            "id": "TF-005",
+            "statement": "Universal generalization requires that the constant being generalized is arbitrary, with no special assumption made about it.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "UG moves from `P(c)` to `∀x P(x)`, which is only sound if c could have been any object. If c were special, the universal conclusion would not follow.",
+            "difficulty": "Medium",
+            "topic": "Quantifier rules",
+            "source": "\"Axioms\" slides"
+          },
+          {
+            "id": "TF-006",
+            "statement": "`¬∃x P(x)` is equivalent to `∀x ¬P(x)`.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is one of the four negation rules: \"nothing is P\" is the same as \"everything is not P\".",
+            "difficulty": "Easy",
+            "topic": "Negation of quantified statements",
+            "source": "\"Negation of Quantified Statements\" slides"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "List the drawbacks of propositional logic and explain how predicates and quantifiers address them.",
+            "modelAnswer": "The lecture gives five drawbacks: PL cannot represent the internal structure of propositions, cannot express quantifiers, suffers combinatorial explosion, cannot model relations, and reasons inefficiently because truth tables grow exponentially. Predicates fix the first and the fourth: \"is blue\" becomes `blue(x)` and \"Ahmed is the parent of Ali\" becomes `parent(ahmed, ali)`, so objects and relations are visible. Quantifiers fix the second: `∀x (Student(x) → Passed(x))` says something about all students in one formula instead of one letter per student. Together they fix the third and fifth, because one quantified rule replaces many separate propositions and the reasoning no longer needs enumeration over every letter.",
+            "keyPoints": [
+              "Five drawbacks: internal structure, quantifiers, combinatorial explosion, relations, inefficient reasoning.",
+              "Predicates expose properties and relations, with arity for the number of arguments.",
+              "Quantifiers express \"for all\" and \"for some\" over a universe.",
+              "One FOL formula replaces many PL letters, which is why reasoning becomes manageable."
+            ],
+            "difficulty": "Medium",
+            "topic": "Motivation for FOL",
+            "source": ""
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain the universal and existential quantifiers, including the connective each pairs with, and why that pairing is correct.",
+            "modelAnswer": "`∀x P(X)` says P holds for every object in the universe; over a listable universe it equals the conjunction of all instances. `∃x P(X)` says P holds for at least one object; it equals the disjunction of all instances. Because of this, \"all integers are even\" is `∀x[I(x) → E(x)]`, not `∀x[I(x) & E(x)]`: the conjunction version would claim every object in the universe is an integer and even, which is stronger than the sentence. \"Some integers are odd\" is `∃x[I(x) & O(x)]`, because the object must satisfy both properties at once; with an implication, any non-integer would make the statement true for the wrong reason.",
+            "keyPoints": [
+              "∀ is a long AND, ∃ is a long OR.",
+              "All + implication: `∀x[I(x) → E(x)]`.",
+              "Some + conjunction: `∃x[I(x) & O(x)]`.",
+              "Using the wrong connective changes the meaning and the truth conditions."
+            ],
+            "difficulty": "Medium",
+            "topic": "Quantifiers and translation",
+            "source": ""
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Define bound and free variables and the scope of a quantifier, and illustrate with `∀x[∃y P(x,y) v Q(x,y)]`.",
+            "modelAnswer": "A variable is bound if a value is assigned to it or it is quantified, and free otherwise. The scope of a quantifier is the part of the formula it governs, marked by square brackets, or, without brackets, the smallest WFF that follows the quantifier. In `∀x[∃y P(x,y) v Q(x,y)]` the outer quantifier's scope is the whole bracket, so the x is bound. Inside, `∃y` governs only `P(x,y)`, so the y in P is bound while the y in `Q(x,y)` lies outside that scope and is free.",
+            "keyPoints": [
+              "Bound: assigned a value or quantified. Free: neither.",
+              "Scope marked by brackets; without brackets, the smallest following WFF.",
+              "x bound by ∀x over the whole bracket.",
+              "y in P(x,y) bound by ∃y; y in Q(x,y) free."
+            ],
+            "difficulty": "Hard",
+            "topic": "Bound and free variables",
+            "source": ""
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What is an interpretation, and how does evaluation use it? Illustrate with `∀x [p(X) → q(X,X)]` over the universe {a, b}.",
+            "modelAnswer": "An interpretation fixes the universe of discourse and assigns values to the free variables, turning a WFF into a proposition. Evaluation then computes the truth value: over a finite universe, a universal formula becomes the conjunction of its instances and an existential formula the disjunction. With `p(a): T`, `p(b): F`, `q(a,a): T`, `q(b,b): F`, the formula becomes `[p(a) → q(a,a)] & [p(b) → q(b,b)]`, then `(T → T) & (F → F)`, then `T & T`, which is true.",
+            "keyPoints": [
+              "Interpretation = universe + assignment to free variables.",
+              "Universal quantifier expands to a conjunction over the universe.",
+              "`(T → T) = T` and `(F → F) = T`, so both instances are true.",
+              "The conjunction of true instances is true."
+            ],
+            "difficulty": "Medium",
+            "topic": "Interpretation and evaluation",
+            "source": ""
+          },
+          {
+            "id": "ORAL-005",
+            "question": "State the four quantifier rules with their restrictions, and explain why the restrictions on UG and EI matter.",
+            "modelAnswer": "UI: from `∀x P(x)` infer `P(c)` for any object c. UG: from `P(c)` infer `∀x P(x)`, where c must be arbitrary, with no special assumption made about it. EG: from `P(c)` infer `∃x P(x)`. EI: from `∃x P(x)` infer `P(c)`, where c must be a new name. The UG restriction matters because generalizing from a special object would prove more than the premises support: from \"Socrates is mortal\" one may not conclude that everything is mortal. The EI restriction matters because the existential statement only says some object exists; reusing an existing name would silently assume that the known object is that one, which the premises do not say.",
+            "keyPoints": [
+              "UI: ∀x P(x) ∴ P(c), any c.",
+              "UG: P(c) ∴ ∀x P(x), c arbitrary.",
+              "EG: P(c) ∴ ∃x P(x).",
+              "EI: ∃x P(x) ∴ P(c), c new.",
+              "UG restriction prevents over-generalizing; EI restriction prevents identifying an unknown object with a named one."
+            ],
+            "difficulty": "Hard",
+            "topic": "Quantifier rules",
+            "source": ""
+          },
+          {
+            "id": "ORAL-006",
+            "question": "Reconstruct the check argument and explain each rule used in it.",
+            "modelAnswer": "The premises are that this check is a check (`C(this_check)`), that it has not been cashed within 30 days (`¬T(this_check)`), that any check not cashed within 30 days is void (`∀X[[C(X)&¬T(X)] → V(X)]`), and that any void check cannot be cashed (`∀X[[C(X)&V(X)] → ¬S(X)]`). Conjoining the two facts gives the antecedent of the first universal, and universal instantiation plus modus ponens give `V(this_check)`. Conjoining that with `C(this_check)` gives the antecedent of the second universal, and again UI plus modus ponens give `¬S(this_check)`. Conjunction with the original fact gives a check that cannot be cashed, and existential generalization gives `∃X[C(X)&¬S(X)]`.",
+            "keyPoints": [
+              "Four premises; two universal implications.",
+              "Conjunction builds each antecedent, UI instantiates the premise, MP yields the consequent.",
+              "Final step is EG from the instance.",
+              "The conclusion is the existential statement the argument asks for."
+            ],
+            "difficulty": "Hard",
+            "topic": "Reasoning in FOL",
+            "source": ""
+          }
+        ]
+      },
+      "lecture-05": {
+        "lectureId": "lecture-05",
+        "index": 4,
+        "title": "Propositional Resolution and Clausal Form",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-05.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 6,
+          "total": 22
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "What is a literal?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A disjunction of statement letters"
+              },
+              {
+                "label": "B",
+                "text": "A statement letter or a negation of a statement letter"
+              },
+              {
+                "label": "C",
+                "text": "A conjunction of clauses"
+              },
+              {
+                "label": "D",
+                "text": "The empty clause"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture defines a literal as either a statement letter or a negation of a statement letter, such as P or ¬P. A disjunction of literals is a clause expression, not a literal.",
+            "difficulty": "Easy",
+            "topic": "Clausal form",
+            "source": "\"Clausal Form\" slide"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "What does the empty clause `{ }` represent?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A clause that is always true"
+              },
+              {
+                "label": "B",
+                "text": "A clause with one literal"
+              },
+              {
+                "label": "C",
+                "text": "Contradiction (False)"
+              },
+              {
+                "label": "D",
+                "text": "A formula that has not been converted yet"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The lecture states that contradiction (False) is represented by the empty clause { } or □. A clause with one literal is a unit clause.",
+            "difficulty": "Easy",
+            "topic": "Clausal form",
+            "source": "\"Clausal Form\" slide"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Which of these formulas is in conjunctive normal form?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`P → Q`"
+              },
+              {
+                "label": "B",
+                "text": "`¬(P & Q)`"
+              },
+              {
+                "label": "C",
+                "text": "`(P v Q) & (¬R v S)`"
+              },
+              {
+                "label": "D",
+                "text": "`P ↔ Q`"
+              }
+            ],
+            "answer": "C",
+            "explanation": "CNF requires only v, & and ¬, with negation applied only to letters, in an AND of ORs. Option C meets all three conditions; A and D use arrows, and B applies negation to a conjunction.",
+            "difficulty": "Easy",
+            "topic": "CNF",
+            "source": "\"Converting PL to CNF\" slides"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Which conversion rule turns `α → β` into `¬α v β`?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Implications (I)"
+              },
+              {
+                "label": "B",
+                "text": "Negations (N)"
+              },
+              {
+                "label": "C",
+                "text": "Distribution (D)"
+              },
+              {
+                "label": "D",
+                "text": "Operators (O)"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The I group removes implications, with α → β ≡ ¬α v β and α ↔ β ≡ (¬α v β) & (α v ¬β). It is applied first, before negations are pushed inward.",
+            "difficulty": "Easy",
+            "topic": "Conversion to CNF",
+            "source": "\"Converting PL to CNF\" slides"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "Resolving `{p, q}` with `{¬p, r}` on p gives which clause?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`{q, r}`"
+              },
+              {
+                "label": "B",
+                "text": "`{p, q, r}`"
+              },
+              {
+                "label": "C",
+                "text": "`{q}`"
+              },
+              {
+                "label": "D",
+                "text": "`{ }`"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The resolvent contains all the literals of both clauses except the complementary pair, so p and ¬p are removed and q and r remain.",
+            "difficulty": "Easy",
+            "topic": "Resolution rule",
+            "source": "\"Propositional Resolution\" slides"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "Why is resolving `{p, q}` with `{¬p, ¬q}` to get `{ }` in one step wrong?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because the two clauses have no complementary literals"
+              },
+              {
+                "label": "B",
+                "text": "Because only one pair of literals may be resolved at a time"
+              },
+              {
+                "label": "C",
+                "text": "Because the resolvent must contain at least one literal"
+              },
+              {
+                "label": "D",
+                "text": "Because q and ¬q cannot appear in the same clause set"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture states that only one pair of literals may be resolved at a time even when several resolvable pairs exist. The correct proof resolves on p first, then on q.",
+            "difficulty": "Medium",
+            "topic": "Resolution rule",
+            "source": "\"Propositional Resolution\" slides"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "In a resolution refutation, what is the first thing done with the conclusion you want to prove?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It is converted to CNF and added to the premises as it is"
+              },
+              {
+                "label": "B",
+                "text": "It is negated, converted to CNF, and added to the premises"
+              },
+              {
+                "label": "C",
+                "text": "It is removed from the clause set"
+              },
+              {
+                "label": "D",
+                "text": "It is used as the root of the proof tree"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Resolution refutation is proof by contradiction: convert the premises to CNF, negate the conclusion, add it, and resolve until the empty clause appears. If { } is derived, the original argument is valid.",
+            "difficulty": "Easy",
+            "topic": "Resolution refutation",
+            "source": "\"Resolution Refutation\" slide"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "In a resolution proof tree, what does the root represent?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The first premise"
+              },
+              {
+                "label": "B",
+                "text": "The negated goal"
+              },
+              {
+                "label": "C",
+                "text": "The empty clause { }"
+              },
+              {
+                "label": "D",
+                "text": "The largest clause in the set"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The lecture defines the graph with clauses as nodes, resolution steps as edges, the original clauses as leaves, and the empty clause as the root.",
+            "difficulty": "Easy",
+            "topic": "Resolution proof tree",
+            "source": "\"Resolution Proof Tree\" slide"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "Why does unit preference tend to produce shorter clauses?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because it deletes clauses from the set"
+              },
+              {
+                "label": "B",
+                "text": "Because resolving with a one-literal clause removes that literal and leaves only the other clause's remaining literals"
+              },
+              {
+                "label": "C",
+                "text": "Because it always resolves on the negated goal"
+              },
+              {
+                "label": "D",
+                "text": "Because it converts clauses back to CNF"
+              }
+            ],
+            "answer": "B",
+            "explanation": "A unit clause has one literal, so a resolution step with it removes that literal from the other clause. Since the target is the zero-length clause, shorter clauses move toward the contradiction.",
+            "difficulty": "Medium",
+            "topic": "Resolution strategies",
+            "source": "\"Unit Preference\" slides"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "Which strategy is complete, so that a contradiction can always be found with it if one exists?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Unit preference"
+              },
+              {
+                "label": "B",
+                "text": "Set of support"
+              },
+              {
+                "label": "C",
+                "text": "Resolving the first two clauses in the list"
+              },
+              {
+                "label": "D",
+                "text": "Resolving only unit clauses"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture states that resolution with the set of support strategy is complete. Unit preference is explicitly not complete, as the (q v r), (q v ¬q), (¬q v q) example shows.",
+            "difficulty": "Medium",
+            "topic": "Resolution strategies",
+            "source": "\"Set of Support\" slide"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "A clause is the set of literals in a clause expression.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The clause expression (P v q) corresponds to the clause {P, q}: the expression is the written formula, the clause is its set of literals.",
+            "difficulty": "Easy",
+            "topic": "Clausal form",
+            "source": "\"Clausal Form\" slide"
+          },
+          {
+            "id": "TF-002",
+            "statement": "In CNF, a negation may be applied to a compound formula such as `(P & Q)`.",
+            "answer": false,
+            "correction": "In CNF the negation applies only to statement letters; ¬(P & Q) must be rewritten as ¬P v ¬Q by the negation rules.",
+            "explanation": "One of the three conditions for CNF is that the ¬ operator applies only to statement letters, which is why the N rules are applied before distribution.",
+            "difficulty": "Medium",
+            "topic": "CNF",
+            "source": "\"Converting PL to CNF\" slides"
+          },
+          {
+            "id": "TF-003",
+            "statement": "When two clauses share a literal, the two occurrences are merged into one in the resolvent.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture's \"multiple occurrences\" slide states that shared literals are merged, so resolving {p, q} with {p, r} does not produce two copies of p.",
+            "difficulty": "Easy",
+            "topic": "Resolution rule",
+            "source": "\"Propositional Resolution\" slides"
+          },
+          {
+            "id": "TF-004",
+            "statement": "Two clauses can have more than one resolvent, depending on which complementary pair is chosen.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture states that if two clauses resolve, they may have more than one resolvent, as with {p, q} and {¬p, ¬q}, which give {q, ¬q} on p or {p, ¬p} on q.",
+            "difficulty": "Medium",
+            "topic": "Resolution rule",
+            "source": "\"Propositional Resolution\" slides"
+          },
+          {
+            "id": "TF-005",
+            "statement": "If a resolution refutation derives the empty clause from the premises plus the negated conclusion, the original argument is valid.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is the last step of the refutation strategy as the lecture states it: deriving { } shows the premises with the negated conclusion are inconsistent, so the conclusion follows.",
+            "difficulty": "Easy",
+            "topic": "Resolution refutation",
+            "source": "\"Resolution Refutation\" slide"
+          },
+          {
+            "id": "TF-006",
+            "statement": "Unit resolution is complete, so it can always find a contradiction if one exists.",
+            "answer": false,
+            "correction": "Unit resolution is not complete. When no clause in the set is a unit clause, unit resolution cannot even start, though a contradiction may still exist.",
+            "explanation": "The lecture's counterexample uses the premises (q v r), (q v ¬q) and (¬q v q), none of which contains a unit clause.",
+            "difficulty": "Medium",
+            "topic": "Resolution strategies",
+            "source": "\"Unit Preference\" slides"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Define literal, clause expression, clause, unit clause and empty clause, and explain why resolution is stated over sets of literals.",
+            "modelAnswer": "A literal is a statement letter or a negation of a statement letter. A clause expression is a literal or a disjunction of literals, such as (P) or (P v q). A clause is the set of literals of a clause expression, so (P v q) gives {P, q}. A unit clause has one literal, and the empty clause { }, written □, represents contradiction. Sets are used because resolution only deletes a complementary pair and unions the rest, and in a set the order and repetition of literals do not matter, so the rule can be stated as a simple operation on sets.",
+            "keyPoints": [
+              "Literal: letter or negated letter.",
+              "Clause expression: a literal or a disjunction of literals.",
+              "Clause: the set of literals.",
+              "Unit clause: one literal; empty clause: contradiction.",
+              "Sets make merging of repeated literals automatic."
+            ],
+            "difficulty": "Easy",
+            "topic": "Clausal form",
+            "source": ""
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Give the four groups of CNF conversion rules with their formulas, and explain why they are applied in that order.",
+            "modelAnswer": "Implications (I): α → β ≡ ¬α v β and α ↔ β ≡ (¬α v β) & (α v ¬β). Negations (N): ¬¬α ≡ α, ¬(α & β) ≡ ¬α v ¬β, ¬(α v β) ≡ ¬α & ¬β. Distribution (D): α v (β & γ) ≡ (α v β) & (α v γ). Operators (O): a disjunction of literals becomes one clause, a conjunction becomes a set of clauses. The order matters because implications must go before anything else can apply, negations must be pushed onto letters before distribution would copy them, distribution produces the AND of ORs shape, and only then can the formula be read off as clauses.",
+            "keyPoints": [
+              "I removes arrows; N pushes negation to letters; D multiplies out; O reads off clauses.",
+              "Arrows first because the other rules do not mention them.",
+              "Negation before distribution, or the negation would be duplicated.",
+              "O is bookkeeping on the finished CNF formula."
+            ],
+            "difficulty": "Medium",
+            "topic": "Conversion to CNF",
+            "source": ""
+          },
+          {
+            "id": "ORAL-003",
+            "question": "State the resolution rule, give an example, and list the three restrictions on applying it.",
+            "modelAnswer": "Given a clause containing a literal and another containing its negation, infer the clause of all literals of both clauses without the complementary pair: from {p, q} and {¬p, r} infer {q, r}. The three restrictions are: repeated literals are merged into one occurrence; only one complementary pair may be resolved per step, even if several are available; and two clauses may have more than one resolvent because the pair to resolve can be chosen in more than one way, as {p, q} and {¬p, ¬q} give {q, ¬q} or {p, ¬p}.",
+            "keyPoints": [
+              "Rule: drop the complementary pair, union the rest.",
+              "Merge duplicate literals.",
+              "One pair per step; resolving two pairs at once is invalid.",
+              "Multiple resolvents are possible from the same two clauses."
+            ],
+            "difficulty": "Medium",
+            "topic": "Resolution rule",
+            "source": ""
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Explain resolution refutation step by step, and work the argument P → Q, Q → R, P ∴ R.",
+            "modelAnswer": "The strategy is: convert every formula to CNF, negate the conclusion, add it to the premises, resolve repeatedly until the empty clause appears, and conclude the argument is valid when { } is derived. For P → Q, Q → R, P ∴ R the clause set is {¬P, Q}, {¬Q, R}, {P} and the negated conclusion {¬R}. Resolving {¬P, Q} with {P} on P gives {Q}; resolving {Q} with {¬Q, R} on Q gives {R}; resolving {R} with {¬R} on R gives { }. Since the premises together with the negation of the conclusion are unsatisfiable, the argument is valid.",
+            "keyPoints": [
+              "Five steps: CNF, negate, add, resolve, read the empty clause.",
+              "Clause set: {¬P, Q}, {¬Q, R}, {P}, {¬R}.",
+              "Three resolutions: {Q}, {R}, { }.",
+              "The empty clause proves validity by contradiction."
+            ],
+            "difficulty": "Medium",
+            "topic": "Resolution refutation",
+            "source": ""
+          },
+          {
+            "id": "ORAL-005",
+            "question": "What is a resolution proof tree, and why does deriving the empty clause prove a clause set unsatisfiable?",
+            "modelAnswer": "A resolution graph, also called a proof tree or refutation graph, is a directed acyclic graph of the resolution process: nodes are clauses, edges are resolution steps, the leaves are the original clauses, and the root is the empty clause. A set of clauses is unsatisfiable when no interpretation makes all of them true at once. The empty clause contains no literals, so no assignment can satisfy it; if it is derivable by a sound rule from the original clauses, then any assignment satisfying the originals would satisfy it too, which is impossible. So the original set has no model.",
+            "keyPoints": [
+              "Nodes are clauses, edges are steps, leaves are the premises, root is { }.",
+              "Empty clause is unsatisfiable under every assignment.",
+              "Resolution is sound, so the empty clause transfers unsatisfiability to the premises.",
+              "Therefore the clause set has no model."
+            ],
+            "difficulty": "Hard",
+            "topic": "Resolution proof tree",
+            "source": ""
+          },
+          {
+            "id": "ORAL-006",
+            "question": "Compare unit preference, set of support and the Davis-Putnam Procedure as resolution strategies.",
+            "modelAnswer": "All three answer the question of which pair of clauses to resolve next, because the order strongly affects how long the search takes. Unit preference chooses a step involving a unit clause, preferring clauses not yet used, since that shortens the clause and the goal is the zero-length clause; it is not complete, as the premises (q v r), (q v ¬q) and (¬q v q) show, since none is a unit clause. Set of support resolves only with the negated goal or clauses derived from it, on the grounds that those are the relevant clauses, and it is complete. The Davis-Putnam Procedure is the third strategy named on the strategies slide; its detail slides are an image in the deck and are not reproduced here.",
+            "keyPoints": [
+              "The strategies control the order of resolution, which affects search time.",
+              "Unit preference: unit clause, shorter clauses, incomplete.",
+              "Set of support: negated goal and its descendants, complete.",
+              "DPP is the third named strategy; the deck's DPP slides did not extract."
+            ],
+            "difficulty": "Hard",
+            "topic": "Resolution strategies",
+            "source": ""
+          }
+        ]
+      },
+      "lecture-06": {
+        "lectureId": "lecture-06",
+        "index": 5,
+        "title": "Relational Resolution: Substitution, Unification and CNF",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-06.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 7,
+          "total": 23
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which rule is unsound?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Modus Ponens"
+              },
+              {
+                "label": "B",
+                "text": "Modus Tollens"
+              },
+              {
+                "label": "C",
+                "text": "Affirming the consequent: from `R → W` and `W`, conclude `R`"
+              },
+              {
+                "label": "D",
+                "text": "Disjunctive Syllogism"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The lecture's unsound example is affirming the consequent. The streets could be wet for other reasons, such as sprinklers or street cleaning, so the premises can be true while the conclusion is false.",
+            "difficulty": "Easy",
+            "topic": "Soundness",
+            "source": "\"Introduction - Soundness\" slide"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Why is a system with only modus ponens incomplete?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because modus ponens is not validity-preserving"
+              },
+              {
+                "label": "B",
+                "text": "Because some true formulas, such as the tautology `P v ¬P`, cannot be derived with it"
+              },
+              {
+                "label": "C",
+                "text": "Because modus ponens cannot be applied twice"
+              },
+              {
+                "label": "D",
+                "text": "Because modus ponens needs a negated premise"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Modus ponens needs an implication and its antecedent. `P v ¬P` has neither, so the proof cannot even start, even though the formula is always true. That is what makes the system incomplete.",
+            "difficulty": "Medium",
+            "topic": "Completeness",
+            "source": "\"Introduction - Incompleteness\" slide"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "For the substitution `{X ← a, Y ← b, Z ← v}`, what are the domain and the range?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Domain {a, b, v}, range {X, Y, Z}"
+              },
+              {
+                "label": "B",
+                "text": "Domain {X, Y, Z}, range {a, b, v}"
+              },
+              {
+                "label": "C",
+                "text": "Domain {X, Y, Z, a, b, v}, range empty"
+              },
+              {
+                "label": "D",
+                "text": "Domain {a}, range {X}"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The variables being replaced constitute the domain, and the terms replacing them constitute the range, so the domain is {X, Y, Z} and the range is {a, b, v}.",
+            "difficulty": "Easy",
+            "topic": "Substitution",
+            "source": "\"Substitution\" slides"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Which substitution is impure?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`{X ← a, Y ← b, Z ← v}`"
+              },
+              {
+                "label": "B",
+                "text": "`{X ← a, Y ← b, Z ← x}`"
+              },
+              {
+                "label": "C",
+                "text": "`{X ← c}`"
+              },
+              {
+                "label": "D",
+                "text": "`{Y ← F(a)}`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "A substitution is impure if a term in its range contains a variable from its domain. Here x is a domain variable and appears in the range, so the substitution is impure. Option A is the lecture's pure example.",
+            "difficulty": "Easy",
+            "topic": "Pure vs impure substitution",
+            "source": "\"Pure vs. Impure Substitution\" slide"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "Why is a pure substitution idempotent?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because it maps every variable to a constant"
+              },
+              {
+                "label": "B",
+                "text": "Because its range contains none of its domain variables, so applying it again changes nothing"
+              },
+              {
+                "label": "C",
+                "text": "Because it has an empty domain"
+              },
+              {
+                "label": "D",
+                "text": "Because it is always composable with itself"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Applying a pure substitution leaves no domain variable in the result, so a second application has nothing to replace. An impure substitution can reintroduce a domain variable, as when `{X ← a, Y ← b, Z ← x}` produces an X that a second application then replaces.",
+            "difficulty": "Medium",
+            "topic": "Idempotence",
+            "source": "\"Substitution - Idempotent\" slide"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "Two substitutions σ and τ are composable if and only if:",
+            "options": [
+              {
+                "label": "A",
+                "text": "Their domains are identical"
+              },
+              {
+                "label": "B",
+                "text": "The domain of σ and the range of τ are disjoint"
+              },
+              {
+                "label": "C",
+                "text": "Both are pure"
+              },
+              {
+                "label": "D",
+                "text": "Their ranges are identical"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture defines composability as disjointness of the domain of one and the range of the other, which ensures preservation of purity. `{x ← a, y ← b, z ← v}` with `{u ← d, v ← x}` is noncomposable because the second range contains x.",
+            "difficulty": "Medium",
+            "topic": "Composition",
+            "source": "\"Composition of Substitution\" slides"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Which pair of expressions is NOT unifiable?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`Loves(X,Y)` and `Loves(a,b)`"
+              },
+              {
+                "label": "B",
+                "text": "`Loves(X,Y)` and `Loves(Z,W)`"
+              },
+              {
+                "label": "C",
+                "text": "`Loves(a,b)` and `Loves(a,c)`"
+              },
+              {
+                "label": "D",
+                "text": "`p(X,Y)` and `p(a,Z)`"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Constants can only be unified if they are identical. b and c are different constants, so no substitution makes the two atomic formulas the same. The other three pairs unify by the variable rules.",
+            "difficulty": "Easy",
+            "topic": "Unification",
+            "source": "\"Unification with Predicates\" slide"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "How is `∀x ∃y Mother(y, x)` converted at the Existentials-out step?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`∀x Mother(a, x)` with a new constant a"
+              },
+              {
+                "label": "B",
+                "text": "`∀x Mother(mother_of(x), x)` with a new function"
+              },
+              {
+                "label": "C",
+                "text": "`∃y Mother(y, x)`"
+              },
+              {
+                "label": "D",
+                "text": "`Mother(mother_of, x)`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Because the existential sits inside a universal, the witness for y may depend on x, so a Skolem function of x is used. A constant would be right only if no universal enclosed the existential, as with `∃x King(x)` becoming `King(Arthur)`.",
+            "difficulty": "Medium",
+            "topic": "Skolemization",
+            "source": "\"Converting FOL to CNF\" slides"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "In the predicate resolution rule, what role does σ play?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It renames the clauses so they can be stored"
+              },
+              {
+                "label": "B",
+                "text": "It is the unifier for the two complementary literals, and it is applied to the resolvent"
+              },
+              {
+                "label": "C",
+                "text": "It removes duplicate clauses"
+              },
+              {
+                "label": "D",
+                "text": "It converts the resolvent back to CNF"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The rule infers `{φ₁, ..., φₘ, ψ₁, ..., ψₙ}σ` where σ is the unifier for φ and ¬ψ, so σ both enables the cancellation and applies to the remaining literals.",
+            "difficulty": "Medium",
+            "topic": "Predicate resolution",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "In the answer-extraction example, what does the final clause `{goal(art)}` mean?",
+            "options": [
+              {
+                "label": "A",
+                "text": "That the proof failed"
+              },
+              {
+                "label": "B",
+                "text": "That the answer to the question `P(Z, jon)` is art"
+              },
+              {
+                "label": "C",
+                "text": "That goal is a new premise"
+              },
+              {
+                "label": "D",
+                "text": "That Z is still unbound"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The negated goal carries `goal(Z)`, and the refutation succeeds only with Z bound to art, so `{goal(art)}` records that art is the value satisfying the question.",
+            "difficulty": "Medium",
+            "topic": "Answer extraction",
+            "source": "\"Propositional Resolution\" slides (answer extraction example)"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "An inference rule is complete if every conclusion it derives is true.",
+            "answer": false,
+            "correction": "That is soundness. Completeness means that if something is logically implied by the premises, the rule can derive it.",
+            "explanation": "The lecture separates the two properties: soundness is about derived conclusions being true, completeness is about all true conclusions being derivable.",
+            "difficulty": "Easy",
+            "topic": "Soundness and completeness",
+            "source": "\"Introduction\" slides"
+          },
+          {
+            "id": "TF-002",
+            "statement": "`q(X,X)` under the substitution `{X ← a, Y ← b}` becomes `q(a,a)`.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Every occurrence of a domain variable is replaced, so both occurrences of X become a. The Y pair has no effect because Y does not occur in the expression.",
+            "difficulty": "Easy",
+            "topic": "Applying a substitution",
+            "source": "\"Substitution\" slides"
+          },
+          {
+            "id": "TF-003",
+            "statement": "The composition of two impure substitutions is always impure.",
+            "answer": false,
+            "correction": "The composition of two impure substitutions may be pure, and vice versa. That problem does not occur when the substitutions are composable.",
+            "explanation": "This is stated on the composition slide, which is why composability is defined as a condition that ensures preservation of purity.",
+            "difficulty": "Medium",
+            "topic": "Composition",
+            "source": "\"Composition of Substitution\" slides"
+          },
+          {
+            "id": "TF-004",
+            "statement": "A substitution σ is a unifier for φ and ψ when φσ = ψσ.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "That is the lecture's definition. If two expressions have a unifier they are unifiable, otherwise nonunifiable.",
+            "difficulty": "Easy",
+            "topic": "Unification",
+            "source": "\"Unification\" slide"
+          },
+          {
+            "id": "TF-005",
+            "statement": "At the Alls-out step, the universal quantifiers are dropped because the remaining variables are universally quantified, so no ambiguity is introduced.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is the lecture's justification for step 5. It is safe only because step 4 already removed the existential quantifiers.",
+            "difficulty": "Medium",
+            "topic": "FOL to CNF",
+            "source": "\"Converting FOL to CNF\" slides"
+          },
+          {
+            "id": "TF-006",
+            "statement": "In predicate resolution, several complementary pairs may be resolved in a single step if one unifier covers them all.",
+            "answer": false,
+            "correction": "Only one pair of literals may be resolved at a time. Resolving `{P(X,Y), q(Z,W)}` with `{¬P(a,b), ¬q(c,d)}` to get `{ }` is wrong; it must be done in two steps.",
+            "explanation": "The lecture's resolvent slides show the two legal single-pair resolvents and mark the combined step Wrong.",
+            "difficulty": "Medium",
+            "topic": "Predicate resolution",
+            "source": "\"Propositional Resolution\" slides"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Define soundness and completeness, and give the lecture's counterexample for each.",
+            "modelAnswer": "Soundness means any conclusion derived from the premises is true according to the relationships specified in the logic; a rule is unsound if it can derive a false or invalid conclusion from true premises. The lecture's example is affirming the consequent: from R → W and W, concluding R, when the streets could be wet for other reasons such as sprinklers or street cleaning. Completeness means that if something is logically implied by the premises, the process can derive it. The lecture's example is trying to prove P v ¬P with only modus ponens: modus ponens needs an implication and its antecedent, neither of which is present, so the proof cannot start although the formula is always true.",
+            "keyPoints": [
+              "Soundness: derived conclusions are true.",
+              "Unsound example: affirming the consequent.",
+              "Completeness: all logical consequences are derivable.",
+              "Incomplete example: P v ¬P with modus ponens only."
+            ],
+            "difficulty": "Medium",
+            "topic": "Soundness and completeness",
+            "source": ""
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain substitution, its domain and range, purity, and why purity gives idempotence.",
+            "modelAnswer": "A substitution is a finite mapping of variables to terms, such as {X ← a, Y ← b, Z ← v}. The variables being replaced form the domain and the terms replacing them form the range, so the domain is {X, Y, Z} and the range is {a, b, v}. It is pure if the range terms are free of the domain variables, and impure otherwise. A pure substitution is idempotent: applying it to q(X,X,Y,W,Z) gives q(a,a,b,W,v), which contains no domain variable, so applying it again changes nothing. An impure substitution such as {X ← a, Y ← b, Z ← x} leaves an X in the result, so a second application replaces that X too and the outcome differs.",
+            "keyPoints": [
+              "Substitution: finite mapping of variables to terms.",
+              "Domain: variables replaced; range: terms used.",
+              "Pure: no domain variable in the range.",
+              "Pure substitutions are idempotent; impure ones are not."
+            ],
+            "difficulty": "Medium",
+            "topic": "Substitution",
+            "source": ""
+          },
+          {
+            "id": "ORAL-003",
+            "question": "How is a substitution composed, and what does composability guarantee?",
+            "modelAnswer": "To compose σ with τ, apply τ to the range of σ, then adjoin to σ all pairs from τ whose domain variables are different. Composing {x ← a, y ← f(u), z ← f(y), u ← d, v ← e, z ← g} with {u ← d, v ← e, z ← g} gives {x ← a, y ← f(d), z ← e, u ← d, v ← e}. Two substitutions are composable when the domain of the first and the range of the second are disjoint, and noncomposable otherwise. Composability guarantees preservation of purity, because with no overlap the composition cannot reintroduce a domain variable.",
+            "keyPoints": [
+              "Compose in two steps: apply the second to the first's range, then adjoin new pairs.",
+              "Composable: first domain and second range disjoint.",
+              "Noncomposable example: {x ← a, y ← b, z ← v} with {u ← d, v ← x}.",
+              "Composability preserves purity."
+            ],
+            "difficulty": "Hard",
+            "topic": "Composition",
+            "source": ""
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What is unification, what is a unifier, and how do the three unification cases work?",
+            "modelAnswer": "Unification is determining whether two expressions can be made identical by appropriate substitutions, which is essential to resolution. A substitution σ is a unifier for φ and ψ when φσ = ψσ. For predicates: a constant unifies with a free variable by substituting the variable with the constant, so Loves(X,Y) and Loves(a,b) unify to X ← a, Y ← b; a free variable unifies with a free variable by substituting one for the other, so Loves(X,Y) and Loves(Z,W) unify to X ← Z, Y ← W; and constants unify only when identical, so Loves(a,b) unifies with Loves(a,b) but not with Loves(a,c).",
+            "keyPoints": [
+              "Unification: making two expressions identical by substitution.",
+              "Unifier: σ with φσ = ψσ.",
+              "Variable takes a constant; variable takes a variable; constant matches only itself."
+            ],
+            "difficulty": "Medium",
+            "topic": "Unification",
+            "source": ""
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Give the eight FOL-to-CNF steps and explain Skolemization with the lecture's examples.",
+            "modelAnswer": "The steps are INSEADOR: implications out, negations in, standardize variables, existentials out, alls out, distribution, operators, rename variables. Skolemization replaces each existentially quantified variable with a Skolem constant when no universal encloses it, or with a Skolem function of the enclosing universal variables when one does. So ∃x King(x) becomes King(Arthur); ∀x ∃y Mother(y, x) becomes ∀x Mother(mother_of(x), x), because the witness for y may depend on x; and ∃x ∀y Loves(x, y) becomes ∀y Loves(God, y), because the witness does not depend on y. Then the universal quantifiers can be dropped, the formula distributed into an AND of ORs, read off as clauses, and the variables renamed so none appears in two clauses.",
+            "keyPoints": [
+              "INSEADOR in order.",
+              "Skolem constant when the existential is outermost.",
+              "Skolem function of the universals when it sits inside one.",
+              "Alls out is safe only after existentials are gone."
+            ],
+            "difficulty": "Hard",
+            "topic": "FOL to CNF",
+            "source": ""
+          },
+          {
+            "id": "ORAL-006",
+            "question": "State the predicate resolution rule, explain its restrictions, and work the proof of `∀x[p(X) ⇒ r(X)]` from the two implications.",
+            "modelAnswer": "From {φ₁, ..., φ, ..., φₘ} and {ψ₁, ..., ¬ψ, ..., ψₙ} infer {φ₁, ..., φₘ, ψ₁, ..., ψₙ}σ where σ is the unifier for φ and ¬ψ. Only one complementary pair may be resolved per step, and the unifier applies to the whole resolvent. The premises become {¬p(X), q(X)} and {¬q(Y), r(Y)}, and the negated goal supplies {P(a)} and {¬r(a)}. Resolving 2 and 4 on r with {Y/a} gives {¬q(a)}; resolving 1 and 5 on q with {X/a} gives {¬p(a)}; resolving 3 and 6 gives { }. The empty clause proves the conclusion, with the unifier {Y/a, X/a}.",
+            "keyPoints": [
+              "Rule: cancel one complementary pair under a unifier, keep the rest with σ applied.",
+              "One pair per step.",
+              "Clause set: {¬p(X), q(X)}, {¬q(Y), r(Y)}, {P(a)}, {¬r(a)}.",
+              "Steps: {¬q(a)}, {¬p(a)}, { }."
+            ],
+            "difficulty": "Hard",
+            "topic": "Predicate resolution",
+            "source": ""
+          },
+          {
+            "id": "ORAL-007",
+            "question": "What is answer extraction, and how does it produce the answer art to the question \"who is Jon's parent?\"",
+            "modelAnswer": "Answer extraction adds a goal literal carrying the asked variable to the negated goal. With the premises F(art, jon), F(bob, kim) and ∀x∀y[F(X,Y) → P(X,Y)], the question P(Z, jon) gives the negated goal {¬P(Z, jon), goal(Z)}. Resolving the rule {¬F(X,Y), P(X,Y)} with it under {X/Z, Y/jon} gives {¬F(Z, jon), goal(Z)}, and resolving that with {F(art, jon)} under {Z/art} gives {goal(art)}. The refutation only succeeds with Z bound to art, so the answer is art.",
+            "keyPoints": [
+              "The goal literal records what is being asked.",
+              "Resolve the rule with the negated goal, then with the fact.",
+              "The unifier binds Z to art.",
+              "The final clause {goal(art)} is the answer."
+            ],
+            "difficulty": "Hard",
+            "topic": "Answer extraction",
+            "source": ""
+          }
+        ]
+      },
+      "lecture-07": {
+        "lectureId": "lecture-07",
+        "index": 6,
+        "title": "Predicate Resolution: The Procedure and Its Proofs",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-07.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 6,
+          "total": 22
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "In the predicate resolution rule, what is σ?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The clause that is added to the premise set"
+              },
+              {
+                "label": "B",
+                "text": "The unifier for Φ and Φ', the substitution that makes the two literals identical"
+              },
+              {
+                "label": "C",
+                "text": "The set of all variables in the two clauses"
+              },
+              {
+                "label": "D",
+                "text": "The negated goal"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The rule resolves a clause containing Φ with a clause containing ¬Φ' where σ is the unifier for Φ and Φ'. The deck's one-line statement of the whole idea is that unification is a step in the resolution process.",
+            "difficulty": "Easy",
+            "topic": "The resolution rule",
+            "source": "\"Predicate Resolution\" slides"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "What are the deck's four steps of a resolution step, in order?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Unification, resolution process, empty clause, performing resolution"
+              },
+              {
+                "label": "B",
+                "text": "Resolution process, unification, performing resolution, empty clause"
+              },
+              {
+                "label": "C",
+                "text": "Performing resolution, empty clause, unification, resolution process"
+              },
+              {
+                "label": "D",
+                "text": "Negated goal, distribution, resolution process, unification"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide lists Step 1: Resolution Process, Step 2: Unification, Step 3: Performing Resolution, Step 4: Empty Clause, on the {P(x)} and {¬P(a)} example that resolves to {} under {X←a}.",
+            "difficulty": "Easy",
+            "topic": "The resolution procedure",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Why is resolving `{P(b)}` against `{¬P(a)}` to `{}` marked Wrong?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because the two clauses contain too many literals"
+              },
+              {
+                "label": "B",
+                "text": "Because a and b are constants that do not match, so the pair has no unifier"
+              },
+              {
+                "label": "C",
+                "text": "Because the resolvent should keep both literals"
+              },
+              {
+                "label": "D",
+                "text": "Because the goal must be negated first"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide's reason is that the terms a and b are constants and do not match; unification cannot make the literals identical, so no resolution step is available. Its closing line is that unification is used before a step to make sure the literals really match.",
+            "difficulty": "Medium",
+            "topic": "Failed resolution steps",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Resolving `{P(X, Y), q(X, g)}` with `{¬P(c, b)}` gives which resolvent, and under which unifier?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`{q(X, g)}` with no substitution"
+              },
+              {
+                "label": "B",
+                "text": "`{q(c, g)}` with `{X←c, Y←b}`"
+              },
+              {
+                "label": "C",
+                "text": "`{}` with `{X←c, Y←b}`"
+              },
+              {
+                "label": "D",
+                "text": "`{P(c, b), q(c, g)}` with `{X←c, Y←b}`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The unifier {X←c, Y←b} makes P(X, Y) identical to P(c, b), the complementary pair cancels, and the substitution applies to the whole resolvent, so q(X, g) comes through as q(c, g).",
+            "difficulty": "Medium",
+            "topic": "Resolvents",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "Resolving `{P(X,Y), q(Z,W)}` with `{¬P(a,b), ¬q(c,d)}` in a single step to `{}` is marked Wrong because:",
+            "options": [
+              {
+                "label": "A",
+                "text": "The unifier is missing"
+              },
+              {
+                "label": "B",
+                "text": "Only one pair of literals may be resolved at a time"
+              },
+              {
+                "label": "C",
+                "text": "The clauses are not in clausal form"
+              },
+              {
+                "label": "D",
+                "text": "Constants cannot appear in resolvents"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide states the restriction directly: only one pair of literals may be resolved at a time. The corrected slide gives two resolvents, {q(Z,W), ¬q(c,d)} and {P(X,Y), ¬p(a,b)}, one per choice of pair.",
+            "difficulty": "Medium",
+            "topic": "Failed resolution steps",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "In the proof of `∀x[p(X) ⇒ r(X)]` from the two implications, why does the negated goal need two clauses?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because both premises are universally quantified"
+              },
+              {
+                "label": "B",
+                "text": "Because negating the universal gives an existential, Skolemized to the constant a, and p(a) ∧ ¬r(a) splits into two clauses"
+              },
+              {
+                "label": "C",
+                "text": "Because resolution requires at least four clauses"
+              },
+              {
+                "label": "D",
+                "text": "Because the goal contains two variables"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The proof lists {P(a)} and {¬r(a)} as the two parts of the negated goal, which is the Skolemized negation of ∀x[p(X) ⇒ r(X)] split at its conjunction.",
+            "difficulty": "Hard",
+            "topic": "Proofs",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "In that same proof, what is the unifier the deck prints for the whole derivation?",
+            "options": [
+              {
+                "label": "A",
+                "text": "{X/a}"
+              },
+              {
+                "label": "B",
+                "text": "{Y/a, X/a}"
+              },
+              {
+                "label": "C",
+                "text": "{X/Y}"
+              },
+              {
+                "label": "D",
+                "text": "{a/X, a/Y}"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Line 5 uses {Y/a} to resolve lines 2 and 4, line 6 uses {X/a} to resolve lines 1 and 5, and the deck closes with \"The unifier is {Y/a, X/a}\".",
+            "difficulty": "Medium",
+            "topic": "Proofs",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "In the Art and Jon proof, why is the premise `{F(bob, kim)}` never used?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because it contradicts the rule clause"
+              },
+              {
+                "label": "B",
+                "text": "Because the goal concerns only Art and Jon, and a refutation may leave premises unused"
+              },
+              {
+                "label": "C",
+                "text": "Because it is not in clausal form"
+              },
+              {
+                "label": "D",
+                "text": "Because Bob is not a parent"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The derivation runs from {F(art,jon)} and the rule to {P(art,jon)} and then to {}. The Bob and Kim fact is there to show the rule is general, not to contribute to this particular refutation.",
+            "difficulty": "Medium",
+            "topic": "Proofs",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "What does the extra `goal(Z)` literal in the negated goal `{¬P(Z, jon), goal(Z)}` accomplish?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It makes the proof shorter by skipping unification"
+              },
+              {
+                "label": "B",
+                "text": "It carries the binding through the derivation, so the last line is {goal(art)} and the answer is art"
+              },
+              {
+                "label": "C",
+                "text": "It prevents the empty clause from being derived"
+              },
+              {
+                "label": "D",
+                "text": "It converts the clause to Horn form"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Without the extra literal the derivation would close on {} and say only that somebody is Jon's parent. With it, the derivation ends on {goal(art)} and the answer is the term Z was bound to.",
+            "difficulty": "Hard",
+            "topic": "Answer extraction",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "What do the last four slides of this deck add?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Four new proofs not seen earlier in the deck"
+              },
+              {
+                "label": "B",
+                "text": "The same four proofs with the unifier column filled in and highlighted"
+              },
+              {
+                "label": "C",
+                "text": "A conversion of FOL to CNF"
+              },
+              {
+                "label": "D",
+                "text": "The definition of soundness and completeness"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The final four slides repeat the goal(Z) question, the Art and Jon proof, the p ⇒ r proof and the two-resolvent example, adding the unifiers {X/Z, Y/jon}, {Z/art}, {X/art, Y/jon}, {Y/a}, {X/a} and the full four-variable substitution.",
+            "difficulty": "Easy",
+            "topic": "The deck's structure",
+            "source": "\"Predicate Resolution\" slides"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "This lecture and Lecture 6 carry the same chapter, and Lecture 6 should be read first.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Both decks are Chapter -6-, with the same outline of substitution, unification, conjunctive normal form and predicate resolution. Lecture 6 works the foundations in full and this deck is the practice copy with the answer key at the end.",
+            "difficulty": "Easy",
+            "topic": "The deck's structure",
+            "source": "Title slide and outline slide of both decks"
+          },
+          {
+            "id": "TF-002",
+            "statement": "In a predicate resolution step, the substitution is applied only to the two literals being cancelled.",
+            "answer": false,
+            "correction": "The substitution is applied to the whole resolvent, which is why {P(X,Y), q(X,g)} and {¬P(c,b)} give {q(c,g)} and not {q(X,g)}.",
+            "explanation": "The unifier binds the variables of both clauses, and every literal of both clauses carries those bindings into the resolvent.",
+            "difficulty": "Medium",
+            "topic": "Resolvents",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "TF-003",
+            "statement": "`{P(X, Y)}` and `{¬P(c, b)}` resolve to `{}` under the unifier `{X←c, Y←b}`.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The predicates are the same and the signs differ, and the substitution makes the arguments identical, so the complementary pair cancels and the resolvent is empty. The slide's caption argues otherwise and is the deck's own error.",
+            "difficulty": "Medium",
+            "topic": "Resolvents",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "TF-004",
+            "statement": "When two clauses contain two independently resolvable pairs of literals, one resolution step produces the empty clause.",
+            "answer": false,
+            "correction": "One step cancels exactly one pair, so two resolvable pairs give two resolvents, one per choice, as the corrected slide shows.",
+            "explanation": "The failed attempt writes {} and is marked Wrong with the rule \"only one pair of literals may be resolved at a time\".",
+            "difficulty": "Medium",
+            "topic": "Failed resolution steps",
+            "source": "\"Predicate Resolution\" slides"
+          },
+          {
+            "id": "TF-005",
+            "statement": "In the goal(Z) proof, the last line is `{goal(art)}` rather than `{}`.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The goal literal is carried through the derivation so the binding survives, and the deck's conclusion is \"Which mean that the answer is art\".",
+            "difficulty": "Easy",
+            "topic": "Answer extraction",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "TF-006",
+            "statement": "In the p ⇒ q, q ⇒ r proof, the two premises are written with different variables, X and Y, so the first step can bind Y to a without touching X.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Clause 1 is {¬p(X), q(X)} and clause 2 is {¬q(Y), r(Y)}; the step from 2 and 4 binds Y to a, and the step from 1 and 5 then binds X to a. Standardizing variables is what makes that possible.",
+            "difficulty": "Hard",
+            "topic": "Proofs",
+            "source": "\"Predicate Resolution\" slide"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "State the predicate resolution rule, and explain why unification is part of it.",
+            "modelAnswer": "From a clause containing Φ and a clause containing ¬Φ', with σ the unifier for Φ and Φ', the resolvent is the union of the two clauses with Φσ and ¬Φ'σ removed. Unification is part of the rule because at predicate level the two literals need not be identical, only unifiable: P(X, Y) and ¬P(c, b) become a complementary pair under {X←c, Y←b}. The substitution is applied to the whole resolvent, so literals that were not cancelled carry the bindings too. The deck's summary is that unification is a step in the resolution process.",
+            "keyPoints": [
+              "The rule and the role of σ",
+              "Unifiable rather than identical literals",
+              "The substitution applies to the whole resolvent",
+              "Unification as a step in the process"
+            ],
+            "difficulty": "Medium",
+            "topic": "The resolution rule",
+            "source": "\"Predicate Resolution\" slides"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Give the four steps of a resolution step and work the deck's example.",
+            "modelAnswer": "Step 1, the resolution process: choose the two clauses and the complementary pair. Step 2, unification: find the substitution that makes the two literals identical. Step 3, performing resolution: apply the substitution and cancel. Step 4, the empty clause: the derivation closes on {}. On the deck's example, {P(x)} and {¬P(a)} are chosen, unified under {X←a}, the pair is cancelled, and the result is {}. The order matters because cancelling before unifying is what produces a false empty clause, as in the failed P(b) against ¬P(a) attempt.",
+            "keyPoints": [
+              "The four steps in order",
+              "{P(x)} and {¬P(a)} with {X←a} giving {}",
+              "Why the order matters"
+            ],
+            "difficulty": "Easy",
+            "topic": "The resolution procedure",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Describe the two ways a resolution step can fail, using the deck's examples.",
+            "modelAnswer": "First, a pair with no unifier: {P(b)} against {¬P(a)} is written as resolving to {} and marked Wrong, because a and b are constants that do not match, so no substitution can make the literals identical. Unification must establish the match before the step is taken. Second, cancelling two pairs in one step: {P(X,Y), q(Z,W)} against {¬P(a,b), ¬q(c,d)} is written as {} under {X←a, Y←b, Z←c, W←d} and marked Wrong, because only one pair may be resolved at a time; the correct version yields two resolvents, {q(Z,W), ¬q(c,d)} and {P(X,Y), ¬p(a,b)}.",
+            "keyPoints": [
+              "Constants that do not match: P(b) against ¬P(a)",
+              "Unification must come before cancelling",
+              "Two pairs at once is illegal",
+              "The two legal single steps"
+            ],
+            "difficulty": "Medium",
+            "topic": "Failed resolution steps",
+            "source": "\"Predicate Resolution\" slides"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Work the proof of ∀x[p(X) ⇒ r(X)] from ∀x[p(X) ⇒ q(X)] and ∀x[q(X) ⇒ r(X)].",
+            "modelAnswer": "The clauses are 1) {¬p(X), q(X)} premise, 2) {¬q(Y), r(Y)} premise, 3) {P(a)} negated goal, 4) {¬r(a)} negated goal. The negated goal takes two clauses because negating the universal gives an existential, Skolemized to the constant a, and p(a) ∧ ¬r(a) splits. Line 5 resolves 2 with 4 under {Y/a} to give {¬q(a)}. Line 6 resolves 1 with 5 under {X/a} to give {¬p(a)}. Line 7 resolves 3 with 6 to give {}. The unifier for the derivation is {Y/a, X/a}.",
+            "keyPoints": [
+              "The four clauses and where the negated goal comes from",
+              "{Y/a} then {X/a}",
+              "Closing on {}",
+              "The printed unifier {Y/a, X/a}"
+            ],
+            "difficulty": "Hard",
+            "topic": "Proofs",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Work the Art and Jon proof and explain the unused premise.",
+            "modelAnswer": "The premises are 1) {F(art,jon)}, 2) {F(bob,kim)}, and 3) {¬F(X,Y), P(X,Y)} for \"fathers are parents\"; the negated goal is 4) {¬P(art, jon)}. Line 5 resolves 1 with 3 under {X/art, Y/jon} to give {P(art, jon)}. Line 6 resolves 4 with 5 to give {}. The Bob and Kim fact is never used because the goal concerns only Art and Jon, and a refutation may leave premises unused; it is there to show that the rule applies to anyone, not just to Art.",
+            "keyPoints": [
+              "The three premises in clause form",
+              "Line 5 with {X/art, Y/jon}",
+              "Line 6 closing the refutation",
+              "Unused premises are allowed"
+            ],
+            "difficulty": "Medium",
+            "topic": "Proofs",
+            "source": "\"Predicate Resolution\" slide"
+          },
+          {
+            "id": "ORAL-006",
+            "question": "Explain answer extraction with goal(Z), and say how this lecture relates to Lecture 6.",
+            "modelAnswer": "To ask about Jon's parent the deck negates the question p(Z, jon), giving {¬P(Z, jon), goal(Z)}. The extra goal(Z) literal is carried through so the derivation does not end on {}: resolving with {¬F(X,Y), P(X,Y)} under {X/Z, Y/jon} gives {¬F(Z, jon), goal(Z)}, and resolving with {F(art, jon)} under {Z/art} gives {goal(art)}, so the answer is art. Because Z is unbound in the negated goal, the answer comes out of the proof. As for the relation between the lectures: both decks are the same chapter, Chapter -6-, so Lecture 6 should be read first for substitution, purity, composition, the unifier and the eight CNF steps. This deck is the practice copy, adding the four-step procedure, the two failure modes, and four extra slides that repeat the proofs with the unifiers filled in as an answer key.",
+            "keyPoints": [
+              "The negated question and the goal literal",
+              "{X/Z, Y/jon} then {Z/art}, answer art",
+              "Same chapter as Lecture 6, read that first",
+              "What this deck adds: procedure, failures, answer key"
+            ],
+            "difficulty": "Hard",
+            "topic": "Answer extraction",
+            "source": "\"Predicate Resolution\" slides"
+          }
+        ]
+      },
+      "lecture-08": {
+        "lectureId": "lecture-08",
+        "index": 7,
+        "title": "Horn Clauses and Prolog Programs",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-08.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 6,
+          "total": 22
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "What is a Horn clause?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A clause with at most one negative literal"
+              },
+              {
+                "label": "B",
+                "text": "A clause with at most one positive literal"
+              },
+              {
+                "label": "C",
+                "text": "A clause with exactly two positive literals"
+              },
+              {
+                "label": "D",
+                "text": "Any disjunction of literals"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture defines a Horn clause as a special type of clause, a disjunction of literals, with at most one positive literal. That single restriction is what separates Horn clauses from general clauses.",
+            "difficulty": "Easy",
+            "topic": "Horn clauses",
+            "source": "\"Horn Clause\" slides"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which clause is a negated goal?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`{Father(ali, ahmed)}`"
+              },
+              {
+                "label": "B",
+                "text": "`{¬father(X,Y), parent(X,Y)}`"
+              },
+              {
+                "label": "C",
+                "text": "`{¬male(X), ¬Father(ali,X)}`"
+              },
+              {
+                "label": "D",
+                "text": "`{ }`"
+              }
+            ],
+            "answer": "C",
+            "explanation": "A negated goal has no positive literal and one or more negative literals. Option A is a fact, option B is a rule (one positive literal), and option D is the null clause.",
+            "difficulty": "Easy",
+            "topic": "Horn clause categories",
+            "source": "\"Horn Clause Forms\" slide"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "By the lecture's literal count, how many positive and negative literals does a rule have?",
+            "options": [
+              {
+                "label": "A",
+                "text": "0 positive, 1 or more negative"
+              },
+              {
+                "label": "B",
+                "text": "1 positive, 0 negative"
+              },
+              {
+                "label": "C",
+                "text": "1 positive, 1 or more negative"
+              },
+              {
+                "label": "D",
+                "text": "0 positive, 0 negative"
+              }
+            ],
+            "answer": "C",
+            "explanation": "A rule has one positive literal and one or more negative literals, as in {¬father(X,Y), parent(X,Y)}. The other counts describe a negated goal, a fact and the null clause respectively.",
+            "difficulty": "Easy",
+            "topic": "Horn clause categories",
+            "source": "\"Horn Clause Forms\" slide"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "After whom are Horn clauses named, and when were their properties first studied?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Davis and Putnam, 1960"
+              },
+              {
+                "label": "B",
+                "text": "Alfred Horn, 1951"
+              },
+              {
+                "label": "C",
+                "text": "Alan Turing, 1936"
+              },
+              {
+                "label": "D",
+                "text": "Robinson, 1965"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture states they are named after Alfred Horn, who first studied their properties in 1951.",
+            "difficulty": "Easy",
+            "topic": "Horn clauses",
+            "source": "\"Horn Clause\" slide"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "Which equivalence converts the Horn clause `¬A ∨ ¬B ∨ ¬C ∨ D` into implication form?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`(A ∧ B ∧ C) → D`"
+              },
+              {
+                "label": "B",
+                "text": "`D → (A ∧ B ∧ C)`"
+              },
+              {
+                "label": "C",
+                "text": "`(A ∨ B ∨ C) → D`"
+              },
+              {
+                "label": "D",
+                "text": "`¬D → (A ∧ B ∧ C)`"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The conversion rule is ¬A ∨ ¬B ∨ ¬C ∨ D ≡ (A ∧ B ∧ C) → D: the negative literals become the antecedent and the single positive literal the consequent.",
+            "difficulty": "Easy",
+            "topic": "Implication form",
+            "source": "\"Horn Clause\" slide"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "Why is the resolvent of two Horn clauses always a Horn clause?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because resolution deletes all negative literals"
+              },
+              {
+                "label": "B",
+                "text": "Because the positive literal of one clause resolves against a negative literal in the other, so at most one positive literal survives"
+              },
+              {
+                "label": "C",
+                "text": "Because Horn clauses never contain variables"
+              },
+              {
+                "label": "D",
+                "text": "Because resolution only combines facts"
+              }
+            ],
+            "answer": "B",
+            "explanation": "This is the lecture's argument: each parent has at most one positive literal and one is consumed by the resolution step, so the only positive literal left is the one from the other clause, if any.",
+            "difficulty": "Medium",
+            "topic": "Resolution of Horn clauses",
+            "source": "\"Horn Clause\" slides"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Which of these is NOT one of the four reasons the lecture gives for the importance of Horn clauses?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Computational efficiency: Horn clause logic is decidable"
+              },
+              {
+                "label": "B",
+                "text": "Foundation of logic programming: Prolog is a Horn clause interpreter"
+              },
+              {
+                "label": "C",
+                "text": "Basis for database query languages: Datalog"
+              },
+              {
+                "label": "D",
+                "text": "Horn clauses make every query return a single answer"
+              }
+            ],
+            "answer": "D",
+            "explanation": "The four reasons are efficiency, logic programming, database query languages and expert systems. Nothing in the deck claims Horn clauses limit a query to one answer; the worked example's `male(X)` returns three.",
+            "difficulty": "Medium",
+            "topic": "Importance of Horn clauses",
+            "source": "\"Why Are Horn Clauses So Important?\" slides"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "Which Prolog clause corresponds to the Horn clause `¬P ∨ ¬Q ∨ R`?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`p.`"
+              },
+              {
+                "label": "B",
+                "text": "`r :- p, q.`"
+              },
+              {
+                "label": "C",
+                "text": "`?- p, q.`"
+              },
+              {
+                "label": "D",
+                "text": "`q :- r, p.`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The rule form `¬P ∨ ¬Q ∨ R` is `(P ∧ Q) → R`, written `r :- p, q.` in Prolog. `p.` is the fact P, and `?- p, q.` is the goal ¬P ∨ ¬Q.",
+            "difficulty": "Easy",
+            "topic": "Prolog syntax",
+            "source": "\"Prolog\" slide"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "What is the anonymous variable in Prolog, and what does it do?",
+            "options": [
+              {
+                "label": "A",
+                "text": "A capital-letter name that stores a value"
+              },
+              {
+                "label": "B",
+                "text": "A single underscore that matches anything and never gets a value"
+              },
+              {
+                "label": "C",
+                "text": "A predicate with no arguments"
+              },
+              {
+                "label": "D",
+                "text": "A constant written in lower case"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture defines the anonymous variable as a single underscore: it can ignore values you do not need, it never gets a value, and it matches anything.",
+            "difficulty": "Easy",
+            "topic": "Variables",
+            "source": "\"Anonymous Variables\" slide"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "In the worked program, which goal is a yes/no question?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`male(X)`"
+              },
+              {
+                "label": "B",
+                "text": "`father(X,Y)`"
+              },
+              {
+                "label": "C",
+                "text": "`male(ali)`"
+              },
+              {
+                "label": "D",
+                "text": "`brother(X,Y)`"
+              }
+            ],
+            "answer": "C",
+            "explanation": "A yes/no question has no variables in the goal, and the lecture's example is `male(ali)`, answered yes. The other three contain variables and are fill-in-the-blank questions.",
+            "difficulty": "Easy",
+            "topic": "Prolog queries",
+            "source": "\"Prolog Program - Example\" slides"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "A fact is a Horn clause with one positive literal and no negative literals.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is the lecture's first category, illustrated by {Father(ali, ahmed)}, and it is also one of the three forms listed for Horn clauses.",
+            "difficulty": "Easy",
+            "topic": "Horn clause categories",
+            "source": "\"Horn Clause Forms\" slide"
+          },
+          {
+            "id": "TF-002",
+            "statement": "The null clause contains no positive literal and one negative literal.",
+            "answer": false,
+            "correction": "The null clause contains no literals at all, 0 positive and 0 negative, written { }, and it is the clause that appears at the end of a resolution proof.",
+            "explanation": "The four-category table gives the null clause as 0 positive and 0 negative; a clause with no positive and one or more negative literals is a negated goal.",
+            "difficulty": "Easy",
+            "topic": "Horn clause categories",
+            "source": "\"Horn Clause Forms\" slide"
+          },
+          {
+            "id": "TF-003",
+            "statement": "Prolog resolves with the set of support strategy, so no resolution step ever resolves two premise clauses together.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture states that Prolog adopts Horn clause resolution with the set of support strategy, in which every resolution step combines a negated goal with a fact or rule from the premises.",
+            "difficulty": "Medium",
+            "topic": "Prolog resolution",
+            "source": "\"Why Are Horn Clauses So Important?\" slides"
+          },
+          {
+            "id": "TF-004",
+            "statement": "In Prolog, a variable name may begin with a lower-case letter.",
+            "answer": false,
+            "correction": "A variable name must begin with a capital letter or an underscore. A lower-case name is a constant, which is why constants in facts are written in lower case.",
+            "explanation": "The lecture's variables slide states the naming rule, and the facts slides state that constants are lower case.",
+            "difficulty": "Easy",
+            "topic": "Variables",
+            "source": "\"Variables\" slide"
+          },
+          {
+            "id": "TF-005",
+            "statement": "In Prolog you can store information by giving a value to a variable.",
+            "answer": false,
+            "correction": "You cannot store information by giving a value to a variable. Variables get their values by being matched to constants in facts or rules through unification, and they are used to express general rules and to ask questions.",
+            "explanation": "This is stated directly on the variables slide, and it is why Prolog variables are not variables in the imperative sense.",
+            "difficulty": "Medium",
+            "topic": "Variables",
+            "source": "\"Variables\" slide"
+          },
+          {
+            "id": "TF-006",
+            "statement": "An internal goal is written in the goal section inside the program and cannot be changed during execution.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The goal section slide distinguishes the two kinds: an internal goal runs automatically and cannot be changed during execution, while an external goal is written outside the program and can be changed each time it runs.",
+            "difficulty": "Easy",
+            "topic": "Prolog program sections",
+            "source": "\"Goal Section\" slide"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Define a Horn clause, give its three forms and the four categories by literal count, and explain the implication conversion.",
+            "modelAnswer": "A Horn clause is a clause with at most one positive literal. Its three forms are the fact P, a single positive literal; the rule ¬P ∨ ¬Q ∨ ... ∨ ¬R ∨ S, equivalent to (P ∧ Q ∧ ... ∧ R) → S; and the goal ¬P ∨ ¬Q ∨ ... ∨ ¬R, equivalent to ¬(P ∧ Q ∧ ... ∧ R). Counting literals gives four categories: fact 1 positive and 0 negative, negated goal 0 positive and one or more negative, null clause 0 and 0, and rule 1 positive with one or more negative. Every Horn clause converts to implication form by ¬A ∨ ¬B ∨ ¬C ∨ D ≡ (A ∧ B ∧ C) → D, so the negative literals become the antecedent and the positive literal the consequent, which is why Prolog rules read as if-then statements.",
+            "keyPoints": [
+              "At most one positive literal.",
+              "Three forms: fact, rule, goal.",
+              "Four categories by count, including the null clause.",
+              "Implication conversion: negatives to the antecedent, positive to the consequent."
+            ],
+            "difficulty": "Medium",
+            "topic": "Horn clauses",
+            "source": ""
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Prove that the resolvent of two Horn clauses is a Horn clause, and explain why that property makes Prolog possible.",
+            "modelAnswer": "Each Horn clause has at most one positive literal. In a resolution step, a literal is cancelled against its negation. If the positive literal of the first clause is cancelled, the only positive literal that can remain in the resolvent is the second clause's, if it has one; if the first clause's positive literal is not the one cancelled, then the second clause's positive literal was cancelled and only the first's remains. Either way at most one positive literal survives, so the resolvent is a Horn clause. The property makes Prolog possible because the clause set never leaves the Horn fragment: general first order logic is semi-decidable and a search may not terminate, while Horn clause logic is decidable and always terminates for queries, which is what allows a language to answer queries by resolution.",
+            "keyPoints": [
+              "At most one positive literal per parent.",
+              "One literal is consumed per step, so at most one positive survives.",
+              "The clause set stays inside the Horn fragment.",
+              "That is why Horn logic is decidable and Prolog queries terminate."
+            ],
+            "difficulty": "Hard",
+            "topic": "Resolution of Horn clauses",
+            "source": ""
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Give the four reasons the lecture gives for the importance of Horn clauses, and explain Prolog's resolution discipline.",
+            "modelAnswer": "The four reasons are computational efficiency, because general FOL is semi-decidable while Horn clause logic is decidable and always terminates for queries; foundation of logic programming, because Prolog is essentially a Horn clause interpreter and every Prolog program is a set of Horn clauses; basis for database query languages, because Datalog uses Horn clauses for queries in deductive databases; and expert systems, because rule-based systems use Horn clause logic and if-then rules are naturally expressed as Horn clauses. Prolog's discipline is Horn clause resolution with the set of support strategy: no resolution ever involves resolving two clauses from the premises together, and every step combines a negated goal with a fact or rule.",
+            "keyPoints": [
+              "Efficiency, logic programming, database queries, expert systems.",
+              "Prolog is a Horn clause interpreter.",
+              "Set of support: never two premises together.",
+              "Every step uses the negated goal plus a fact or rule."
+            ],
+            "difficulty": "Medium",
+            "topic": "Importance of Horn clauses",
+            "source": ""
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Contrast imperative and declarative languages and explain where logic programming fits.",
+            "modelAnswer": "Imperative languages, also called procedural, are about how a problem is solved: the programmer gives all the steps and must know an algorithm, as with C, C++, VB, C# and Java, and the lecture's example is finding an average by inputting numbers, computing the total, dividing by the count and printing. Declarative languages are about what the problem is: the programmer describes the problem without control flow and the system solves it, and must know the relations between objects rather than an algorithm, as with Prolog and Lisp. Logic programming is declarative programming with facts and rules that define relationships between entities, from which the system derives conclusions, and it is used in AI for natural language processing, expert systems, games and knowledge representation.",
+            "keyPoints": [
+              "Imperative: how, steps, algorithm required.",
+              "Declarative: what, relations, no algorithm required.",
+              "Logic programming is declarative: facts and rules, system derives conclusions.",
+              "Uses: NLP, expert systems, games, knowledge representation."
+            ],
+            "difficulty": "Easy",
+            "topic": "Programming paradigms",
+            "source": ""
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Describe the sections of a Prolog program, including what the domains and predicates sections do and the two kinds of goal.",
+            "modelAnswer": "The sections are database, to declare a database of facts; domains, to declare the domains of variables, which gives meaningful names to domains and declares data structures not defined by the standard domains; constants, for symbolic constants declared as \u003cid> = \u003cvalue>, such as pi = 3.14159; predicates, listing each predicate with the domains of its arguments, with no period after the name and argument types that may be standard or user-defined; clauses, the body of the program containing facts and rules; and goal, for what runs. A goal is internal when written in the goal section inside the program: it runs automatically and cannot be changed during execution. It is external when written outside the program, and it can be changed each time the program is executed.",
+            "keyPoints": [
+              "Six sections: database, domains, constants, predicates, clauses, goal.",
+              "Domains names types and declares new data structures.",
+              "Predicates lists signatures, no period after the name.",
+              "Internal goal is fixed; external goal is typed at run time."
+            ],
+            "difficulty": "Medium",
+            "topic": "Prolog program sections",
+            "source": ""
+          },
+          {
+            "id": "ORAL-006",
+            "question": "Explain Prolog variables, the anonymous variable, compound objects and functors, using the worked program and its queries.",
+            "modelAnswer": "A variable name begins with a capital letter or an underscore, and variables get their values by being matched to constants in facts or rules through unification; you cannot store information by assigning to a variable, and variables are used to write general rules and to ask questions. The anonymous variable is a single underscore: it matches anything, never gets a value, and ignores values you do not need. In the worked program, male(ali) is a yes/no question answered yes, male(muhammad) is answered no, male(X) returns X = ali, X = ahmed and X = sleem, father(X,Y) returns the two father pairs, father(_,Y) returns only the Y values because the father is ignored, and brother(X,Y) returns X = ali, Y = ahmed through the rule. A compound data object treats several pieces of information as one item that can be taken apart again, declared as a domain such as date_cmp = myDate(string, integer, integer) and used as Person(ali, myDate(\"October\", 4, 1993)); the functor myDate is the name that identifies the compound object and holds its arguments together.",
+            "keyPoints": [
+              "Variables start with a capital letter or underscore; values come from unification, not assignment.",
+              "`_` matches anything and never takes a value.",
+              "Yes/no questions have no variables; fill-in-the-blank questions do.",
+              "Compound objects group values under a functor and can be taken apart."
+            ],
+            "difficulty": "Hard",
+            "topic": "Variables and compound objects",
+            "source": ""
+          }
+        ]
+      },
+      "lecture-09": {
+        "lectureId": "lecture-09",
+        "index": 8,
+        "title": "Prolog Program Execution: Unification, Backtracking, Cut and Negation",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-09.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 6,
+          "total": 22
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "What is unification in Prolog?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Copying a value into a variable, as in assignment"
+              },
+              {
+                "label": "B",
+                "text": "Comparing two finished values for equality"
+              },
+              {
+                "label": "C",
+                "text": "Matching two terms and assigning values to variables to make them identical"
+              },
+              {
+                "label": "D",
+                "text": "Converting a clause into clausal form"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The lecture defines unification as the process by which Prolog attempts to match two terms, facts, rules or queries, and assign values to variables to make them identical. It is structural matching, which is why it is more powerful than assignment or equality checking.",
+            "difficulty": "Easy",
+            "topic": "Unification",
+            "source": "\"Unification and Backtracking\" slide"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Two structures unify only if they have the same predicate name and the same arity. What is the third condition?",
+            "options": [
+              {
+                "label": "A",
+                "text": "All corresponding arguments are identical atoms"
+              },
+              {
+                "label": "B",
+                "text": "All corresponding arguments recursively unify"
+              },
+              {
+                "label": "C",
+                "text": "The structures contain no variables"
+              },
+              {
+                "label": "D",
+                "text": "The arguments are of the same type"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture's third unification rule for structures requires the same functor, the same arity, and that all corresponding arguments recursively unify. The arguments need not be identical atoms, which is exactly how a variable in a goal picks up a value from a fact.",
+            "difficulty": "Medium",
+            "topic": "Unification rules",
+            "source": "\"Unification-Example\" slide"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Against the facts `parent(pam, bob).` and `parent(tom, bob).`, what does the query `parent(tom, Child)` return?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`false.`, because the first clause fails"
+              },
+              {
+                "label": "B",
+                "text": "`Child = pam`"
+              },
+              {
+                "label": "C",
+                "text": "`Child = bob`"
+              },
+              {
+                "label": "D",
+                "text": "Two answers, `Child = bob` and `Child = pam`"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The first clause fails on `tom` against `pam`, so Prolog backtracks to `parent(tom, bob)`, where the predicate names unify, `tom` unifies with `tom`, and `Child` unifies with `bob`. The final answer is `Child = bob`.",
+            "difficulty": "Medium",
+            "topic": "Backtracking",
+            "source": "\"Unification and Backtracking - Example\" slide"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "What does the built-in predicate `fail/0` do?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It always succeeds and stops the search"
+              },
+              {
+                "label": "B",
+                "text": "It always fails and forces backtracking to the previous choice point"
+              },
+              {
+                "label": "C",
+                "text": "It prints an error and halts the program"
+              },
+              {
+                "label": "D",
+                "text": "It prevents backtracking to earlier goals"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture states that `fail/0` is a goal that always fails, and that when Prolog encounters it, it immediately stops trying to satisfy the current clause and forces backtracking to the previous choice point.",
+            "difficulty": "Easy",
+            "topic": "fail",
+            "source": "\"Controlling the Search for Solutions ( FAIL )\" slide"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "In `print_all_colors`, what is the role of the bodyless clause `print_all_colors.` that follows the clause ending in `fail`?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It is the generator that finds the first colour"
+              },
+              {
+                "label": "B",
+                "text": "It is the stopper, reached only after `fail` has exhausted every possibility"
+              },
+              {
+                "label": "C",
+                "text": "It prints the final message"
+              },
+              {
+                "label": "D",
+                "text": "It prevents backtracking into the colour facts"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide labels the parts of the program: `color(C)` is the generator, `writeln(C)` the action, `fail` the controller, and the bare clause is the stopper, reached only after `fail` fails all possibilities. It is what lets the predicate succeed and the query answer `true.`",
+            "difficulty": "Medium",
+            "topic": "Fail-driven loop",
+            "source": "\"Controlling the Search for Solutions ( FAIL ) - Example\" slide"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "Which choice points does a cut remove?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The goals to its right in the same clause body"
+              },
+              {
+                "label": "B",
+                "text": "The remaining clauses of the predicate and the choice points of the goals to its left"
+              },
+              {
+                "label": "C",
+                "text": "Every clause of every predicate in the program"
+              },
+              {
+                "label": "D",
+                "text": "Only the clauses that have already failed"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The cut prevents Prolog from trying other clauses or re-satisfying goals to the left of the cut. The goals to its right are untouched and can still be redone, which is what distinguishes the cut from a plain failure.",
+            "difficulty": "Medium",
+            "topic": "Cut",
+            "source": "\"Controlling the Search for Solutions ( CUT )\" slides"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Why is the cut in `max(X, Y, X) :- X >= Y, !.` classified as a green cut?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because it changes the set of solutions the predicate returns"
+              },
+              {
+                "label": "B",
+                "text": "Because it removes a branch that can only fail, leaving the solutions unchanged"
+              },
+              {
+                "label": "C",
+                "text": "Because it appears in the first clause of the predicate"
+              },
+              {
+                "label": "D",
+                "text": "Because it replaces the second clause entirely"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide's comment reads \"With Green Cut: Efficient and Correct\": if `X >= Y` succeeds, the cut commits and prevents checking `X \u003c Y`, because logically `X \u003c Y` is already false. A green cut removes wasted search without changing the set of solutions, which is the definition the lecture gives for that category.",
+            "difficulty": "Hard",
+            "topic": "Green cut",
+            "source": "\"Green Cut\" slide"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "What distinguishes an external goal from an internal goal?",
+            "options": [
+              {
+                "label": "A",
+                "text": "An external goal is written in the clauses section; an internal goal is written in the goal section"
+              },
+              {
+                "label": "B",
+                "text": "An external goal is called from outside the program with one or more instantiated variables to find values for; an internal goal is called from within a clause with all arguments already instantiated, to verify them"
+              },
+              {
+                "label": "C",
+                "text": "An external goal always fails; an internal goal always succeeds"
+              },
+              {
+                "label": "D",
+                "text": "An external goal uses `fail`; an internal goal uses the cut"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture defines an external goal as one called from outside the program, where one or more arguments are instantiated variables, so the goal is asked to find values. An internal goal is called from within a clause, from the goal section, where all arguments are already instantiated, so it is asked to verify or test those values.",
+            "difficulty": "Medium",
+            "topic": "Internal and external goals",
+            "source": "\"Internal Goal vs. External Goal\" slide"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "What does `\\+ G` mean in Prolog?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Classical negation: G is false in the logical model"
+              },
+              {
+                "label": "B",
+                "text": "Negation as failure: `\\+ G` succeeds if G fails and fails if G succeeds"
+              },
+              {
+                "label": "C",
+                "text": "That G must be proved twice"
+              },
+              {
+                "label": "D",
+                "text": "That G is a built-in predicate"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture states that `not` (or `\\+`) is not logical negation in the classical sense but negation as failure: `not(G)` succeeds if G fails, and fails if G succeeds.",
+            "difficulty": "Easy",
+            "topic": "Not-predicate",
+            "source": "\"Not- Predicate\" slides"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "Why can `\\+ dog(X)` not be used with `X` unbound?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because `dog/1` is not a declared predicate"
+              },
+              {
+                "label": "B",
+                "text": "Because `dog(X)` succeeds for some binding, so the negation fails, and a negation can never bind a variable"
+              },
+              {
+                "label": "C",
+                "text": "Because `\\+` only works with numbers"
+              },
+              {
+                "label": "D",
+                "text": "Because `\\+` needs a cut after it"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide's answer is that you cannot use `\\+` with unbound variables expecting them to be bound by negation. Prolog tries `dog(X)`, which succeeds with `X = spike`, so `\\+ dog(X)` fails and the binding is discarded. The hint is to instantiate the variable first, or to collect the candidates with `findall` and then test membership.",
+            "difficulty": "Hard",
+            "topic": "Not-predicate",
+            "source": "\"Not- Predicate\" slides"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "Unification in Prolog is the same operation as assignment in an imperative language.",
+            "answer": false,
+            "correction": "Unification is structural matching, not assignment. It matches two terms and assigns values to variables to make them identical, and the lecture says explicitly that it is more powerful than simple assignment or equality checking.",
+            "explanation": "Assignment copies a value into a variable that has no structure to match against. Unification compares the shape of two terms and works in both directions.",
+            "difficulty": "Easy",
+            "topic": "Unification",
+            "source": "\"Unification and Backtracking\" slide"
+          },
+          {
+            "id": "TF-002",
+            "statement": "When fulfilling a goal, Prolog searches the clauses section from the top.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture's slide states that Prolog will search from the top of the CLAUSES section, which is why clause order is part of how a program behaves.",
+            "difficulty": "Easy",
+            "topic": "Backtracking",
+            "source": "\"Unification and Backtracking\" slide"
+          },
+          {
+            "id": "TF-003",
+            "statement": "A cut can be undone by backtracking into the goals that appear to its left in the same clause body.",
+            "answer": false,
+            "correction": "The cut prevents re-satisfying the goals to its left. Once the cut is reached, those choice points are discarded, and the remaining clauses of the predicate are discarded with them.",
+            "explanation": "That is the whole purpose of the cut: it prunes the branches of the search tree so that no alternative path to the left is ever tried. Only the goals to its right can still be redone.",
+            "difficulty": "Medium",
+            "topic": "Cut",
+            "source": "\"Controlling the Search for Solutions ( CUT )\" slides"
+          },
+          {
+            "id": "TF-004",
+            "statement": "`fail/0` is used to force backtracking so that a predicate can generate all possible solutions.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture says the most common use of `fail` is to force a predicate to generate all possible solutions and perform a side effect for each one, the pattern it calls the fail-driven loop or generate-and-test.",
+            "difficulty": "Easy",
+            "topic": "fail",
+            "source": "\"Controlling the Search for Solutions ( FAIL )\" slide"
+          },
+          {
+            "id": "TF-005",
+            "statement": "In the program with `Print(X, Y) :- num(X), letter(Y), write(X, \"   \", Y, \"\\n\").` and an internal goal `Print(X, Y)`, the output shows all four combinations.",
+            "answer": false,
+            "correction": "The internal goal gives one solution, the single line `10   a`. The four combinations appear only once `fail` is added after the `write`, or when the goal is external and Prolog reports all possible solutions with their bindings.",
+            "explanation": "The internal goal runs the clause once and reports the first solution it finds. The slide's note adds that Prolog will not display the results of the variables unless explicitly instructed, which is why the output is the printed line and not a set of bindings.",
+            "difficulty": "Medium",
+            "topic": "Internal and external goals",
+            "source": "\"Internal Goal\" and \"Internal Goal with fail\" slides"
+          },
+          {
+            "id": "TF-006",
+            "statement": "The answer `true.` to `\\+ cat(jerry)` proves that jerry is not a cat.",
+            "answer": false,
+            "correction": "It proves only that `cat(jerry)` cannot be satisfied from the clauses present. The slide's own comment says we do not know jerry isn't a cat, but `cat(jerry)` fails.",
+            "explanation": "This is negation as failure, not classical negation. The system reports that the goal could not be proved, which under the closed-world assumption is treated as false, but that is weaker than a proof of the negative.",
+            "difficulty": "Hard",
+            "topic": "Not-predicate",
+            "source": "\"Not- Predicate\" slides"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain unification and state the three unification rules with an example of each.",
+            "modelAnswer": "Unification is the process by which Prolog matches two terms, facts, rules or queries, and assigns values to variables to make them identical. It is structural matching, so it is more powerful than assignment or equality checking, and the lecture calls it the matching engine of the language. The three rules cover the three kinds of term. Atom and number unification: two identical atoms or numbers unify if and only if they are exactly the same, so `pam` unifies with `pam` and fails with `bob`. Variable unification: a variable unifies with anything, so `X` unifies with `pam` and becomes bound to it, and `X` unifies with `Y` with the two linked or mutually bound. Structure unification: two structures unify if they have the same predicate name, the same arity, and all corresponding arguments recursively unify, as when `parent(X, bob)` unifies with `parent(Y, bob)` giving `X = Y`.",
+            "keyPoints": [
+              "Unification makes two terms identical by binding variables; it is structural, not assignment or equality.",
+              "Atoms and numbers unify only if identical.",
+              "A variable unifies with anything, including another unbound variable.",
+              "Structures need the same functor, the same arity, and recursively unifying arguments.",
+              "The third rule is recursive, so the three rules together cover every term."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Trace the query `parent(tom, Child)` against the facts `parent(pam, bob).` and `parent(tom, bob).`, and say where backtracking happens and why.",
+            "modelAnswer": "Prolog goes to the `parent/2` clauses from the top. Against `parent(pam, bob)` the predicate names unify, since both are `parent` with arity two, but the first arguments `tom` and `pam` are different atoms, so unification fails. That failure forces backtracking to the next available clause. Against `parent(tom, bob)` the names unify, `tom` unifies with `tom` under the atom rule, and `Child`, a variable, unifies with `bob` under the variable rule, binding `Child` to `bob`. The final answer is `Child = bob`. The backtracking happened once, after a constant failed against a constant, and not because of the variable.",
+            "keyPoints": [
+              "Prolog matches predicate name and arity first, then the arguments in order.",
+              "`tom` against `pam` fails under atom unification.",
+              "Backtracking moves to the next clause for the same goal.",
+              "The second clause binds `Child = bob`.",
+              "The answer is a binding because the query contained a variable."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Describe the fail-driven loop, using `print_all_colors`, and explain why the stopper clause is necessary.",
+            "modelAnswer": "`fail/0` is a goal that always fails, and when Prolog reaches it, it stops satisfying the current clause and backtracks to the previous choice point. That is used to visit every solution: `print_all_colors :- color(C), writeln(C), fail.` has a generator, `color(C)`, that finds the first solution, an action, `writeln(C)`, that prints it, and a controller, `fail`, that immediately fails and sends control back for the next one. The lecture labels these three roles and calls the pattern the fail-driven loop or generate-and-test. Because the clause always ends in failure, it can never succeed on its own, so a bodyless clause `print_all_colors.` follows it as the stopper: it is reached only after `fail` has exhausted every colour, and it is what lets the query answer `true.` Without it the predicate would have no successful clause at all.",
+            "keyPoints": [
+              "`fail` always fails and forces backtracking to the previous choice point.",
+              "Generator, action, controller: `color(C)`, `writeln(C)`, `fail`.",
+              "No explicit recursion; the engine's backtracking does the enumeration.",
+              "The clause never succeeds, so a stopper clause is required.",
+              "The stopper is reached only after all solutions are exhausted, and gives `true.`"
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What does the cut do, and how do a green cut and a red cut differ? Use the lecture's `max/3` example.",
+            "modelAnswer": "The cut, `!`, is a control flow predicate that influences the search for solutions by pruning branches of the search tree and preventing backtracking. It stops Prolog from trying other clauses of the predicate, or re-satisfying the goals to its left, when you are already certain that no alternative path will lead to a new correct solution. The lecture classifies cuts by their effect on the declarative meaning of the program. A green cut is used when certain possibilities will never give meaningful solutions, so looking for alternatives is a waste of time; the solutions are unchanged. A red cut is one the logic of the program demands, to prevent consideration of alternate sub-goals, and it does change the set of solutions or the declarative meaning. In `max(X, Y, X) :- X >= Y, !.` with `max(X, Y, Y) :- X \u003c Y.`, once `X >= Y` has succeeded the test `X \u003c Y` is already logically false, so the cut only removes a branch that could never produce a new answer. That makes it green: the slide calls it efficient and correct.",
+            "keyPoints": [
+              "The cut prunes the search tree and prevents backtracking.",
+              "It discards the remaining clauses and the choice points to its left, not the goals to its right.",
+              "Classification is by effect on the declarative meaning.",
+              "Green cut: no change to the solutions, only less wasted search.",
+              "Red cut: the logic depends on it, and the set of solutions changes.",
+              "`max/3`: the cut after `X >= Y` makes the second clause's test unnecessary."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Using the `num`, `Letter` and `Print` program, explain the difference between an internal goal and an external goal, with the output each produces.",
+            "modelAnswer": "An external goal is called from outside the program, or from another predicate, with one or more arguments that are instantiated variables, and it is asked to find values for those variables. An internal goal is called from within a clause, from the goal section, where all arguments are already instantiated to specific values, and it is asked to verify or test those values. In the program, `num(10).`, `num(20).`, `Letter('a').` and `Letter('b').` give four combinations, and `Print(X, Y) :- num(X), letter(Y), write(X, \"   \", Y, \"\\n\").` prints them. With the internal goal `Print(X, Y)` in the goal section the program runs once and prints a single line, `10   a`, which the slide labels one solution; the slide notes that Prolog will not display the results of the variables unless explicitly instructed. Adding `fail` after the `write` makes it print all four lines, `10 a`, `10 b`, `20 a`, `20 b`, because the failure forces backtracking. Written as an external goal, `print(X, Y)`, the same program gives all possible solutions and reports the bindings, `X = 10, Y = a` and so on for the four combinations.",
+            "keyPoints": [
+              "External: unbound arguments, asked to find values, reports bindings.",
+              "Internal: all arguments instantiated, asked to verify or test.",
+              "Internal goal in the goal section: one solution, `10   a`, printed by `write`.",
+              "Adding `fail` gives all four lines.",
+              "External goal: all possible solutions with the bindings shown."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          },
+          {
+            "id": "ORAL-006",
+            "question": "What is the not-predicate, and why can it not be used with unbound variables? Give the lecture's remedy.",
+            "modelAnswer": "The not-predicate, written `not` or `\\+`, is not logical negation in the classical sense but negation as failure: `not(G)` succeeds if `G` fails, and fails if `G` succeeds. Prolog tests it by attempting `G`. With `cat(tom)` in the knowledge base, `?- cat(tom).` answers `true.` and `?- \\+ cat(tom).` answers `false.`; `?- cat(jerry).` answers `false.` and `?- \\+ cat(jerry).` answers `true.`, which shows only that `cat(jerry)` could not be proved, not that jerry is not a cat. The restriction appears with an unbound variable: `?- dog(X).` gives `X = spike.`, but `?- \\+ dog(X).` cannot be executed, because `dog(X)` succeeds for a binding, so the negation fails, and a negation can never bind a variable for you. The lecture's rule is to instantiate the variable first, as in `?- \\+ dog(tom).` which answers `true.`, or to collect the candidates first with `findall`, as in `?- findall(X, dog(X), Dogs), \\+ member(spike, Dogs).` which answers `false.` because spike is the only dog.",
+            "keyPoints": [
+              "`\\+` is negation as failure, not classical negation.",
+              "It succeeds when the goal fails and fails when the goal succeeds.",
+              "`\\+ cat(jerry)` answers `true.` because the goal cannot be proved, not because jerry is known not to be a cat.",
+              "With an unbound variable the goal succeeds, so the negation fails and no binding is produced.",
+              "Instantiate first, or collect with `findall` and test membership."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          }
+        ]
+      },
+      "lecture-10": {
+        "lectureId": "lecture-10",
+        "index": 9,
+        "title": "Recursion, Tail Recursion and List Processing",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-10.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 6,
+          "total": 22
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which key characteristic of a recursive predicate requires the arguments to progress toward the base case?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Self-reference"
+              },
+              {
+                "label": "B",
+                "text": "Problem reduction"
+              },
+              {
+                "label": "C",
+                "text": "Termination guarantee"
+              },
+              {
+                "label": "D",
+                "text": "Result composition"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The lecture lists four characteristics: self-reference, problem reduction, termination guarantee and result composition. Termination guarantee is the one stated as \"arguments must progress toward base case\", which is what stops the recursion.",
+            "difficulty": "Easy",
+            "topic": "Recursion",
+            "source": "\"Recursion\" slide"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "What is the role of the base case in a recursive predicate?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It calls the same predicate with modified arguments"
+              },
+              {
+                "label": "B",
+                "text": "It is the simplest case, solved directly, and it prevents infinite recursion"
+              },
+              {
+                "label": "C",
+                "text": "It holds the accumulator's initial value"
+              },
+              {
+                "label": "D",
+                "text": "It combines the results of the recursive calls"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The base case is the simplest case that can be solved directly, it prevents infinite recursion, and it usually involves the smallest or simplest input. Option A describes the recursive case, and option D describes result composition.",
+            "difficulty": "Easy",
+            "topic": "Recursion",
+            "source": "\"Recursion in Prolog\" slide"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "In the ordinary recursive factorial, what is pending while the call `factorial(2, F1)` waits for `factorial(1, F2)`?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Nothing, the call is the last operation"
+              },
+              {
+                "label": "B",
+                "text": "`F1 is 2 * F2`"
+              },
+              {
+                "label": "C",
+                "text": "`F3 = 1`"
+              },
+              {
+                "label": "D",
+                "text": "`F is 3 * F1`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture's stack table pairs each frame with its pending operation: `factorial(3, F)` leaves `F is 3 * F1` pending, `factorial(2, F1)` leaves `F1 is 2 * F2` pending, and `factorial(1, F2)` leaves `F2 is 1 * F3` pending.",
+            "difficulty": "Medium",
+            "topic": "Call stack",
+            "source": "\"Recursion- Stack Over-Flow Problem\" slide"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Why does ordinary recursion risk a stack overflow?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because Prolog cannot multiply large numbers"
+              },
+              {
+                "label": "B",
+                "text": "Because each level stays on the stack while it waits for the level below, so the stack grows with the depth of the recursion"
+              },
+              {
+                "label": "C",
+                "text": "Because the base case is always tried last"
+              },
+              {
+                "label": "D",
+                "text": "Because backtracking re-runs every clause"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Each frame has an unfinished operation and cannot be discarded until the call below returns, so memory grows with depth. The slide's conclusion is that recursion eats memory, and the solution is tail recursion optimization.",
+            "difficulty": "Medium",
+            "topic": "Call stack",
+            "source": "\"Recursion- Stack Over-Flow Problem\" slide"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "When is a predicate tail recursive?",
+            "options": [
+              {
+                "label": "A",
+                "text": "When the recursive call is the first goal in the clause"
+              },
+              {
+                "label": "B",
+                "text": "When the recursive call is the last operation in the predicate"
+              },
+              {
+                "label": "C",
+                "text": "When the predicate has no base case"
+              },
+              {
+                "label": "D",
+                "text": "When the predicate returns a list"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Tail recursion occurs when the recursive call is the last operation in the predicate, which lets Prolog optimize it to constant stack space. The lecture's key differences add that no computation happens after the call and there are no backtracking points in the clause.",
+            "difficulty": "Easy",
+            "topic": "Tail recursion",
+            "source": "\"Tail Recursion\" slide"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "What is the job of the interface predicate `factorial(N, Result) :- factorial(N, 1, Result).`?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It performs the multiplications"
+              },
+              {
+                "label": "B",
+                "text": "It hides the accumulator argument by calling the tail-recursive helper with its initial value"
+              },
+              {
+                "label": "C",
+                "text": "It is the base case of the recursion"
+              },
+              {
+                "label": "D",
+                "text": "It counts the depth of the recursion"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The interface predicate is what the user calls; it supplies the initial accumulator value, here 1, which is the identity for multiplication, and calls the helper that carries the extra argument. This is one of the lecture's key points for writing tail recursion.",
+            "difficulty": "Medium",
+            "topic": "Tail recursion",
+            "source": "\"Tail Recursion-Example\" slide"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "What does the list pattern `[X|Y]` bind when unified with `[1,2,3]`?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`X=1`, `Y=2`"
+              },
+              {
+                "label": "B",
+                "text": "`X=1`, `Y=[2,3]`"
+              },
+              {
+                "label": "C",
+                "text": "`X=[1]`, `Y=[2,3]`"
+              },
+              {
+                "label": "D",
+                "text": "`X=1`, `Y=3`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The bar separates the head from the tail, and the tail is always a list. The lecture's binding table gives `[1,2,3]` against `[X|Y]` as `X=1`, `Y=[2,3]`.",
+            "difficulty": "Easy",
+            "topic": "Lists",
+            "source": "\"List Processing\" slides"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "In the lecture's exercise, what is the output of `copy([1,2,3,4], X)` when the clause `copy([],[])` is commented out?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`X=[1,2,3,4]`"
+              },
+              {
+                "label": "B",
+                "text": "`X=[1,1,2,2,3,3,4,4]`"
+              },
+              {
+                "label": "C",
+                "text": "No Solution"
+              },
+              {
+                "label": "D",
+                "text": "`X=[]`"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Without the base case the recursion has no clause for the empty list, so every branch ends at `copy([],_)` and fails, and the query has no solution. With the base case restored the same program gives `X=[1,1,2,2,3,3,4,4]`, because its destination pattern is `[H,H|T2]`.",
+            "difficulty": "Medium",
+            "topic": "Recursion",
+            "source": "\"Analyze the Program and Determine Its Output\" slide"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "What does `findall(Age, person(_, Age), L)` return for the clauses `Person(\"ali\",20).`, `Person(\"omar\",28).` and `Person(\"ali\",25).`?",
+            "options": [
+              {
+                "label": "A",
+                "text": "`L=20`"
+              },
+              {
+                "label": "B",
+                "text": "`L=[20,28,25]`"
+              },
+              {
+                "label": "C",
+                "text": "`L=[20,25]`"
+              },
+              {
+                "label": "D",
+                "text": "`L=[\\\"ali\\\",\\\"omar\\\",\\\"ali\\\"]`"
+              }
+            ],
+            "answer": "B",
+            "explanation": "`findall` collects all solutions of the goal into a single list, in search order, keeping duplicates. The first argument is the variable collected, the second the predicate, the third the resulting list, so the ages come back as `[20,28,25]`.",
+            "difficulty": "Easy",
+            "topic": "findall",
+            "source": "\"Collect List Elements at Once\" slides"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "In the membership predicate `member(Element, [Element|_]).` and `member(Element, [_|Tail]) :- member(Element, Tail).`, why is the first clause not the empty list?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because the element can be found at any depth, so the search stops when the head matches"
+              },
+              {
+                "label": "B",
+                "text": "Because the empty list cannot be matched in Prolog"
+              },
+              {
+                "label": "C",
+                "text": "Because the tail of a list is not a list"
+              },
+              {
+                "label": "D",
+                "text": "Because the element must be a list"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Membership stops as soon as the head equals the element being sought, so the terminating clause is the head match rather than the empty list. The execution tree shows exactly this: clause 1 fails on `apple`, clause 2 recurses, and clause 1 succeeds on the next level.",
+            "difficulty": "Hard",
+            "topic": "Lists",
+            "source": "\"List Element Membership\" slides"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "Prolog provides a loop construct for repetition, so recursion is optional.",
+            "answer": false,
+            "correction": "Prolog has no loop construct. Repetition comes from backtracking, controlled by fail and cut, or from recursion, which is either non-tail or tail.",
+            "explanation": "The lecture's repetition diagram splits repetition into those two branches only, and recursion is the technique used to walk structures of unknown length such as lists.",
+            "difficulty": "Easy",
+            "topic": "Recursion",
+            "source": "\"Recursion-Repetition\" slide"
+          },
+          {
+            "id": "TF-002",
+            "statement": "In a tail-recursive predicate, no computation happens after the recursive call.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture lists it as one of the key differences of tail recursion: the recursive call is the last operation, no computation happens after it, and there are no backtracking points in the clause, which is what allows constant stack space.",
+            "difficulty": "Easy",
+            "topic": "Tail recursion",
+            "source": "\"Tail Recursion\" slide"
+          },
+          {
+            "id": "TF-003",
+            "statement": "The tail of a list is always a list.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture states it directly when defining the two parts of a list. Its table confirms it: the tail of `['a','b','c']` is `['b','c']`, and the tail of `['a']` is `[]`.",
+            "difficulty": "Easy",
+            "topic": "Lists",
+            "source": "\"List Processing\" slide"
+          },
+          {
+            "id": "TF-004",
+            "statement": "`findall` returns only the first solution of the goal it is given.",
+            "answer": false,
+            "correction": "`findall` collects all of the solutions of the goal into a single list, gathering them through backtracking.",
+            "explanation": "Its third argument is the list of values collected through backtracking, which is why `findall(Age, person(_, Age), L)` returns all three ages rather than the first one.",
+            "difficulty": "Easy",
+            "topic": "findall",
+            "source": "\"Collect List Elements at Once\" slides"
+          },
+          {
+            "id": "TF-005",
+            "statement": "In the tail-recursive factorial, the base case `factorial(0, Acc, Acc).` returns the accumulated result.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The same variable appears in both argument positions, so the clause succeeds only when the two are already identical, and it hands the accumulator back as the result. Nothing is computed on the return path, which is why all three returns in the slide's trace print `Result = 6`.",
+            "difficulty": "Medium",
+            "topic": "Tail recursion",
+            "source": "\"Tail Recursion-Example\" and \"Tail Recursion-Stack Growth Visualization\" slides"
+          },
+          {
+            "id": "TF-006",
+            "statement": "A semicolon in a Prolog clause body means OR, and the lecture's advice is to name the disjunction as a separate rule and call it from the ANDing rule.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The lecture says that to combine ANDing and ORing sub-goals you should create a separate rule for the ORing sub-goal and include that rule within the ANDing rule, as in `or_goal :- subgoal(1); subgoal(2).` and `parent_goal :- subgoal(3), subgoal(4), or_goal.`",
+            "difficulty": "Medium",
+            "topic": "AND and OR sub-goals",
+            "source": "\"Combining AND , OR Sub-Goals\" slide"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Define a recursive predicate, give its four key characteristics, and explain why Prolog needs recursion.",
+            "modelAnswer": "A predicate P is recursive if its definition contains a goal that invokes P itself, either directly or through intermediate predicates, with modified arguments that eventually satisfy the base case conditions. Its four key characteristics are self-reference, that the predicate calls itself; problem reduction, that each call works on a smaller problem through the recursive case; termination guarantee, that the arguments must progress toward the base case; and result composition, that it combines the results from the recursive calls. Prolog needs recursion because it has no loop construct: repetition comes only from backtracking, controlled by fail and cut, or from recursion, and recursion is what lets a predicate walk a structure whose length is not known in advance, such as a list.",
+            "keyPoints": [
+              "Recursive: a goal in the definition invokes the predicate itself, directly or through intermediate predicates, with modified arguments.",
+              "Self-reference, problem reduction, termination guarantee, result composition.",
+              "No loops in Prolog; repetition is backtracking or recursion.",
+              "Recursion breaks a problem into smaller sub-problems.",
+              "The argument modification is what makes the base case reachable."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain the two essential components of a recursive predicate and what the lecture's copy program shows when one is missing.",
+            "modelAnswer": "Every recursive predicate has a base case and a recursive case. The base case, or termination condition, is the simplest case that can be solved directly; it prevents infinite recursion and usually involves the smallest or simplest input. The recursive case, or inductive step, breaks the problem into smaller sub-problems, calls the same predicate with modified arguments, and progresses toward the base case. In the lecture's exercise, the copy program with the base case `copy([],[])` commented out answers No Solution for `copy([1,2,3,4], X)`, because the recursion eventually reaches `copy([],_)` and there is no clause that succeeds there. With the base case restored the same program answers `X=[1,1,2,2,3,3,4,4]`, its destination pattern `[H,H|T2]` placing each element twice.",
+            "keyPoints": [
+              "Base case: simplest case, solved directly, prevents infinite recursion.",
+              "Recursive case: smaller sub-problem, same predicate, modified arguments, toward the base case.",
+              "Missing base case: every branch fails, so No Solution.",
+              "Restored base case: `X=[1,1,2,2,3,3,4,4]` with the doubling destination pattern.",
+              "The two clauses together define the predicate; neither works alone."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Trace `factorial(3, Result)` with the ordinary recursive program, and explain the stack overflow problem it shows.",
+            "modelAnswer": "The base case is `factorial(0, 1).` and the recursive case is `factorial(N, Result) :- N > 0, N1 is N - 1, factorial(N1, PartialResult), Result is N * PartialResult.` For the goal `factorial(3, Result)`, the frame `factorial(3, F)` leaves `F is 3 * F1` pending and calls `factorial(2, F1)`, which leaves `F1 is 2 * F2` pending and calls `factorial(1, F2)`, which leaves `F2 is 1 * F3` pending and calls `factorial(0, F3)`. That matches the base case `factorial(0, 1)`, so `F3 = 1`. The pending operations then run in reverse: `F2 = 1 * 1 = 1`, `F1 = 2 * 1 = 2`, `F = 3 * 2 = 6`. Each level has to be remembered while it waits for the level below it, so the stack grows with the depth of the recursion. The lecture's conclusion is that recursion's big drawback is that it eats memory, and the solution is tail recursion optimization.",
+            "keyPoints": [
+              "Four frames deep before the base case is reached.",
+              "Each frame holds an unfinished multiplication.",
+              "Unwinding computes `1`, `2`, `6` in that order.",
+              "Stack depth grows with the recursion, not with the amount of work.",
+              "Drawback: eats memory; solution: tail recursion optimization."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Write the tail-recursive factorial with its interface predicate, trace it, and state the benefits of tail recursion optimization.",
+            "modelAnswer": "The interface predicate is `factorial(N, Result) :- factorial(N, 1, Result).` and the helper has the base case `factorial(0, Acc, Acc).` and the recursive case `factorial(N, Acc, Result) :- N > 0, NewAcc is N * Acc, N1 is N - 1, factorial(N1, NewAcc, Result).` The goal `factorial(3, Result)` runs `factorial(3,1,Result)` with `Acc = 1`, then `factorial(2,3,Result)` with `Acc = 3`, then `factorial(1,6,Result)` with `Acc = 6`, then `factorial(0,6,Result)`, which matches `factorial(0,6,6)` and binds `Result = 6`. All three returns print `Result = 6` because nothing is left to compute on the way back. Tail recursion occurs when the recursive call is the last operation, so Prolog can optimize it to constant stack space. The benefits the lecture lists are memory efficiency through constant stack space, performance because Prolog can optimize tail calls, and prevention of stack overflow, which is essential for large inputs. The key points are to identify tail position, use accumulators to build results incrementally, provide interface predicates, and test with large inputs.",
+            "keyPoints": [
+              "Interface supplies the initial accumulator 1.",
+              "Accumulator goes 1, 3, 6 down the recursion; the base case returns it.",
+              "Recursive call is the last operation, so nothing is pending.",
+              "Benefits: memory efficiency, performance, no stack overflow.",
+              "Key points: tail position, accumulators, interfaces, test with large inputs."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Explain how a list is represented and processed in Prolog, using the membership predicate and its execution tree.",
+            "modelAnswer": "A list is an object that contains an arbitrary number of other objects; unlike an array it needs no size declared before use, and it is declared in the domains section as `list_name = data_type *`, for example `list = integer*`. A list has a head, the first element, and a tail, all the subsequent elements, and the tail is always a list. The two are separated with the vertical bar, so `[1,2,3]` against `[X|Y]` binds `X=1` and `Y=[2,3]`. To process a list, you iterate through its elements until you reach the empty list, which has no head and no tail and is therefore the base case. Membership is the smallest example: the base case `member(Element, [Element|_]).` succeeds when the head matches, and the recursive case `member(Element, [_|Tail]) :- member(Element, Tail).` moves on to the tail. For `member(banana, [apple, banana, cherry])` the execution tree shows clause 1 failing because banana is not apple, clause 2 recursing on `[banana, cherry]`, and clause 1 succeeding there, with no need to try clause 2.",
+            "keyPoints": [
+              "List: arbitrary number of objects, no size declared, declared as `data_type *`.",
+              "Head is the first element; tail is all the rest and is always a list.",
+              "`[Head|Tail]` unifies with any non-empty list; `[]` has neither and is the base case.",
+              "Membership terminates on a head match, not on the empty list.",
+              "The execution tree shows clause order as search order and failure as the move to the next clause."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          },
+          {
+            "id": "ORAL-006",
+            "question": "What is findall, and how do you combine AND and OR sub-goals? Illustrate with the diagnosis program.",
+            "modelAnswer": "`findall` is a built-in predicate that takes a goal as one of its arguments and collects all of the solutions to that goal into a single list. It takes three arguments: the variable to be collected, the predicate from which values are collected, and the list of values collected through backtracking. With `Person(\"ali\",20).`, `Person(\"omar\",28).` and `Person(\"ali\",25).`, the goal `findall(Age, person(_, Age), L)` gives `L=[20,28,25]`. For AND and OR, the comma is AND and the semicolon is OR, and the lecture's advice is to create a separate rule for the ORing sub-goal and include that rule within the ANDing rule, as in `or_goal :- subgoal(1); subgoal(2).` and `parent_goal :- subgoal(3), subgoal(4), or_goal.` The medical diagnosis program uses the same structure: `diagnose(Patient, flu)` needs `has_fever` and `has_cough` and then either `has_headache` or `has_body_aches`, written inline in parentheses, and the cold rule needs `has_cough` and `has_runny_nose` and `\\\\+ has_fever`, which is the AND NOT combination.",
+            "keyPoints": [
+              "`findall(Var, Goal, List)` collects all solutions into one list, in search order, keeping duplicates.",
+              "Comma is AND, semicolon is OR.",
+              "Name the ORing sub-goal as its own rule, then include it in the ANDing rule.",
+              "Parenthesised disjunctions appear inline in the diagnosis rules.",
+              "`\\\\+` supplies the AND NOT in the cold rule."
+            ],
+            "difficulty": "",
+            "topic": "",
+            "source": ""
+          }
+        ]
+      },
+      "lecture-11": {
+        "lectureId": "lecture-11",
+        "index": 10,
+        "title": "Prolog Databases, String Handling and File I/O",
+        "demo": false,
+        "source": "questions/logic-programming/lecture-11.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 6,
+          "total": 22
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "What does a Prolog database use to represent data and relationships, instead of tables with rows and columns?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Facts and rules"
+              },
+              {
+                "label": "B",
+                "text": "Views and indexes"
+              },
+              {
+                "label": "C",
+                "text": "Records and fields"
+              },
+              {
+                "label": "D",
+                "text": "Classes and objects"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The lecture states that Prolog databases differ significantly from traditional relational databases such as SQL: instead of tables with rows and columns, Prolog uses facts and rules to represent data and relationships.",
+            "difficulty": "Easy",
+            "topic": "Prolog database approach",
+            "source": "\"Prolog database\" slide"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which three things does the lecture say the Prolog database approach is particularly powerful for?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Indexing, joining and sorting"
+              },
+              {
+                "label": "B",
+                "text": "Knowledge representation, logical inference and pattern matching"
+              },
+              {
+                "label": "C",
+                "text": "Compilation, optimization and execution"
+              },
+              {
+                "label": "D",
+                "text": "Transactions, rollback and recovery"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide names knowledge representation (expressing complex relationships), logical inference (deriving new information from existing facts) and pattern matching (finding connections through unification).",
+            "difficulty": "Easy",
+            "topic": "Prolog database approach",
+            "source": "\"Prolog database\" slide"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Given `person(john, 25, programmer).` and `person(sara, 30, doctor).`, what does the query `?- person(Name, Age, doctor).` return?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Name = john, Age = 25"
+              },
+              {
+                "label": "B",
+                "text": "Name = sara, Age = 30"
+              },
+              {
+                "label": "C",
+                "text": "All four arguments, one per line"
+              },
+              {
+                "label": "D",
+                "text": "No solution, because the third argument is bound"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The third argument is fixed to doctor, so only the sara fact matches and the two free variables come back bound: Name = sara, Age = 30.",
+            "difficulty": "Medium",
+            "topic": "Queries",
+            "source": "\"Queries\" slide"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "What is the difference between `asserta` and `assertz`?",
+            "options": [
+              {
+                "label": "A",
+                "text": "asserta adds a rule, assertz adds a fact"
+              },
+              {
+                "label": "B",
+                "text": "asserta adds the fact before the existing facts, assertz adds it after them"
+              },
+              {
+                "label": "C",
+                "text": "asserta works only in the default database, assertz only in a named one"
+              },
+              {
+                "label": "D",
+                "text": "asserta removes a fact, assertz adds one"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Both assert a new fact at runtime; asserta places it before the existing facts for that predicate and assertz places it after them. Both also accept a database name.",
+            "difficulty": "Easy",
+            "topic": "Dynamic nature of the database",
+            "source": "\"Key features of Prolog database approach\" slide"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "Which pair of calls removes every `person/3` fact from the teachers database, versus a single matching fact?",
+            "options": [
+              {
+                "label": "A",
+                "text": "retractall(person(_,_,_), teachers) removes all; retract(person(X,Y,Z), teachers) removes one"
+              },
+              {
+                "label": "B",
+                "text": "retract(person(_,_,_), teachers) removes all; retractall(person(X,Y,Z), teachers) removes one"
+              },
+              {
+                "label": "C",
+                "text": "assertz(person(_,_,_), teachers) removes all; retract removes one"
+              },
+              {
+                "label": "D",
+                "text": "Both remove exactly one fact per call"
+              }
+            ],
+            "answer": "A",
+            "explanation": "retractall removes several facts at runtime, which is why its examples use the anonymous variable; retract removes a fact at runtime, matching one solution at a time.",
+            "difficulty": "Medium",
+            "topic": "Dynamic nature of the database",
+            "source": "\"Key features of Prolog database approach\" slide"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "According to the lecture, what does each of `save` and `consult` do?",
+            "options": [
+              {
+                "label": "A",
+                "text": "save loads from files, consult writes to files"
+              },
+              {
+                "label": "B",
+                "text": "save writes to files, consult loads from files"
+              },
+              {
+                "label": "C",
+                "text": "Both load from files"
+              },
+              {
+                "label": "D",
+                "text": "save compiles the program, consult runs it"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide's persistent storage bullets are \"Use consult to load from files\" and \"Use save to write to files\", with save(file_name, database_name) and consult(file_name, database_name) as the two-argument forms.",
+            "difficulty": "Easy",
+            "topic": "Persistent storage",
+            "source": "\"Key features of Prolog database approach\" slide"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "`frontstr(2, \"Logic\", X, Y)` has flow (i,i,o,o). What are X and Y?",
+            "options": [
+              {
+                "label": "A",
+                "text": "X = \"Lo\", Y = \"gic\""
+              },
+              {
+                "label": "B",
+                "text": "X = \"lo\", Y = \"gic\""
+              },
+              {
+                "label": "C",
+                "text": "X = \"Logic\", Y = \"\""
+              },
+              {
+                "label": "D",
+                "text": "X = \"gic\", Y = \"lo\""
+              }
+            ],
+            "answer": "B",
+            "explanation": "The lecture's example prints X = \"lo\" and Y = \"gic\": the separator location 2 splits off the first two characters as the first substring and the remainder as the second.",
+            "difficulty": "Medium",
+            "topic": "String handling predicates",
+            "source": "\"String handling predicates\" slide"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "How many possible flows does `frontoken(string, string, string)` have?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Two"
+              },
+              {
+                "label": "B",
+                "text": "Three"
+              },
+              {
+                "label": "C",
+                "text": "Four"
+              },
+              {
+                "label": "D",
+                "text": "Five"
+              }
+            ],
+            "answer": "D",
+            "explanation": "The slide lists five flows: (i,o,o), (i,i,o), (i,o,i), (i,i,i) and (o,i,i). concat has four and Upper_lower three.",
+            "difficulty": "Medium",
+            "topic": "String handling predicates",
+            "source": "\"Some string handling predicates\" slide"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "In the program `convert(\"\", []).` and `convert(S, [H|T]) :- frontchar(S, H, S1), convert(S1, T).`, what does `frontchar` contribute to each recursive step?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It binds H to the first character of S and S1 to the rest of the string"
+              },
+              {
+                "label": "B",
+                "text": "It binds H to the last character of S and S1 to the string reversed"
+              },
+              {
+                "label": "C",
+                "text": "It converts S to uppercase before the recursive call"
+              },
+              {
+                "label": "D",
+                "text": "It tests that S is non-empty and leaves S unchanged"
+              }
+            ],
+            "answer": "A",
+            "explanation": "frontchar splits one character off the front, so each call consumes exactly one character and conses it onto the list, while the base clause matches the empty string with the empty list.",
+            "difficulty": "Medium",
+            "topic": "String to list conversion",
+            "source": "\"Some string handling predicates\" slide"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "In the worked goal `write(\"hi.....\"), openwrite(myfile, \"example.txt\"), writedevice(myfile), write(\"there!\"), closfile(myfile).`, why does `hi.....` appear on the screen rather than in the file?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Because openwrite always prints its argument to the screen first"
+              },
+              {
+                "label": "B",
+                "text": "Because the first write runs before the output device is switched to the file"
+              },
+              {
+                "label": "C",
+                "text": "Because example.txt was opened for reading, not writing"
+              },
+              {
+                "label": "D",
+                "text": "Because closfile flushes the first write back to the screen"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Opening a file does not redirect output by itself. The first write happens before openwrite and writedevice, so it goes to the current output device, the screen; only the write after writedevice(myfile) goes into example.txt.",
+            "difficulty": "Hard",
+            "topic": "File I/O",
+            "source": "\"Reading / writing files predicates\" slide"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "In the Prolog database approach, a rule such as `grandparent(X, Z) :- parent(X,Y), parent(Y, Z).` derives a relationship that does not have to be stored as a fact.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Rules define logical relationships over stored facts, so the grandparent relation is derived by chaining two parent facts rather than being stored.",
+            "difficulty": "Easy",
+            "topic": "Rules",
+            "source": "\"Rules\" slide"
+          },
+          {
+            "id": "TF-002",
+            "statement": "`assertz(person(mohamed, logic, 55), teachers)` inserts the new fact at the front of the teachers database.",
+            "answer": false,
+            "correction": "assertz inserts the fact after the existing facts; asserta is the one that inserts before them.",
+            "explanation": "The slide distinguishes the two: asserta(\u003cthe fact>) asserts before the existing facts and assertz(\u003cthe fact>) asserts after them, both optionally taking a database name.",
+            "difficulty": "Easy",
+            "topic": "Dynamic nature of the database",
+            "source": "\"Key features of Prolog database approach\" slide"
+          },
+          {
+            "id": "TF-003",
+            "statement": "`findall`, `bagof` and `setof` are listed among the built-in operations for finding all solutions.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide's built-in operations are findall, bagof and setof for all solutions, pattern matching through unification, and backtracking for alternative solutions.",
+            "difficulty": "Easy",
+            "topic": "Built-in operations",
+            "source": "\"Key features of Prolog database approach\" slide"
+          },
+          {
+            "id": "TF-004",
+            "statement": "`Upper_lower(string, string)` has four possible flows: (i,o), (o,i), (i,i) and (o,o).",
+            "answer": false,
+            "correction": "It has three possible flows: (i,o), (o,i) and (i,i). Four flows is concat's count, and there is no (o,o) flow for Upper_lower.",
+            "explanation": "The first argument is the upper-case string and the second the lower-case one; with neither bound there is nothing to convert, so only three flows are listed.",
+            "difficulty": "Medium",
+            "topic": "String handling predicates",
+            "source": "\"Some string handling predicates\" slide"
+          },
+          {
+            "id": "TF-005",
+            "statement": "`convert(\"Good morning\", X)` gives `X = [\"Good\", \"Morning\"]` when the recursive clause uses `frontoken` and the domain is `l = string*`.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "frontoken splits off the first word (the separator being a space) and the recursion collects the words into a list of strings, as the slide's goal and result show.",
+            "difficulty": "Easy",
+            "topic": "String to list conversion",
+            "source": "\"Some string handling predicates\" slide"
+          },
+          {
+            "id": "TF-006",
+            "statement": "In `openwrite(X, Y)`, X is the OS file name and Y is the symbolic file name.",
+            "answer": false,
+            "correction": "X is the symbolic file name and Y is the OS file name, as the lecture's legend states above the file predicate table.",
+            "explanation": "The symbolic name is what the program uses from then on, and the OS name is the real file; writedevice and readdevice then refer to the symbolic name.",
+            "difficulty": "Medium",
+            "topic": "File I/O",
+            "source": "\"Reading / writing files predicates\" slide"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain how a Prolog database differs from a relational database, and what it is particularly powerful for.",
+            "modelAnswer": "Prolog databases differ significantly from traditional relational databases such as SQL. Instead of tables with rows and columns, Prolog uses facts and rules to represent data and relationships. That makes it particularly powerful for knowledge representation, expressing complex relationships; logical inference, deriving new information from existing facts; and pattern matching, finding connections through unification. In practice a query is a pattern with some arguments bound and some free, and rules supply derived relations that were never stored.",
+            "keyPoints": [
+              "Facts and rules instead of tables, rows and columns",
+              "Knowledge representation",
+              "Logical inference from existing facts",
+              "Pattern matching through unification"
+            ],
+            "difficulty": "Easy",
+            "topic": "Prolog database approach",
+            "source": "\"Prolog database\" slide"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Describe the three core components of a Prolog database, with the lecture's examples.",
+            "modelAnswer": "The three components are facts, rules and queries. Facts are the basic data units: person(john, 25, programmer), person(sara, 30, doctor), city(new_york, usa), city(london, uk), and relationship facts such as parent(john, mary) and parent(john, tom). Rules define logical relationships: grandparent(X, Z) :- parent(X,Y), parent(Y, Z) for a derived relationship, and adult(Person) :- person(Person, Age, _), Age >= 18 for a conditional fact. Queries extract information, from the simple ?- person(john, Age, Job) and ?- parent(john, Child) to complex ones with variables such as ?- person(Name, Age, doctor) and ?- parent(Parent, mary), person(Parent, Age, Job).",
+            "keyPoints": [
+              "Facts as basic data units, including relationship facts",
+              "Rules for derived relationships and conditional facts",
+              "Queries, simple and with variables",
+              "A query can join two predicates in one conjunction"
+            ],
+            "difficulty": "Medium",
+            "topic": "Core components",
+            "source": "\"Facts\", \"Rules\" and \"Queries\" slides"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Explain the dynamic nature of the Prolog database approach, covering adding and removing facts.",
+            "modelAnswer": "Facts can be added and removed at runtime. asserta(\u003cthe fact>) asserts a new fact before the existing facts for that predicate and assertz(\u003cthe fact>) asserts it after them; both also take a database name, as in asserta(person(mohamed, logic, 55), teachers). Removal is the mirror image: retract(person(X,Y,Z), teachers) removes a matching fact, while retractall(person(_,_,_), teachers) and retractall(_, teachers) remove several at once. Naming the database keeps the change inside the store it belongs to, here teachers or subjects.",
+            "keyPoints": [
+              "asserta before, assertz after the existing facts",
+              "Database name as the second argument",
+              "retract removes one matching fact, retractall removes them all",
+              "Anonymous variables in retractall to match broadly"
+            ],
+            "difficulty": "Medium",
+            "topic": "Dynamic nature of the database",
+            "source": "\"Key features of Prolog database approach\" slides"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "How is a Prolog database made persistent, and what are the lecture's worked goals?",
+            "modelAnswer": "Persistence uses two predicates: consult loads a database from a file and save writes a database to a file, each in a one-argument form and a two-argument form that names the database. The saving example declares Database-teachers with person(string, string, integer) and Database-subjects with courses(string, integer, integer), gives the clauses person(ali, \"Al\", 40), person(omr, \"NLP\", 45), courses(\"Al\", 180, 100) and courses(\"NLP\", 160, 80), and runs save(DB1, teachers), save(DB2, subjects). The loading example runs consult(DB1, teachers). Because the changes made with asserta, assertz and retract live in memory, save and consult are what carry them from one session to the next.",
+            "keyPoints": [
+              "consult loads from files, save writes to files",
+              "One-argument and two-argument forms",
+              "Two named databases saved to separate files",
+              "Persistence is what preserves runtime changes"
+            ],
+            "difficulty": "Medium",
+            "topic": "Persistent storage",
+            "source": "\"Key features of Prolog database approach\" slides"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Write and explain the program that converts a string into a list of characters, and say how it changes for words.",
+            "modelAnswer": "The domain is l = char* and the predicate is convert(string, l). The clauses are convert(\"\", []). and convert(S, [H|T]) :- frontchar(S, H, S1), convert(S1, T). frontchar binds H to the first character of S and S1 to the rest of the string, so each recursive call consumes one character and conses it onto the list; the base clause matches the empty string with the empty list and stops the recursion. For convert(\"ali\", X) the call chain is \"ali\", then \"li\" with X = ['a'], then \"i\" with X = ['a','l'], then \"\" with X = ['a','l','i'], which is the base case. Changing the domain to l = string* and frontchar to frontoken, whose separator is a space, converts a sentence into a list of words instead: convert(\"Good morning\", X) gives X = [\"Good\", \"Morning\"].",
+            "keyPoints": [
+              "Domain l = char*, predicate convert(string, l)",
+              "Base clause convert(\"\", []) and the recursive clause with frontchar",
+              "The trace through \"ali\" to the base case",
+              "frontoken with l = string* for words"
+            ],
+            "difficulty": "Hard",
+            "topic": "String to list conversion",
+            "source": "\"Some string handling predicates\" slide"
+          },
+          {
+            "id": "ORAL-006",
+            "question": "Explain the file predicates and walk through the lecture's worked goal, including why the output is split between screen and file.",
+            "modelAnswer": "openread(X,Y) opens a file for read, openwrite(X,Y) opens one for write, openappend(X,Y) opens one for writing at the end, and closefile(X) closes the indicated file; X is the symbolic file name and Y the OS file name. readdevice(X) and writedevice(X) report the current device with flow (o) or change it with flow (i). The worked example declares file = myfile and runs write(\"hi.....\"), openwrite(myfile, \"example.txt\"), writedevice(myfile), write(\"there!\"), closfile(myfile). The first write happens before any device change, so it prints hi..... to the screen; openwrite links myfile to example.txt, writedevice makes that the current output device, and the second write therefore goes into the file, which ends up containing there!. The output is therefore split: hi..... on the screen and there! inside example.txt, which closfile then closes.",
+            "keyPoints": [
+              "The three open predicates and closefile",
+              "Symbolic name versus OS name",
+              "readdevice and writedevice are (o) or (i)",
+              "The order of goals decides which device each write reaches"
+            ],
+            "difficulty": "Hard",
+            "topic": "File I/O",
+            "source": "\"Reading / writing files predicates\" slide"
+          }
+        ]
+      }
+    }
+  },
+  "software-engineering": {
+    "slug": "software-engineering",
+    "code": "SE",
+    "name": "Software Engineering",
+    "demo": false,
+    "lectures": {
+      "lecture-01": {
+        "lectureId": "lecture-01",
+        "index": 0,
+        "title": "Requirements Engineering",
+        "demo": false,
+        "source": "questions/software-engineering/lecture-01.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 5,
+          "total": 21
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Which of the following is NOT one of the four generic activities common to all requirements engineering processes?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Requirements elicitation and analysis"
+              },
+              {
+                "label": "B",
+                "text": "Requirements specification"
+              },
+              {
+                "label": "C",
+                "text": "Requirements compilation"
+              },
+              {
+                "label": "D",
+                "text": "Requirements management"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The slides give four generic activities: requirements elicitation and analysis, requirements specification, requirements validation, and requirements management. Compilation is not one of them.",
+            "difficulty": "Easy",
+            "topic": "The requirements engineering process",
+            "source": "Slide 2"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "User requirements have to be understandable by which readers?",
+            "options": [
+              {
+                "label": "A",
+                "text": "End-users and customers who do not have a technical background"
+              },
+              {
+                "label": "B",
+                "text": "System test engineers only"
+              },
+              {
+                "label": "C",
+                "text": "The development team only"
+              },
+              {
+                "label": "D",
+                "text": "The maintenance engineers only"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slides state that user requirements have to be understandable by end-users and customers who do not have a technical background, while system requirements are more detailed and may include more technical information.",
+            "difficulty": "Easy",
+            "topic": "Requirements specification",
+            "source": "Slide 3"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Which notation can reduce the ambiguity in a requirements document but is not understood by most customers?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Natural language"
+              },
+              {
+                "label": "B",
+                "text": "Structured natural language"
+              },
+              {
+                "label": "C",
+                "text": "Mathematical specifications"
+              },
+              {
+                "label": "D",
+                "text": "Graphical notations"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Mathematical specifications are based on concepts such as finite-state machines or sets. The slides say that although these unambiguous specifications can reduce ambiguity, most customers do not understand a formal specification.",
+            "difficulty": "Medium",
+            "topic": "Ways of writing a system requirements specification",
+            "source": "Slide 5"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "A structured specification, where the freedom of the requirements writer is limited, works well for which type of requirements?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Business system requirements"
+              },
+              {
+                "label": "B",
+                "text": "Requirements for embedded control systems"
+              },
+              {
+                "label": "C",
+                "text": "Marketing requirements"
+              },
+              {
+                "label": "D",
+                "text": "User interface requirements"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slides say structured specifications work well for some types of requirements, for example requirements for embedded control systems, but are sometimes too rigid for writing business system requirements.",
+            "difficulty": "Medium",
+            "topic": "Structured specifications",
+            "source": "Slide 7"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "In a structured specification, what does a pre-condition set out?",
+            "options": [
+              {
+                "label": "A",
+                "text": "What must be true before the function is called"
+              },
+              {
+                "label": "B",
+                "text": "What is true after the function is called"
+              },
+              {
+                "label": "C",
+                "text": "The dose of insulin to be delivered"
+              },
+              {
+                "label": "D",
+                "text": "The destination of the output"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slide states that a pre-condition sets out what must be true before the function is called, and a post-condition specifies what is true after the function is called.",
+            "difficulty": "Easy",
+            "topic": "Structured specification of the insulin pump requirement",
+            "source": "Slide 9"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "Which statement about the software requirements document is correct?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It is a design document that says how the system should do what it does"
+              },
+              {
+                "label": "B",
+                "text": "It contains only the user requirements, not the system requirements"
+              },
+              {
+                "label": "C",
+                "text": "It is not a design document and should set out what the system should do rather than how"
+              },
+              {
+                "label": "D",
+                "text": "It is written only for the customers"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The slides say the document is the official statement of what is required of the system developers, it should include both a definition of user requirements and a specification of the system requirements, and it is NOT a design document: as far as possible it should set out WHAT the system should do rather than HOW.",
+            "difficulty": "Medium",
+            "topic": "The software requirements document",
+            "source": "Slide 12"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "Which of the following is NOT listed as a user of the requirements document?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Customers"
+              },
+              {
+                "label": "B",
+                "text": "Managers"
+              },
+              {
+                "label": "C",
+                "text": "System test engineers"
+              },
+              {
+                "label": "D",
+                "text": "Software vendors"
+              }
+            ],
+            "answer": "D",
+            "explanation": "The slides list customers, managers, system engineers, system test engineers and system maintenance engineers. Software vendors are not among them.",
+            "difficulty": "Easy",
+            "topic": "Users of a requirements document",
+            "source": "Slides 13 and 14"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "Which requirements check asks whether the requirements can be implemented given the available budget and technology?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Validity"
+              },
+              {
+                "label": "B",
+                "text": "Consistency"
+              },
+              {
+                "label": "C",
+                "text": "Realism"
+              },
+              {
+                "label": "D",
+                "text": "Verifiability"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The realism check asks: can the requirements be implemented given available budget and technology? Validity asks whether the functions best support the customer's needs, consistency whether requirements conflict, and verifiability whether the requirements can be checked.",
+            "difficulty": "Medium",
+            "topic": "Requirements checking",
+            "source": "Slide 22"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "Which requirements validation technique develops tests for requirements in order to check testability?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Requirements reviews"
+              },
+              {
+                "label": "B",
+                "text": "Prototyping"
+              },
+              {
+                "label": "C",
+                "text": "Test-case generation"
+              },
+              {
+                "label": "D",
+                "text": "Requirements management"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Test-case generation is described as developing tests for requirements to check testability. Requirements reviews are a systematic manual analysis, and prototyping uses an executable model of the system to check requirements.",
+            "difficulty": "Easy",
+            "topic": "Requirements validation techniques",
+            "source": "Slide 23"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "What is requirements management concerned with?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Writing the requirements document for the first time"
+              },
+              {
+                "label": "B",
+                "text": "Managing changing requirements during the requirements engineering process and system development"
+              },
+              {
+                "label": "C",
+                "text": "Testing the system against the requirements"
+              },
+              {
+                "label": "D",
+                "text": "Designing the system architecture from the requirements"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Requirements management is the process of managing changing requirements during the requirements engineering process and system development, keeping track of individual requirements and maintaining links between dependent requirements so that the impact of changes can be assessed.",
+            "difficulty": "Medium",
+            "topic": "Requirements management",
+            "source": "Slide 26"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "In practice, requirements engineering is an iterative activity in which the four processes are interleaved.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide says exactly this: there are generic activities common to all processes, and in practice requirements engineering is an iterative activity in which these processes are interleaved.",
+            "difficulty": "Easy",
+            "topic": "The requirements engineering process",
+            "source": "Slide 2"
+          },
+          {
+            "id": "TF-002",
+            "statement": "System requirements are less detailed than user requirements.",
+            "answer": false,
+            "correction": "System requirements are more detailed requirements than user requirements, and may include more technical information.",
+            "explanation": "The slides contrast the two: user requirements must be understandable by non-technical readers, while system requirements are more detailed and may include more technical information.",
+            "difficulty": "Easy",
+            "topic": "Requirements specification",
+            "source": "Slide 3"
+          },
+          {
+            "id": "TF-003",
+            "statement": "Natural language specification is used because it is expressive and universal.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide gives exactly this reason, adding that this means the requirements can be understood by users and customers.",
+            "difficulty": "Easy",
+            "topic": "Natural language specification",
+            "source": "Slide 6"
+          },
+          {
+            "id": "TF-004",
+            "statement": "The software requirements document should describe how the system will do what it does.",
+            "answer": false,
+            "correction": "The software requirements document is not a design document: as far as possible it should set out what the system should do rather than how it should do it.",
+            "explanation": "The slide is explicit that the document is NOT a design document and that it should state WHAT rather than HOW.",
+            "difficulty": "Easy",
+            "topic": "The software requirements document",
+            "source": "Slide 12"
+          },
+          {
+            "id": "TF-005",
+            "statement": "Requirements error costs are low, so requirements validation is optional.",
+            "answer": false,
+            "correction": "Requirements error costs are high, so validation is very important.",
+            "explanation": "The slide gives the cost of requirements errors as the reason that validation matters, not as a reason to skip it.",
+            "difficulty": "Easy",
+            "topic": "Requirements validation",
+            "source": "Slide 21"
+          },
+          {
+            "id": "TF-006",
+            "statement": "A requirement that cannot be checked or tested fails the verifiability check.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The verifiability check asks whether the requirements can be checked, and the characteristics of excellent requirements define verifiable as written in a way so that the completed system could be tested against them.",
+            "difficulty": "Medium",
+            "topic": "Requirements checking",
+            "source": "Slides 22 and 24"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "What are the four generic activities of requirements engineering, and how do they run in practice?",
+            "modelAnswer": "They are requirements elicitation and analysis, requirements specification, requirements validation, and requirements management. They are called generic because they are common to all requirements processes. In practice requirements engineering is an iterative activity in which these processes are interleaved, so the work does not pass through them once in a straight line: what validation finds can send the team back to elicitation, and a change can send it back to specification.",
+            "keyPoints": [
+              "Four activities: elicitation and analysis, specification, validation, management.",
+              "They are common to all processes, which is why they are called generic.",
+              "In practice they are interleaved and the activity is iterative."
+            ],
+            "difficulty": "Easy",
+            "topic": "The requirements engineering process",
+            "source": "Slide 2"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain the difference between user requirements and system requirements, and say why the difference matters.",
+            "modelAnswer": "User requirements have to be understandable by end-users and customers who do not have a technical background. System requirements are more detailed requirements and may include more technical information. Both are written into the requirements document, the user requirements as a definition and the system requirements as a specification. The difference matters because the requirements may be part of a contract for the system development, so they have to be as complete as possible while still being readable by the people who are paying for the system.",
+            "keyPoints": [
+              "User requirements: understandable by non-technical end-users and customers.",
+              "System requirements: more detailed, may include technical information.",
+              "Both belong in the requirements document.",
+              "The document may be part of a contract, so completeness matters."
+            ],
+            "difficulty": "Medium",
+            "topic": "Requirements specification",
+            "source": "Slides 3 and 12"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Name the four ways of writing a system requirements specification and give the strength and weakness of each.",
+            "modelAnswer": "The four notations are natural language, structured natural language, graphical notations, and mathematical specifications. Natural language uses numbered sentences, each expressing one requirement; it is expressive and universal so users and customers understand it. Structured natural language writes the requirements on a standard form where each field provides information about an aspect of the requirement; the writer's freedom is limited, which suits embedded control systems but is sometimes too rigid for business systems. Graphical notations use models supplemented by text annotations, with UML use case and sequence diagrams commonly used. Mathematical specifications are based on concepts such as finite-state machines or sets; they are unambiguous but most customers do not understand a formal specification.",
+            "keyPoints": [
+              "Natural language: numbered sentences, expressive and universal.",
+              "Structured natural language: standard form, limited freedom, good for embedded control.",
+              "Graphical notations: UML use case and sequence diagrams.",
+              "Mathematical specifications: unambiguous, but most customers cannot read them."
+            ],
+            "difficulty": "Medium",
+            "topic": "Ways of writing a system requirements specification",
+            "source": "Slides 4, 5, 6 and 7"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What is requirements validation, and what are the five checks it involves?",
+            "modelAnswer": "Requirements validation is concerned with demonstrating that the requirements define the system that the customer really wants. It matters because requirements error costs are high. The five checks are: validity, does the system provide the functions which best support the customer's needs; consistency, are there any requirements conflicts; completeness, are all functions required by the customer included; realism, can the requirements be implemented given available budget and technology; and verifiability, can the requirements be checked.",
+            "keyPoints": [
+              "Validation shows the requirements define the system the customer really wants.",
+              "Error costs are high, so validation is very important.",
+              "Validity, consistency, completeness, realism, verifiability."
+            ],
+            "difficulty": "Medium",
+            "topic": "Requirements validation and checking",
+            "source": "Slides 21 and 22"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "What is requirements management and why is it needed?",
+            "modelAnswer": "Requirements management is the process of managing changing requirements during the requirements engineering process and system development. It is needed because new requirements emerge as a system is being developed and after it has gone into use. It keeps track of individual requirements and maintains links between dependent requirements so that the impact of requirements changes can be assessed, and it establishes a formal process for making change proposals and linking these to system requirements.",
+            "keyPoints": [
+              "It manages changing requirements during RE and during development.",
+              "New requirements emerge during development and after the system is in use.",
+              "It tracks individual requirements and the links between dependent ones, to assess impact.",
+              "It needs a formal process for change proposals linked to system requirements."
+            ],
+            "difficulty": "Medium",
+            "topic": "Requirements management",
+            "source": "Slide 26"
+          }
+        ]
+      },
+      "lecture-02": {
+        "lectureId": "lecture-02",
+        "index": 1,
+        "title": "Business models and requirements in context",
+        "demo": false,
+        "source": "questions/software-engineering/lecture-02.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 5,
+          "total": 21
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "A business model describes the rationale of how an organization does what?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Creates, delivers and captures value"
+              },
+              {
+                "label": "B",
+                "text": "Hires, trains and pays its staff"
+              },
+              {
+                "label": "C",
+                "text": "Designs, codes and tests its software"
+              },
+              {
+                "label": "D",
+                "text": "Buys, stores and ships its inventory"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slide defines a business model as describing the rationale of how an organization creates, delivers and captures value.",
+            "difficulty": "Easy",
+            "topic": "What a business model is",
+            "source": "Slide 3"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which of the following is NOT one of the nine building blocks of the Business Model Canvas?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Customer segments"
+              },
+              {
+                "label": "B",
+                "text": "Value propositions"
+              },
+              {
+                "label": "C",
+                "text": "Marketing strategy"
+              },
+              {
+                "label": "D",
+                "text": "Cost structure"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The nine blocks are customer segments, value propositions, channels, customer relationships, revenue streams, key resources, key activities, key partnerships and cost structure. Marketing strategy is not one of them.",
+            "difficulty": "Easy",
+            "topic": "The Business Model Canvas",
+            "source": "Slides 4 to 28"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Which statement describes mass marketing on the slides?",
+            "options": [
+              {
+                "label": "A",
+                "text": "It designs a separate marketing program for each individual buyer"
+              },
+              {
+                "label": "B",
+                "text": "It does not discriminate between different customer segments"
+              },
+              {
+                "label": "C",
+                "text": "It targets a segment with extremely defined characteristics and very particular needs"
+              },
+              {
+                "label": "D",
+                "text": "It serves different types of user that each need the other"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Products and services that target the mass market segment are appealing to a wide cross section of the population and do not discriminate between different customer segments. The separate program for each buyer is the other end of the segmentation scale, and the niche definition belongs to niche marketing.",
+            "difficulty": "Medium",
+            "topic": "Market segmentation levels",
+            "source": "Slides 8 and 9"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "Which revenue stream sells continuous or repeated access to a service?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Asset sale"
+              },
+              {
+                "label": "B",
+                "text": "Usage fee"
+              },
+              {
+                "label": "C",
+                "text": "Subscription fees"
+              },
+              {
+                "label": "D",
+                "text": "Brokerage fees"
+              }
+            ],
+            "answer": "C",
+            "explanation": "Subscription fees are described as continuous or repeated access to a service being sold. An asset sale sells ownership rights of a physical product, a usage fee depends on the amount of use, and a brokerage fee comes from intermediation between two or more parties.",
+            "difficulty": "Easy",
+            "topic": "Revenue streams",
+            "source": "Slides 17 and 18"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "Which pricing strategy bases the price on what the product and service is worth to the buyer?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Cost-based pricing"
+              },
+              {
+                "label": "B",
+                "text": "Value-based pricing"
+              },
+              {
+                "label": "C",
+                "text": "Market-based pricing"
+              },
+              {
+                "label": "D",
+                "text": "Fixed pricing"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Value-based pricing bases your price on what your product and service is worth to the buyer. Cost-based pricing sets the price as a multiple of cost, or cost plus a determined amount, and market-based pricing lets the market determine the price.",
+            "difficulty": "Easy",
+            "topic": "Pricing strategy",
+            "source": "Slide 20"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "Which of the following is one of the three key activities named on the slides?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Advertising"
+              },
+              {
+                "label": "B",
+                "text": "Problem solving"
+              },
+              {
+                "label": "C",
+                "text": "Recruitment"
+              },
+              {
+                "label": "D",
+                "text": "Auditing"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The key activities named are production, problem solving and maintenance.",
+            "difficulty": "Easy",
+            "topic": "Key activities",
+            "source": "Slide 24"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "What do context models show?",
+            "options": [
+              {
+                "label": "A",
+                "text": "What lies outside the system boundaries"
+              },
+              {
+                "label": "B",
+                "text": "The classes that hold the system data"
+              },
+              {
+                "label": "C",
+                "text": "The order of messages between objects"
+              },
+              {
+                "label": "D",
+                "text": "The cost drivers of the business"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Context models are used to illustrate the operational context of a system and show what lies outside the system boundaries. Architectural models show the system and its relationship with other systems.",
+            "difficulty": "Easy",
+            "topic": "Context models",
+            "source": "Slide 43"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "Which perspective models the dynamic behaviour of the system and how it responds to events?",
+            "options": [
+              {
+                "label": "A",
+                "text": "External perspective"
+              },
+              {
+                "label": "B",
+                "text": "Interaction perspective"
+              },
+              {
+                "label": "C",
+                "text": "Structural perspective"
+              },
+              {
+                "label": "D",
+                "text": "Behavioral perspective"
+              }
+            ],
+            "answer": "D",
+            "explanation": "The behavioral perspective models the dynamic behaviour of the system and how it responds to events, using activity diagrams and state machine diagrams. The external perspective models the context, the interaction perspective models interactions, and the structural perspective models the organisation of the system or its data.",
+            "difficulty": "Medium",
+            "topic": "System perspectives",
+            "source": "Slides 37 to 42"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "What does an include relationship represent in a use case model?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Optional functionality added to a use case when a condition holds"
+              },
+              {
+                "label": "B",
+                "text": "A piece of behaviour that is similar across many use cases, broken out as a separate use case that the others include"
+              },
+              {
+                "label": "C",
+                "text": "An actor that is another system"
+              },
+              {
+                "label": "D",
+                "text": "The order of event processing inside a use case"
+              }
+            ],
+            "answer": "B",
+            "explanation": "An include relationship is used when you have a piece of behaviour that is similar across many use cases: you break it out as a separate use case and let the other ones include it. Optional functionality is the extend relationship.",
+            "difficulty": "Medium",
+            "topic": "Include and extend",
+            "source": "Slide 53"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "In a sequence diagram, what indicates when an object is performing an action?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The lifeline"
+              },
+              {
+                "label": "B",
+                "text": "The activation"
+              },
+              {
+                "label": "C",
+                "text": "The message arrow"
+              },
+              {
+                "label": "D",
+                "text": "The vertical position"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Activations indicate when an object is performing an action. Lifelines identify the existence of the object over time, messages indicate the communications between objects, and vertical position signifies sequence.",
+            "difficulty": "Medium",
+            "topic": "Sequence diagram notation",
+            "source": "Slides 58 and 59"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "A niche market is a customer segment with extremely defined characteristics and very particular needs.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide defines a niche market in exactly these words, and adds that the value propositions, distribution channels and customer relationships are closely defined according to the preferences of that particular segment.",
+            "difficulty": "Easy",
+            "topic": "Market segmentation levels",
+            "source": "Slide 9"
+          },
+          {
+            "id": "TF-002",
+            "statement": "Recurring revenues result from one-time customer payments.",
+            "answer": false,
+            "correction": "Transaction revenues result from one-time customer payments; recurring revenues result from ongoing payments to deliver a value proposition or provide post-purchase customer support.",
+            "explanation": "The slide separates the two types: transaction revenues come from one-time payments, and recurring revenues come from ongoing payments.",
+            "difficulty": "Easy",
+            "topic": "Revenue streams",
+            "source": "Slide 19"
+          },
+          {
+            "id": "TF-003",
+            "statement": "Key partnerships are third parties who also perform key activities in order to provide the value proposition.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is the slide's definition. The question the block asks is what the company cannot do, so that it can focus on its key activities, and the two reasons given are optimization and economy of scale, and reduction of risk and uncertainty.",
+            "difficulty": "Easy",
+            "topic": "Key partnerships",
+            "source": "Slides 25 and 26"
+          },
+          {
+            "id": "TF-004",
+            "statement": "In a use case, the actors may be people or other systems.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide states that actors in a use case may be people or other systems.",
+            "difficulty": "Easy",
+            "topic": "Use case modelling",
+            "source": "Slide 47"
+          },
+          {
+            "id": "TF-005",
+            "statement": "An extend relationship represents functionality that is always performed as part of the extended use case.",
+            "answer": false,
+            "correction": "An extend relationship represents the extension of the use case to include optional functionality.",
+            "explanation": "The slides define extend as the optional part, in contrast with include, which breaks out behaviour that is similar across many use cases.",
+            "difficulty": "Medium",
+            "topic": "Include and extend",
+            "source": "Slide 53"
+          },
+          {
+            "id": "TF-006",
+            "statement": "In a sequence diagram, earlier messages appear nearer the top of the diagram.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "Vertical position signifies sequence, and the slides state that earlier messages appear nearer the top.",
+            "difficulty": "Easy",
+            "topic": "Sequence diagram notation",
+            "source": "Slide 61"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "What is a business model, and what is the Business Model Canvas used for?",
+            "modelAnswer": "A business model describes the rationale of how an organization creates, delivers and captures value. The canvas gives us a common language to describe, challenge, design and invent new business models more systematically. It does that by dividing the model into nine building blocks: customer segments, value propositions, channels, customer relationships, revenue streams, key resources, key activities, key partnerships, and cost structure.",
+            "keyPoints": [
+              "A business model is the rationale of creating, delivering and capturing value.",
+              "The canvas is a common language for describing and inventing business models.",
+              "Nine building blocks."
+            ],
+            "difficulty": "Easy",
+            "topic": "What a business model is",
+            "source": "Slides 3 and 4"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "Explain customer segments and the levels at which market segmentation can be carried out.",
+            "modelAnswer": "Customer segments answer who you serve, and the slides name mass market, niche market, segmented, and multi-sided platforms. Segmentation exists because consumers have different needs, and good sellers satisfy them by designing a separate marketing program for each buyer, which is why market segmentation can be carried out at different levels: segments, niches, local areas, individuals and mass marketing. Mass marketing targets products and services that appeal to a wide cross section of the population and do not discriminate between different customer segments, while a niche market is a segment with extremely defined characteristics and very particular needs.",
+            "keyPoints": [
+              "Customer segments: mass market, niche market, segmented, multi-sided platforms.",
+              "Segmentation levels: segments, niches, local areas, individuals, mass marketing.",
+              "Mass marketing does not discriminate between segments.",
+              "A niche market has extremely defined characteristics and particular needs."
+            ],
+            "difficulty": "Medium",
+            "topic": "Customer segments and market segmentation",
+            "source": "Slides 7, 8 and 9"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Name the revenue streams on the slides and the two types of revenue.",
+            "modelAnswer": "The revenue streams are asset sale, usage fee, subscription fees, lending, renting or leasing, licensing, brokerage fees, and advertising. An asset sale sells ownership rights of a physical product; a usage fee sells use of a service, with the amount depending on usage; subscription fees sell continuous or repeated access to a service; lending, renting or leasing grants the exclusive right to an asset for a fixed period for a fee; licensing keeps copyright with the content owner while selling licences to third parties; brokerage fees come from an intermediation service performed on behalf of two or more parties; and advertising is based on fees for advertising a product, service or brand. The two types of revenue are transaction revenues, from one-time customer payments, and recurring revenues, from ongoing payments to deliver a value proposition or provide post-purchase support.",
+            "keyPoints": [
+              "Seven streams: asset sale, usage fee, subscription, lending/renting/leasing, licensing, brokerage fees, advertising.",
+              "Transaction revenues: one-time payments.",
+              "Recurring revenues: ongoing payments."
+            ],
+            "difficulty": "Medium",
+            "topic": "Revenue streams",
+            "source": "Slides 17, 18 and 19"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What is system modelling, and what are the four perspectives?",
+            "modelAnswer": "System modelling is the process of developing abstract models of a system, each model presenting a different view or perspective of that system. It has come to mean representing a system using a graphical notation, almost always based on the UML, and it helps the analyst to understand the functionality of the system and is used to communicate with customers. The four perspectives are external, which models the context or environment of the system, using context and architecture models; interaction, which models the interactions between the system and its environment or between components, using use case and sequence models; structural, which models the organisation of the system or the structure of the data it processes, using class diagrams; and behavioral, which models the dynamic behaviour of the system and how it responds to events, using activity and state machine diagrams.",
+            "keyPoints": [
+              "System modelling develops abstract models, each giving a different view.",
+              "It is graphical and UML-based, helps the analyst, and communicates with customers.",
+              "External, interaction, structural, behavioral, with the notation for each."
+            ],
+            "difficulty": "Medium",
+            "topic": "System modelling and its perspectives",
+            "source": "Slides 36 to 42"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "Describe the notation of a sequence diagram.",
+            "modelAnswer": "A sequence diagram models the interactions between the actors and the objects within a system, and shows the sequence of interactions that take place during a particular use case. The objects and actors involved are listed along the top of the diagram, with a dotted line drawn vertically from each; that dotted line is the lifeline and it identifies the existence of the object over time. Activations indicate when an object is performing an action, and messages, shown as annotated arrows, indicate the communications between objects. The vertical position signifies sequence, because earlier messages appear nearer the top.",
+            "keyPoints": [
+              "Actors and objects along the top, each with a lifeline.",
+              "Lifelines show existence over time.",
+              "Activations show when an object is performing an action.",
+              "Messages are annotated arrows; vertical position gives the order."
+            ],
+            "difficulty": "Medium",
+            "topic": "Sequence diagrams",
+            "source": "Slides 55 to 61"
+          }
+        ]
+      },
+      "lecture-03": {
+        "lectureId": "lecture-03",
+        "index": 2,
+        "title": "Architectural Design",
+        "demo": false,
+        "source": "questions/software-engineering/lecture-03.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 5,
+          "total": 21
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Architectural design is the critical link between design and which other activity?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Testing"
+              },
+              {
+                "label": "B",
+                "text": "Requirements engineering"
+              },
+              {
+                "label": "C",
+                "text": "Maintenance"
+              },
+              {
+                "label": "D",
+                "text": "Project management"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide says architectural design is the critical link between design and requirements engineering, as it identifies the main structural components in a system and the relationships between them.",
+            "difficulty": "Easy",
+            "topic": "Architectural design",
+            "source": "Slide 4"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which of the following is NOT listed as an advantage of an explicit architecture?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Stakeholder communication"
+              },
+              {
+                "label": "B",
+                "text": "System analysis"
+              },
+              {
+                "label": "C",
+                "text": "Large-scale reuse"
+              },
+              {
+                "label": "D",
+                "text": "Automatic code generation"
+              }
+            ],
+            "answer": "D",
+            "explanation": "The three advantages on the slide are stakeholder communication, system analysis, and large-scale reuse. Automatic code generation is not one of them.",
+            "difficulty": "Easy",
+            "topic": "Advantages of explicit architecture",
+            "source": "Slide 6"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "To support performance, what does the slide recommend for the architecture?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Localise critical operations and minimise communications, using large rather than fine-grain components"
+              },
+              {
+                "label": "B",
+                "text": "Use fine-grain, replaceable components"
+              },
+              {
+                "label": "C",
+                "text": "Use a layered architecture with critical assets in the inner layers"
+              },
+              {
+                "label": "D",
+                "text": "Include redundant components and mechanisms for fault tolerance"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Performance is supported by localising critical operations and minimising communications, and by using large rather than fine-grain components. Fine-grain components support maintainability, inner layers support security, and redundancy supports availability.",
+            "difficulty": "Medium",
+            "topic": "Architecture and system characteristics",
+            "source": "Slide 8"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "What is the stated disadvantage of the MVC pattern?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The data cannot change independently of its representation"
+              },
+              {
+                "label": "B",
+                "text": "It can involve additional code and code complexity when the data model and interactions are simple"
+              },
+              {
+                "label": "C",
+                "text": "It cannot be used in web-based systems"
+              },
+              {
+                "label": "D",
+                "text": "It always requires a separate database server"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The disadvantage on the slide is that MVC can involve additional code and code complexity when the data model and interactions are simple. Its advantage is the opposite of option A: it allows the data to change independently of its representation and vice versa.",
+            "difficulty": "Medium",
+            "topic": "The MVC pattern",
+            "source": "Slide 12"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "In which pattern do components not interact directly, but only through a central store of data?",
+            "options": [
+              {
+                "label": "A",
+                "text": "MVC"
+              },
+              {
+                "label": "B",
+                "text": "Layered architecture"
+              },
+              {
+                "label": "C",
+                "text": "Repository"
+              },
+              {
+                "label": "D",
+                "text": "Pipe and filter"
+              }
+            ],
+            "answer": "C",
+            "explanation": "In the repository pattern all data in a system is managed in a central repository that is accessible to all system components, and components do not interact directly, only through the repository.",
+            "difficulty": "Easy",
+            "topic": "Repository architecture",
+            "source": "Slide 22"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "For which kind of system is the pipe and filter architecture described as not really suitable?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Batch data processing systems"
+              },
+              {
+                "label": "B",
+                "text": "Interactive systems"
+              },
+              {
+                "label": "C",
+                "text": "Transaction-based data processing systems"
+              },
+              {
+                "label": "D",
+                "text": "Compilers"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide states that the pipe and filter model is not really suitable for interactive systems. It is commonly used in data processing applications, both batch- and transaction-based.",
+            "difficulty": "Medium",
+            "topic": "Pipe and filter architecture",
+            "source": "Slides 29 and 30"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "How may transaction processing systems be organized, according to the slides?",
+            "options": [
+              {
+                "label": "A",
+                "text": "As a pipe and filter architecture, with components for input, processing and output"
+              },
+              {
+                "label": "B",
+                "text": "As an MVC architecture only"
+              },
+              {
+                "label": "C",
+                "text": "As a repository with no transaction manager"
+              },
+              {
+                "label": "D",
+                "text": "As a client-server architecture with no database"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slide says transaction processing systems may be organized as a pipe and filter architecture, with system components responsible for input, processing, and output.",
+            "difficulty": "Medium",
+            "topic": "Transaction processing systems",
+            "source": "Slide 39"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "Which of the following is NOT one of the layers the slides list for information systems?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The user interface"
+              },
+              {
+                "label": "B",
+                "text": "User communications"
+              },
+              {
+                "label": "C",
+                "text": "Information retrieval"
+              },
+              {
+                "label": "D",
+                "text": "Advertising"
+              }
+            ],
+            "answer": "D",
+            "explanation": "The layers listed are the user interface, user communications, information retrieval, and the system database. Advertising is a revenue stream in the business model lecture, not a layer here.",
+            "difficulty": "Easy",
+            "topic": "Information systems architecture",
+            "source": "Slide 42"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "In a compiler, which component walks the syntax tree and generates abstract machine code?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The lexical analyzer"
+              },
+              {
+                "label": "B",
+                "text": "The semantic analyzer"
+              },
+              {
+                "label": "C",
+                "text": "The code generator"
+              },
+              {
+                "label": "D",
+                "text": "The symbol table"
+              }
+            ],
+            "answer": "C",
+            "explanation": "The code generator walks the syntax tree and generates abstract machine code. The lexical analyzer converts tokens to an internal form, the semantic analyzer checks semantic correctness, and the symbol table holds information about names.",
+            "difficulty": "Easy",
+            "topic": "Compiler components",
+            "source": "Slide 50"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "What is the stated disadvantage of the client-server pattern?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Servers cannot be distributed across a network"
+              },
+              {
+                "label": "B",
+                "text": "Each service is a single point of failure, and performance may be unpredictable because it depends on the network"
+              },
+              {
+                "label": "C",
+                "text": "General functionality has to be implemented by every client"
+              },
+              {
+                "label": "D",
+                "text": "It cannot be used when the load on a system is variable"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The disadvantages on the slide are that each service is a single point of failure, so it is susceptible to denial of service attacks or server failure, that performance may be unpredictable because it depends on the network as well as the system, and that there may be management problems if servers are owned by different organizations.",
+            "difficulty": "Medium",
+            "topic": "Client-server architecture",
+            "source": "Slide 27"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "The output of the architectural design process is an architectural model that describes how the system is organized as a set of communicating components.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is the slide's own statement of what architectural design produces.",
+            "difficulty": "Easy",
+            "topic": "Architectural design",
+            "source": "Slide 4"
+          },
+          {
+            "id": "TF-002",
+            "statement": "In a layered architecture, a layer provides services to the layer below it.",
+            "answer": false,
+            "correction": "A layer provides services to the layer above it, so the lowest-level layers represent core services that are likely to be used throughout the system.",
+            "explanation": "The direction matters: services go upwards, and the lowest layers hold the core services.",
+            "difficulty": "Easy",
+            "topic": "Layered architecture",
+            "source": "Slide 17"
+          },
+          {
+            "id": "TF-003",
+            "statement": "In the repository pattern, the repository is a single point of failure, so problems in the repository affect the whole system.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is the first disadvantage listed on the slide, together with the difficulty of distributing the repository across several computers.",
+            "difficulty": "Easy",
+            "topic": "Repository architecture",
+            "source": "Slide 23"
+          },
+          {
+            "id": "TF-004",
+            "statement": "An architectural pattern should include information about when it is and when it is not useful.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide states that patterns should include information about when they are and when they are not useful, and that they may be represented using tabular and graphical descriptions.",
+            "difficulty": "Easy",
+            "topic": "Architectural patterns",
+            "source": "Slide 10"
+          },
+          {
+            "id": "TF-005",
+            "statement": "Fine-grain components are recommended when maintainability is the characteristic the architecture must support.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide gives fine-grain, replaceable components for maintainability, while large rather than fine-grain components are given for performance.",
+            "difficulty": "Medium",
+            "topic": "Architecture and system characteristics",
+            "source": "Slide 8"
+          },
+          {
+            "id": "TF-006",
+            "statement": "Compilers can be implemented using a composite of a repository and a pipe and filter model.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide says alternative architectural patterns may be used in a language processing system, and that compilers can be implemented using a composite of a repository and a pipe and filter model, with the symbol table as a repository for shared data.",
+            "difficulty": "Medium",
+            "topic": "Compiler architectures",
+            "source": "Slide 52"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "What is architectural design, and what are the advantages of an explicit architecture?",
+            "modelAnswer": "Architectural design is concerned with understanding how a software system should be organized and designing the overall structure of that system. It is the critical link between design and requirements engineering, because it identifies the main structural components in a system and the relationships between them, and its output is an architectural model describing the system as a set of communicating components. An explicit architecture gives three advantages: stakeholder communication, because it may be used as a focus of discussion by system stakeholders; system analysis, because it makes it possible to analyse whether the system can meet its non-functional requirements; and large-scale reuse, because the architecture may be reusable across a range of systems and product-line architectures may be developed.",
+            "keyPoints": [
+              "Architectural design designs the overall structure of the system.",
+              "It is the critical link between design and requirements engineering.",
+              "Output: an architectural model of communicating components.",
+              "Advantages: stakeholder communication, system analysis, large-scale reuse."
+            ],
+            "difficulty": "Easy",
+            "topic": "Architectural design",
+            "source": "Slides 4 and 6"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "How does the architecture support the non-functional characteristics of a system?",
+            "modelAnswer": "The architecture is where the non-functional characteristics are decided. For performance you localise critical operations, minimise communications, and use large rather than fine-grain components. For security you use a layered architecture with critical assets in the inner layers. For safety you localise safety-critical features in a small number of sub-systems. For availability you include redundant components and mechanisms for fault tolerance. For maintainability you use fine-grain, replaceable components. Notice that performance and maintainability pull in opposite directions, which is why the choice has to be made at the architecture rather than everywhere at once.",
+            "keyPoints": [
+              "Performance: localise critical operations, minimise communications, large components.",
+              "Security: layered, critical assets in inner layers.",
+              "Safety: localise safety-critical features in a few sub-systems.",
+              "Availability: redundancy and fault tolerance.",
+              "Maintainability: fine-grain, replaceable components."
+            ],
+            "difficulty": "Medium",
+            "topic": "Architecture and system characteristics",
+            "source": "Slide 8"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Describe the MVC pattern: what it separates, when it is used, and its advantages and disadvantages.",
+            "modelAnswer": "MVC separates presentation and interaction from the system data. The system is structured into three logical components that interact with each other: the Model manages the system data and the associated operations on that data, the View defines and manages how the data is presented to the user, and the Controller manages user interaction such as key presses and mouse clicks and passes these interactions to the View and the Model. It is used when there are multiple ways to view and interact with data, and also when the future requirements for interaction and presentation of data are unknown. Its advantage is that it allows the data to change independently of its representation and vice versa, and its disadvantage is that it can involve additional code and code complexity when the data model and interactions are simple.",
+            "keyPoints": [
+              "Separates presentation and interaction from the system data.",
+              "Model manages data, View presents it, Controller handles interaction.",
+              "Used with multiple views, or when future presentation requirements are unknown.",
+              "Advantage: data and representation change independently. Disadvantage: extra code for simple cases."
+            ],
+            "difficulty": "Medium",
+            "topic": "The MVC pattern",
+            "source": "Slides 11 and 12"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "Compare the repository pattern with the client-server pattern.",
+            "modelAnswer": "In a repository architecture all data in the system is managed in a central repository that is accessible to all system components, and components do not interact directly, only through the repository. It is used when large volumes of information are generated that have to be stored for a long time. Its advantages are that components can be independent, changes made by one component can be propagated to all components, and all data can be managed consistently because it is in one place. Its disadvantages are that the repository is a single point of failure, and that distributing the repository across several computers may be difficult. In a client-server architecture the functionality of the system is organized into services, with each service delivered from a separate server, and clients access those servers over a network. It is used when data in a shared database has to be accessed from a range of locations, and because servers can be replicated it may also be used when the load is variable. Its advantage is that servers can be distributed across a network and general functionality can be available to all clients, and its disadvantages are that each service is a single point of failure, performance depends on the network as well as the system, and there may be management problems if servers are owned by different organizations.",
+            "keyPoints": [
+              "Repository: one central store, components do not talk to each other.",
+              "Repository advantages: independence, propagation of changes, consistent data.",
+              "Repository disadvantages: single point of failure, hard to distribute.",
+              "Client-server: services on servers, clients over a network.",
+              "Client-server disadvantages: single point of failure per service, unpredictable performance, ownership problems."
+            ],
+            "difficulty": "Hard",
+            "topic": "Repository and client-server patterns",
+            "source": "Slides 22, 23, 26 and 27"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "What is the pipe and filter architecture, and what are its advantages and disadvantages?",
+            "modelAnswer": "In a pipe and filter architecture, functional transformations process their inputs to produce outputs. Each processing component, a filter, is discrete and carries out one type of data transformation, and the data flows through pipes from one component to another for processing. It is commonly used in data processing applications, both batch- and transaction-based, where inputs are processed in separate stages to generate related outputs, and when the transformations are sequential it is called a batch sequential model. It is not really suitable for interactive systems. Its advantages are that it is easy to understand and supports transformation reuse, its workflow style matches the structure of many business processes, evolution by adding transformations is straightforward, and it can be implemented as either a sequential or a concurrent system. Its disadvantage is that the format for data transfer has to be agreed upon between communicating transformations.",
+            "keyPoints": [
+              "Filters transform data, pipes carry it between them.",
+              "Used in data processing, batch and transaction based.",
+              "Not suitable for interactive systems.",
+              "Advantages: easy to understand, reuse, matches business workflows, easy to evolve, sequential or concurrent.",
+              "Disadvantage: the data format must be agreed between transformations."
+            ],
+            "difficulty": "Medium",
+            "topic": "Pipe and filter architecture",
+            "source": "Slides 29, 30 and 31"
+          }
+        ]
+      },
+      "lecture-04": {
+        "lectureId": "lecture-04",
+        "index": 3,
+        "title": "Software Testing",
+        "demo": false,
+        "source": "questions/software-engineering/lecture-04.md",
+        "counts": {
+          "mcq": 10,
+          "tf": 6,
+          "oral": 5,
+          "total": 21
+        },
+        "mcq": [
+          {
+            "id": "MCQ-001",
+            "question": "Are we building the product right is the question asked by which activity?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Verification"
+              },
+              {
+                "label": "B",
+                "text": "Validation"
+              },
+              {
+                "label": "C",
+                "text": "Debugging"
+              },
+              {
+                "label": "D",
+                "text": "Regression testing"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Verification asks are we building the product right, and the software should conform to its specification. Validation asks are we building the right product, and the software should do what the user really requires.",
+            "difficulty": "Easy",
+            "topic": "Verification versus validation",
+            "source": "Slide 5"
+          },
+          {
+            "id": "MCQ-002",
+            "question": "Which statement about software inspections is correct?",
+            "options": [
+              {
+                "label": "A",
+                "text": "They require the system to be executed with test data"
+              },
+              {
+                "label": "B",
+                "text": "They are static verification and do not require execution of a system"
+              },
+              {
+                "label": "C",
+                "text": "They can only be applied to the source code"
+              },
+              {
+                "label": "D",
+                "text": "They cannot discover errors in requirements"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Software inspections are concerned with analysis of the static system representation to discover problems, they do not require execution of a system, and they may be applied to any representation of the system, including requirements, design and test data.",
+            "difficulty": "Easy",
+            "topic": "Software inspections",
+            "source": "Slides 6 and 7"
+          },
+          {
+            "id": "MCQ-003",
+            "question": "Which of the following can inspections NOT check?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Conformance with a specification"
+              },
+              {
+                "label": "B",
+                "text": "Non-functional characteristics such as performance and usability"
+              },
+              {
+                "label": "C",
+                "text": "Anomalies in the design"
+              },
+              {
+                "label": "D",
+                "text": "Defects in the test data"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slide says inspections can check conformance with a specification but not conformance with the customer's real requirements, and inspections cannot check non-functional characteristics such as performance and usability.",
+            "difficulty": "Medium",
+            "topic": "Inspections and testing",
+            "source": "Slide 9"
+          },
+          {
+            "id": "MCQ-004",
+            "question": "According to the definition on the slides, testing is the process of doing what?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Executing a program with the intention of finding errors"
+              },
+              {
+                "label": "B",
+                "text": "Proving that a program has no errors"
+              },
+              {
+                "label": "C",
+                "text": "Reading the program to find anomalies"
+              },
+              {
+                "label": "D",
+                "text": "Running the program once to see that it starts"
+              }
+            ],
+            "answer": "A",
+            "explanation": "The slide quotes G. Myers: testing is the process of executing a program with the intention of finding errors. Reading the program to find anomalies is inspection, and proving absence of errors is impossible, as Dijkstra's line on the same slide says.",
+            "difficulty": "Easy",
+            "topic": "Program testing",
+            "source": "Slide 11"
+          },
+          {
+            "id": "MCQ-005",
+            "question": "What is a test suite?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The inputs devised to test a system"
+              },
+              {
+                "label": "B",
+                "text": "A set of test cases for a system"
+              },
+              {
+                "label": "C",
+                "text": "A story to be tested"
+              },
+              {
+                "label": "D",
+                "text": "The expected output of one test"
+              }
+            ],
+            "answer": "B",
+            "explanation": "A test suite is a set of test cases for a system. Test data are the inputs devised to test a system, a test scenario is a story to be tested, and a test case is a specification of the inputs and the expected output.",
+            "difficulty": "Easy",
+            "topic": "Terminology",
+            "source": "Slide 13"
+          },
+          {
+            "id": "MCQ-006",
+            "question": "Unit testing should focus on testing what?",
+            "options": [
+              {
+                "label": "A",
+                "text": "The functionality of objects or methods"
+              },
+              {
+                "label": "B",
+                "text": "Component interfaces"
+              },
+              {
+                "label": "C",
+                "text": "Component interactions"
+              },
+              {
+                "label": "D",
+                "text": "The customer's real requirements"
+              }
+            ],
+            "answer": "A",
+            "explanation": "Unit testing should focus on testing the functionality of objects or methods. Component testing focuses on component interfaces, and system testing focuses on component interactions.",
+            "difficulty": "Easy",
+            "topic": "Development testing",
+            "source": "Slide 18"
+          },
+          {
+            "id": "MCQ-007",
+            "question": "In automated unit testing, when is the test result reported as PASSED?",
+            "options": [
+              {
+                "label": "A",
+                "text": "When the test finishes without crashing"
+              },
+              {
+                "label": "B",
+                "text": "When the expected output is the same as the actual output"
+              },
+              {
+                "label": "C",
+                "text": "When the assertion evaluates to false"
+              },
+              {
+                "label": "D",
+                "text": "When the test was written before the code"
+              }
+            ],
+            "answer": "B",
+            "explanation": "The slides give two results: PASSED, when the expected output is the same as the actual output, and FAILED, when the expected output is different from the actual output.",
+            "difficulty": "Easy",
+            "topic": "Automated testing",
+            "source": "Slide 20"
+          },
+          {
+            "id": "MCQ-008",
+            "question": "Calling a binary search method with a parameter that is an unordered array is given as an example of which interface error?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Interface misuse"
+              },
+              {
+                "label": "B",
+                "text": "Interface misunderstanding"
+              },
+              {
+                "label": "C",
+                "text": "Timing error"
+              },
+              {
+                "label": "D",
+                "text": "Parameter interface error"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Interface misunderstanding is when a calling component embeds assumptions about the behaviour of the called component which are incorrect, and the slide's example is a binary search method called with an unordered array, where the search would then fail.",
+            "difficulty": "Medium",
+            "topic": "Interface errors",
+            "source": "Slide 28"
+          },
+          {
+            "id": "MCQ-009",
+            "question": "In test-driven development, when do you move on to the next increment?",
+            "options": [
+              {
+                "label": "A",
+                "text": "When the design for the increment is complete"
+              },
+              {
+                "label": "B",
+                "text": "When the code that you have developed passes its test"
+              },
+              {
+                "label": "C",
+                "text": "When the whole system has been integrated"
+              },
+              {
+                "label": "D",
+                "text": "When the release testing team approves it"
+              }
+            ],
+            "answer": "B",
+            "explanation": "You develop code incrementally, along with a test for that increment, and you do not move on to the next increment until the code that you have developed passes its test.",
+            "difficulty": "Easy",
+            "topic": "Test-driven development",
+            "source": "Slide 32"
+          },
+          {
+            "id": "MCQ-010",
+            "question": "What is regression testing?",
+            "options": [
+              {
+                "label": "A",
+                "text": "Testing a system for the first time before release"
+              },
+              {
+                "label": "B",
+                "text": "Running all your tests after every change, to check that changes have not broken previously working code"
+              },
+              {
+                "label": "C",
+                "text": "Testing only the code that was changed"
+              },
+              {
+                "label": "D",
+                "text": "Testing the system in the user's own environment"
+              }
+            ],
+            "answer": "B",
+            "explanation": "Regression testing is running all your tests after every change, and it checks that changes have not broken previously working code. All tests are rerun every time a change is made, and they must run successfully before the change is committed.",
+            "difficulty": "Easy",
+            "topic": "Regression testing",
+            "source": "Slide 35"
+          }
+        ],
+        "tf": [
+          {
+            "id": "TF-001",
+            "statement": "Software inspections do not require execution of a system.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide states that inspections do not require execution of a system, and that they may be applied to any representation of the system.",
+            "difficulty": "Easy",
+            "topic": "Software inspections",
+            "source": "Slide 7"
+          },
+          {
+            "id": "TF-002",
+            "statement": "Inspections and testing are opposing verification techniques, so a project should choose one of them.",
+            "answer": false,
+            "correction": "Inspections and testing are complementary and not opposing verification techniques, and both should be used during the V&V process.",
+            "explanation": "The slide is explicit that the two are complementary, because each covers something the other cannot: inspections reach the documents and the static representation, and testing exercises the running system.",
+            "difficulty": "Easy",
+            "topic": "Inspections and testing",
+            "source": "Slide 9"
+          },
+          {
+            "id": "TF-003",
+            "statement": "Testing can show the presence of bugs but never their absence.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "This is Dijkstra's statement as quoted on the slide, and it is the reason testing is defined by its intention of finding errors rather than by proving correctness.",
+            "difficulty": "Easy",
+            "topic": "Program testing",
+            "source": "Slide 11"
+          },
+          {
+            "id": "TF-004",
+            "statement": "Exhaustive testing tries to find all errors by using every possible input.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide defines exhaustive testing as a way of testing which tries to find all errors by using every possible input.",
+            "difficulty": "Easy",
+            "topic": "Exhaustive testing",
+            "source": "Slide 31"
+          },
+          {
+            "id": "TF-005",
+            "statement": "Component testing should focus on testing component interactions.",
+            "answer": false,
+            "correction": "Component testing should focus on testing component interfaces. System testing should focus on testing component interactions.",
+            "explanation": "The three levels each have their own focus: unit testing on functionality, component testing on interfaces, and system testing on interactions.",
+            "difficulty": "Medium",
+            "topic": "Development testing",
+            "source": "Slide 18"
+          },
+          {
+            "id": "TF-006",
+            "statement": "In a manual testing process regression testing is expensive, but with automated testing it is simple and straightforward.",
+            "answer": true,
+            "correction": "N/A",
+            "explanation": "The slide says exactly this, and adds that all tests are rerun every time a change is made and must run successfully before the change is committed.",
+            "difficulty": "Easy",
+            "topic": "Regression testing",
+            "source": "Slide 35"
+          }
+        ],
+        "oral": [
+          {
+            "id": "ORAL-001",
+            "question": "Explain the difference between verification and validation, and say which is the more general process.",
+            "modelAnswer": "Verification asks are we building the product right, and it means the software should conform to its specification. Validation asks are we building the right product, and it means the software should do what the user really requires. Validation is a more general process than verification. Together, verification and validation are intended to show that a system conforms to its specification and meets the requirements of the system customer, and they involve checking and review processes and system testing.",
+            "keyPoints": [
+              "Verification: are we building the product right, conformance to specification.",
+              "Validation: are we building the right product, doing what the user requires.",
+              "Validation is the more general process.",
+              "V&V shows conformance to specification and meeting the customer's requirements."
+            ],
+            "difficulty": "Easy",
+            "topic": "Verification and validation",
+            "source": "Slides 4 and 5"
+          },
+          {
+            "id": "ORAL-002",
+            "question": "What are software inspections, and why are inspections and testing both needed?",
+            "modelAnswer": "Software inspections involve people examining the source representation with the aim of discovering anomalies and defects. They do not require execution of a system, they may be applied to any representation of the system such as requirements, design or test data, and they are a very effective technique for discovering errors. Both are needed because inspections and testing are complementary and not opposing verification techniques: inspections can check conformance with a specification but not conformance with the customer's real requirements, and inspections cannot check non-functional characteristics such as performance and usability. So both should be used during the V&V process.",
+            "keyPoints": [
+              "Inspections: people examine the representation, no execution needed.",
+              "They apply to any representation and are very effective for finding errors.",
+              "Inspections cannot check the customer's real requirements or non-functional characteristics.",
+              "Inspections and testing are complementary; use both."
+            ],
+            "difficulty": "Medium",
+            "topic": "Inspections and testing",
+            "source": "Slides 6, 7 and 9"
+          },
+          {
+            "id": "ORAL-003",
+            "question": "Explain the three levels of development testing and what each one focuses on.",
+            "modelAnswer": "Development testing includes all testing activities carried out by the team developing the system, and it has three levels. Unit testing tests individual components in isolation, and it should focus on testing the functionality of objects or methods. Component testing is where several individual units are integrated to create composite components, and it should focus on testing component interfaces, because software components are often composite components accessed through a defined interface. System testing is where some or all of the components in a system are integrated and the system is tested as a whole, and it should focus on testing component interactions. System testing also differs from component testing because reusable and off-the-shelf components may be integrated at that stage, and because it is a collective rather than an individual process.",
+            "keyPoints": [
+              "Unit testing: individual components in isolation, functionality of objects or methods.",
+              "Component testing: units integrated into components, focus on interfaces.",
+              "System testing: the integrated system, focus on component interactions.",
+              "System testing can involve bought-in components and is collective."
+            ],
+            "difficulty": "Medium",
+            "topic": "Development testing",
+            "source": "Slide 18"
+          },
+          {
+            "id": "ORAL-004",
+            "question": "What is test-driven development, and what are its benefits?",
+            "modelAnswer": "Test-driven development is an approach to program development in which you inter-leave testing and code development. You develop code incrementally along with a test for that increment, and you do not move on to the next increment until the code that you have developed passes its test. It was introduced as part of agile methods such as Extreme Programming, but it can also be used in plan-driven development processes. It has four benefits. Code coverage: every code segment written has at least one associated test, and code is tested as it is written so defects are discovered early. Regression testing: a regression test suite is developed incrementally as the program is developed. Simplified debugging: when a test fails it should be obvious where the problem lies, because the newly written code needs to be checked and modified. System documentation: the tests themselves are a form of documentation that describes what the code should be doing.",
+            "keyPoints": [
+              "Testing and code development are inter-leaved.",
+              "Do not move on until the code passes its test.",
+              "Benefits: code coverage, regression testing, simplified debugging, system documentation."
+            ],
+            "difficulty": "Medium",
+            "topic": "Test-driven development",
+            "source": "Slides 32 and 34"
+          },
+          {
+            "id": "ORAL-005",
+            "question": "What is regression testing, and how is debugging different from testing?",
+            "modelAnswer": "Regression testing is running all your tests after every change, and it is testing the system to check that changes have not broken previously working code. In a manual testing process it is expensive, but with automated testing it is simple and straightforward: all tests are rerun every time a change is made to the program, and the tests must run successfully before the change is committed. Debugging is a different process from testing. Verification and validation is concerned with establishing the existence of defects in a program, while debugging is concerned with locating and repairing these errors, and it involves formulating a hypothesis about program behaviour and then testing these hypotheses to find the system error.",
+            "keyPoints": [
+              "Regression testing reruns all tests after every change.",
+              "It checks that previously working code has not been broken.",
+              "Cheap with automation; tests must pass before a change is committed.",
+              "Testing establishes that defects exist; debugging locates and repairs them by testing hypotheses."
+            ],
+            "difficulty": "Medium",
+            "topic": "Regression testing and debugging",
+            "source": "Slides 35 and 36"
+          }
+        ]
+      }
+    }
+  }
+});
