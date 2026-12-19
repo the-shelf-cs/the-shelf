@@ -7,10 +7,15 @@
   "use strict";
 
   var STORE_KEY = "study-shelf:v1";
-  var gsap = window.gsap || null;
+  var FLIP_KEY = "study-shelf:flipped";
   var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   var narrowMQ = window.matchMedia("(max-width: 860px)");
-  var anim = !!(gsap && !reduceMQ.matches);
+  var anim = !reduceMQ.matches;
+
+  /* How wide a figure is drawn, so the browser picks the smallest rendition
+     that still looks sharp: the 44rem reading column on a wide screen, the
+     full width on a phone. */
+  var FIG_SIZES = "(min-width: 1180px) 660px, (min-width: 720px) calc(100vw - 7rem), calc(100vw - 4rem)";
 
   var app = document.getElementById("app");
   var main = document.getElementById("main");
@@ -18,7 +23,7 @@
   /* ---------------------------------------------------------------- storage */
 
   var store = (function () {
-    var d = { theme: null, last: {}, read: {}, mode: {} };
+    var d = { theme: null, last: {}, read: {}, mode: {}, score: {} };
     try {
       var raw = window.localStorage.getItem(STORE_KEY);
       if (raw) {
@@ -28,6 +33,7 @@
           if (v.last && typeof v.last === "object") d.last = v.last;
           if (v.read && typeof v.read === "object") d.read = v.read;
           if (v.mode && typeof v.mode === "object") d.mode = v.mode;
+          if (v.score && typeof v.score === "object") d.score = v.score;
         }
       }
     } catch (e) { /* storage blocked: run without memory */ }
@@ -48,6 +54,25 @@
     var list = store.read[slug];
     return Array.isArray(list) && list.indexOf(i) !== -1;
   }
+  /* How a question set went: one entry per question answered, 1 for right and
+     0 for wrong, kept per subject and set. Nothing leaves the browser. */
+  function scoreKey(slug, setId) { return slug + "/" + setId; }
+  function scoreSummary(slug, setId) {
+    var m = store.score[scoreKey(slug, setId)];
+    if (!m) return null;
+    var ids = Object.keys(m);
+    if (!ids.length) return null;
+    var correct = 0;
+    ids.forEach(function (id) { if (m[id]) correct++; });
+    return { answered: ids.length, correct: correct };
+  }
+  function recordAnswer(slug, setId, qid, right) {
+    var k = scoreKey(slug, setId);
+    var m = store.score[k] || (store.score[k] = {});
+    m[qid] = right ? 1 : 0;
+    persist(true);
+  }
+
   function markRead(slug, i) {
     if (!Array.isArray(store.read[slug])) store.read[slug] = [];
     if (store.read[slug].indexOf(i) === -1) {
@@ -117,20 +142,230 @@
     svg.appendChild(p);
     return svg;
   }
+  function svgTick() {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 20 20");
+    svg.setAttribute("width", "12");
+    svg.setAttribute("height", "12");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2.2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", "M4 10.5l4 4 8-9");
+    svg.appendChild(p);
+    return svg;
+  }
+
   /* Images in a figure carry their real pixel size, so the page reserves the
      space before the file arrives and nothing jumps while you read.
-     The sizes come from assets/figures.js, built by tools/build-figures.mjs. */
-  function fitFigures(root) {
+     Each one is also upgraded to a <picture>: AVIF first, then WebP, at three
+     widths, with the original PNG left as the fallback. Both lists come from
+     assets/figures.js, built by tools/build-figures.mjs. */
+  function upgradeFigures(root) {
     var sizes = window.FIGURE_SIZES || null;
-    var imgs = root.querySelectorAll("img");
-    Array.prototype.forEach.call(imgs, function (img) {
+    var variants = window.FIGURE_VARIANTS || null;
+    Array.prototype.forEach.call(root.querySelectorAll("img"), function (img) {
       if (!img.getAttribute("decoding")) img.setAttribute("decoding", "async");
       if (!img.getAttribute("loading")) img.setAttribute("loading", "lazy");
-      if (!sizes) return;
-      var s = sizes[img.getAttribute("src")];
-      if (s && s.length === 2 && !img.getAttribute("width")) {
-        img.setAttribute("width", s[0]);
-        img.setAttribute("height", s[1]);
+      var src = img.getAttribute("src");
+      var size = sizes && sizes[src];
+      var v = variants && variants[src];
+      if (size && size.length === 2) {
+        if (!img.getAttribute("width")) img.setAttribute("width", size[0]);
+        if (!img.getAttribute("height")) img.setAttribute("height", size[1]);
+      }
+      var frame = img.closest ? img.closest(".figure__frame") : null;
+
+      /* Which plate the figure sits on, and whether the dark theme inverts it.
+         This is a property of the picture, not of the renditions: a tree that
+         has never run tools/build-figures.mjs has no renditions at all, and
+         its figures still need the right plate in the dark theme. */
+      if (v && v.plain) {
+        if (frame) frame.classList.add("figure__frame--plain");
+      } else if (v && v.paper) {
+        if (frame) frame.classList.add("figure__frame--paper");
+      }
+
+      if (frame) enableZoom(img, frame);
+      if (!v || !img.parentNode) return;
+
+      /* The original PNG in src is the one file that is always there.
+         Renditions are generated, so a tree that has not been through
+         tools/build-figures.mjs has none: figures.js then lists none and the
+         PNG is used at full size. If a listed rendition is missing anyway (a
+         file deleted after the build, a deploy that skipped it), the browser
+         picks that <source> and reports the failure on the img — which never
+         falls back to src by itself — so the handler drops the <source>s and
+         loads the PNG. A missing rendition costs weight, never the figure. */
+      var original = src;
+      var dropped = false;
+      img.addEventListener("error", function () {
+        if (dropped) return;
+        dropped = true;
+        var pic = img.parentNode;
+        if (pic && pic.tagName === "PICTURE") {
+          Array.prototype.forEach.call(pic.querySelectorAll("source"), function (s) {
+            s.parentNode.removeChild(s);
+          });
+        }
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        if (img.getAttribute("src") !== original) img.setAttribute("src", original);
+      });
+
+      var rend = v.rend || null;
+      var sources = rend ? [
+        ["image/avif", "avif", rend.avif || []],
+        ["image/webp", "webp", rend.webp || []]
+      ].filter(function (pair) { return pair[2].length; }) : [];
+      if (!sources.length) return;
+
+      var stem = src.replace(/\.[a-z0-9]+$/i, "");
+      var picture = document.createElement("picture");
+      sources.forEach(function (pair) {
+        var source = document.createElement("source");
+        source.type = pair[0];
+        source.setAttribute("srcset", pair[2].map(function (w) {
+          return stem + ".w" + w + "." + pair[1] + " " + w + "w";
+        }).join(", "));
+        source.setAttribute("sizes", FIG_SIZES);
+        picture.appendChild(source);
+      });
+      img.setAttribute("sizes", FIG_SIZES);
+      img.parentNode.insertBefore(picture, img);
+      picture.appendChild(img);
+    });
+  }
+
+  /* ------------------------------------------------------------ figure zoom */
+
+  /* A slide is dense, and the reading column is 44rem wide: the smallest type
+     on a lecture slide is not readable there. Clicking a figure (or Enter on
+     it) opens the same picture over the page, at its own size and scrollable,
+     keeping the plate and inversion it had inline so the zoomed view never
+     changes colour under the reader. */
+  var ZOOM = { root: null, stage: null, img: null, nat: { w: 0, h: 0 }, scale: 1, fit: true, from: null };
+
+  function zoomName(img) {
+    var alt = (img.getAttribute("alt") || "").trim();
+    if (alt) return alt;
+    var fig = img.closest ? img.closest("figure") : null;
+    var cap = fig ? fig.querySelector("figcaption") : null;
+    return (cap && cap.textContent.trim()) || "Figure";
+  }
+
+  function zoomApply() {
+    var img = ZOOM.img;
+    if (!img) return;
+    if (ZOOM.fit) {
+      img.style.width = "";
+      img.style.maxWidth = "100%";
+      img.style.maxHeight = "calc(100vh - 9rem)";
+    } else {
+      img.style.maxWidth = "none";
+      img.style.maxHeight = "none";
+      img.style.width = ZOOM.nat.w ? Math.round(ZOOM.nat.w * ZOOM.scale) + "px" : "auto";
+    }
+  }
+
+  function closeZoom() {
+    if (!ZOOM.root) return;
+    if (ZOOM.root.parentNode) ZOOM.root.parentNode.removeChild(ZOOM.root);
+    document.documentElement.classList.remove("zoom-open");
+    var back = ZOOM.from;
+    ZOOM.root = ZOOM.stage = ZOOM.img = null;
+    ZOOM.from = null;
+    if (back && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function openZoom(img, frame) {
+    closeZoom();
+    var src = img.currentSrc || img.getAttribute("src");
+    if (!src) return;
+    var name = zoomName(img);
+    ZOOM.from = img;
+    ZOOM.scale = 1;
+    ZOOM.fit = true;
+
+    var big = h("img", { class: "zoom__img", src: src, alt: img.getAttribute("alt") || "" });
+    ZOOM.img = big;
+    ZOOM.nat = { w: img.naturalWidth || Number(img.getAttribute("width")) || 0, h: img.naturalHeight || 0 };
+
+    var stage = h("div", { class: "zoom__stage" }, [big]);
+    var bar = h("div", { class: "zoom__bar" });
+    var cap = h("p", { class: "zoom__cap", text: name });
+
+    var btn = function (text, label, on) {
+      var b = h("button", { class: "zoom__btn", type: "button", text: text, "aria-label": label || text });
+      b.addEventListener("click", on);
+      return b;
+    };
+    var zoomBy = function (dir) {
+      ZOOM.fit = false;
+      ZOOM.scale = Math.min(4, Math.max(0.5, ZOOM.scale * (dir > 0 ? 1.25 : 0.8)));
+      zoomApply();
+    };
+    var fit = btn("Fit", "Fit the figure to the screen", function () { ZOOM.fit = true; zoomApply(); });
+    var actual = btn("1:1", "Show the figure at its own pixel size", function () { ZOOM.fit = false; ZOOM.scale = 1; zoomApply(); });
+    var out = btn("−", "Zoom out", function () { zoomBy(-1); });
+    var into = btn("+", "Zoom in", function () { zoomBy(1); });
+    var shut = btn("Close", "Close the enlarged figure", closeZoom);
+    bar.appendChild(h("span", { class: "zoom__tools" }, [out, into, fit, actual]));
+    bar.appendChild(shut);
+
+    var root = h("div", {
+      class: "zoom" + (frame && frame.classList.contains("figure__frame--paper") ? " zoom--paper" : "") +
+        (frame && frame.classList.contains("figure__frame--plain") ? " zoom--plain" : ""),
+      role: "dialog", "aria-modal": "true", "aria-label": "Enlarged figure: " + name
+    }, [bar, stage, cap]);
+    ZOOM.root = root;
+    ZOOM.stage = stage;
+
+    root.addEventListener("mousedown", function (e) { if (e.target === root || e.target === stage) closeZoom(); });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); closeZoom(); return; }
+      if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomBy(1); return; }
+      if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomBy(-1); return; }
+      if (e.key === "0") { e.preventDefault(); ZOOM.fit = true; zoomApply(); return; }
+      if (e.key === "Tab") {
+        var items = Array.prototype.slice.call(root.querySelectorAll("button"));
+        var at = items.indexOf(document.activeElement);
+        if (!items.length) return;
+        if (e.shiftKey && at <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (!e.shiftKey && at === items.length - 1) { e.preventDefault(); items[0].focus(); }
+      }
+    });
+
+    document.body.appendChild(root);
+    document.documentElement.classList.add("zoom-open");
+    zoomApply();
+    /* The rendition on the page is already in cache; the original carries the
+       detail the zoom exists for, so it is swapped in once it has loaded. */
+    var original = img.getAttribute("src");
+    if (original && original !== src) {
+      var pre = new Image();
+      pre.onload = function () { if (ZOOM.img && ZOOM.img.parentNode) ZOOM.img.src = original; };
+      pre.src = original;
+    }
+    try { shut.focus(); } catch (e) {}
+  }
+
+  /* Clicking the picture is the obvious gesture; the keyboard gets the same
+     thing through Enter or Space on a focused figure. */
+  function enableZoom(img, frame) {
+    if (img.getAttribute("data-zoom")) return;
+    img.setAttribute("data-zoom", "on");
+    img.setAttribute("tabindex", "0");
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", "Enlarge figure: " + zoomName(img));
+    img.addEventListener("click", function () { openZoom(img, frame); });
+    img.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        openZoom(img, frame);
       }
     });
   }
@@ -168,21 +403,37 @@
 
   /* --------------------------------------------------------------- subjects */
 
+  /* Every subject starts as one line in window.SHELF_INDEX (content/index.js):
+     the cover, the lecture count, the practice papers. The book itself —
+     lectures, sections, figures — is a separate file that arrives only when the
+     subject is opened, and then replaces its line in this list. */
+  function subjectMeta(slug) {
+    var list = window.SHELF_INDEX || [];
+    for (var i = 0; i < list.length; i++) if (list[i].slug === slug) return list[i];
+    return null;
+  }
   function listSubjects() {
     var bag = window.SUBJECTS || {};
-    return Object.keys(bag)
-      .map(function (k) {
-        var s = bag[k] || {};
-        s.slug = s.slug || k;
-        if (!Array.isArray(s.lectures)) s.lectures = [];
-        return s;
-      })
-      .sort(function (a, b) {
-        var ao = typeof a.order === "number" ? a.order : 999;
-        var bo = typeof b.order === "number" ? b.order : 999;
-        if (ao !== bo) return ao - bo;
-        return String(a.title || a.slug).localeCompare(String(b.title || b.slug));
+    var out = [];
+    var seen = {};
+    (window.SHELF_INDEX || []).forEach(function (m) {
+      seen[m.slug] = true;
+      out.push(bag[m.slug] || {
+        slug: m.slug, title: m.title, subtitle: m.subtitle, kicker: m.kicker,
+        accent: m.accent, order: m.order, dir: m.dir, demo: m.demo,
+        practice: m.practice || {}, lectureCount: m.lectureCount,
+        titles: m.titles || [], lectures: null
       });
+    });
+    Object.keys(bag).forEach(function (k) {
+      if (!seen[k]) out.push(bag[k]);
+    });
+    return out.sort(function (a, b) {
+      var ao = typeof a.order === "number" ? a.order : 999;
+      var bo = typeof b.order === "number" ? b.order : 999;
+      if (ao !== bo) return ao - bo;
+      return String(a.title || a.slug).localeCompare(String(b.title || b.slug));
+    });
   }
   function findSubject(slug) {
     var all = listSubjects();
@@ -190,10 +441,24 @@
     return null;
   }
   function countLabel(subject) {
-    var n = (subject && subject.lectures ? subject.lectures : []).length;
+    var n = subject && subject.lectures ? subject.lectures.length : ((subject && subject.lectureCount) || 0);
     var L = labelsFor(subject);
     return n === 0 ? L.noLectures : L.lectures(n);
   }
+  function bookMeta(s, lectures, L) {
+    var parts = [countLabel(s)];
+    if (lectures.length) parts.push(L.minutes(totalMinutes(lectures)));
+    var read = 0;
+    lectures.forEach(function (l, i) { if (isRead(s.slug, i)) read++; });
+    if (read) parts.push(L.readCount(read, lectures.length));
+    return parts.join(" · ");
+  }
+
+  function scoreSuffix(slug, set, L) {
+    var sum = scoreSummary(slug, set.lectureId);
+    return sum ? " · " + L.scored(sum.correct, set.counts.total) : "";
+  }
+
   function accentFor(s) {
     return (s && s.accent) || "#a9482a";
   }
@@ -247,7 +512,24 @@
       minutes: function (n) { return n + " min"; },
       lectureOf: function (i, n) { return "Lecture " + i + " / " + n; },
       lectureTag: function (i) { return "Lecture " + pad(i); },
-      noLectures: "No lectures in this subject yet."
+      noLectures: "No lectures in this subject yet.",
+
+      practicePaper: "Practice paper",
+      practicePapers: "Practice papers",
+      paper: "Paper",
+      paperAndKey: "Paper and answer key",
+      paperLede: "Try the paper with answers hidden until you check or reveal them.",
+      tryPaper: "Try the paper",
+      scannedPaper: "Scanned paper and answer key",
+      readCount: function (n, total) { return n + " of " + total + " read"; },
+      scoreLine: function (a, c, total) { return a + " of " + total + " answered · " + c + " correct"; },
+      scored: function (c, total) { return "Score " + c + "/" + total; },
+      checkYourself: "Check yourself",
+      checkYourselfNote: "Answer the questions on this lecture while it is still fresh.",
+      questionsOn: function (n) { return n + (n === 1 ? " question" : " questions") + " on this lecture"; },
+      lastRead: "Last read",
+      arabicTag: "Arabic",
+      arabicHint: "Arabic explanation available"
     },
     ar: {
       bigPicture: "الصورة الكبيرة",
@@ -295,9 +577,30 @@
       minutes: function (n) { return n + " دقيقة"; },
       lectureOf: function (i, n) { return "المحاضرة " + i + " من " + n; },
       lectureTag: function (i) { return "المحاضرة " + pad(i); },
-      noLectures: "لا توجد محاضرات في هذه المادة بعد."
+      noLectures: "لا توجد محاضرات في هذه المادة بعد.",
+
+      practicePaper: "ورقة تدريب",
+      practicePapers: "أوراق التدريب",
+      paper: "ورقة",
+      paperAndKey: "الورقة ونموذج الإجابة",
+      paperLede: "جرّب الورقة والإجابات مخفية لحد ما تتحقق منها أو تعرضها.",
+      tryPaper: "جرّب الورقة",
+      scannedPaper: "الورقة الممسوحة ونموذج الإجابة",
+      readCount: function (n, total) { return n + " من " + total + " مقروءة"; },
+      scoreLine: function (a, c, total) { return "أجبت " + a + " من " + total + " · " + c + " صح"; },
+      scored: function (c, total) { return "نتيجة " + c + "/" + total; },
+      checkYourself: "اختبر نفسك",
+      checkYourselfNote: "حل أسئلة المحاضرة وهي لسه طازة في دماغك.",
+      questionsOn: function (n) { return n + " سؤال على المحاضرة"; },
+      lastRead: "آخر قراءة",
+      arabicTag: "عربي",
+      arabicHint: "شرح بالعربية متاح"
     }
   };
+  /* The interface stays English in both reading modes, by decision: the Arabic
+     explanation translates the lecture, not the furniture around it. The `ar`
+     table below is kept for a subject that is itself right to left; no subject
+     sets `dir` today, so nothing here reaches the page. */
   function labelsFor(s, lec) {
     var dir = (lec && lec.dir) || (s && s.dir);
     var base = dir === "rtl" ? LABELS.ar : LABELS.en;
@@ -321,18 +624,28 @@
 
   function parseHash() {
     var raw = (window.location.hash || "").replace(/^#/, "");
-    var m = /^\/s\/([^/]+)(?:\/l\/(\d+))?\/?$/.exec(raw);
+    var m = /^\/s\/([^/]+)(?:\/l\/(\d+)(?:\/s\/([^/]+))?)?\/?$/.exec(raw);
     if (m) {
       var idx = m[2] ? parseInt(m[2], 10) : 0;
-      return { view: m[2] === undefined ? "contents" : "lecture", slug: decodeURIComponent(m[1]), index: isNaN(idx) ? 0 : idx };
+      return {
+        view: m[2] === undefined ? "contents" : "lecture",
+        slug: decodeURIComponent(m[1]),
+        index: isNaN(idx) ? 0 : idx,
+        anchor: m[3] ? decodeURIComponent(m[3]) : null
+      };
     }
     m = /^\/s\/([^/]+)\/practice\/([^/]+)\/?$/.exec(raw);
     if (m) return { view: "practice", slug: decodeURIComponent(m[1]), paperId: decodeURIComponent(m[2]) };
     /* #/s/<slug>/q        → all the subject's question sets
        #/s/<slug>/q/<id>   → one lecture or practice question set */
-    m = /^\/s\/([^/]+)\/q(?:\/([^/]+))?\/?$/.exec(raw);
+    m = /^\/s\/([^/]+)\/q(?:\/([^/]+))?(?:\/q\/([^/]+))?\/?$/.exec(raw);
     if (m) {
-      return { view: "questions", slug: decodeURIComponent(m[1]), setId: m[2] ? decodeURIComponent(m[2]) : null };
+      return {
+        view: "questions",
+        slug: decodeURIComponent(m[1]),
+        setId: m[2] ? decodeURIComponent(m[2]) : null,
+        qid: m[3] ? decodeURIComponent(m[3]) : null
+      };
     }
     return { view: "home" };
   }
@@ -341,7 +654,20 @@
   var reader = null;          // active lecture state
   var lastKey = null;
 
+  /* Put a search hit on screen: scroll it clear of the sticky header and move
+     focus to it, so a keyboard reader lands on the matched section rather than
+     at the top of a long page. */
+  function jumpTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + (window.scrollY || 0) - 84;
+    window.scrollTo(0, Math.max(0, top));
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+  }
+
   function swap(node, meta, onMount) {
+    closeZoom();
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
     reader = null;
     app.innerHTML = "";
@@ -355,18 +681,101 @@
     if (onMount) onMount(node);
   }
 
+  /* ---------------------------------------------------------------- loading */
+
+  /* Each book, the figure table and each question bank is one <script> that is
+     added the first time a route needs it, then kept for the rest of the visit.
+     No fetch, no build step: the files stay plain scripts that register
+     themselves on window, so the site still works when opened from disk. */
+  var pending = {};
+
+  function loadScript(src) {
+    if (pending[src]) return pending[src];
+    pending[src] = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.async = false;
+      s.onload = function () { resolve(); };
+      s.onerror = function () {
+        delete pending[src];
+        reject(new Error("Could not load " + src));
+      };
+      document.head.appendChild(s);
+    });
+    return pending[src];
+  }
+
+  function loadBook(slug) {
+    var meta = subjectMeta(slug);
+    var figures = window.FIGURE_VARIANTS
+      ? Promise.resolve()
+      : loadScript("assets/figures.js").catch(function () {});
+    /* which sets exist, so a contents page can list its questions and a lecture
+       can show its count, without any question text */
+    var sets = window.QUESTION_INDEX
+      ? Promise.resolve()
+      : loadScript("questions/index.js").catch(function () {});
+    var ready = window.SUBJECTS && window.SUBJECTS[slug];
+    if (ready && Array.isArray(ready.lectures)) {
+      return Promise.all([figures, sets]).then(function () { return ready; });
+    }
+    if (!meta) return Promise.reject(new Error("Unknown subject: " + slug));
+    return Promise.all([loadScript("content/" + meta.file), figures, sets]).then(function () {
+      var s = window.SUBJECTS && window.SUBJECTS[slug];
+      if (!s) throw new Error("content/" + meta.file + " did not register " + slug);
+      return s;
+    });
+  }
+
+  function loadQuestions(slug) {
+    if (window.QUESTION_BANK && window.QUESTION_BANK[slug]) return Promise.resolve();
+    return loadScript("questions/" + slug + ".js").catch(function () {});
+  }
+
+  /* Hovering or focusing a cover starts the download, so the click feels
+     instant and a visitor who never opens the book pays nothing. */
+  function prefetch(slug) {
+    var meta = subjectMeta(slug);
+    if (!meta || (window.SUBJECTS && window.SUBJECTS[slug])) return;
+    if (pending["content/" + meta.file]) return;
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.as = "script";
+    link.href = "content/" + meta.file;
+    document.head.appendChild(link);
+  }
+
+  /* ---------------------------------------------------------------- routing */
+
+  var navToken = 0;
+
   function go() {
+    var token = ++navToken;
     var r = parseHash();
 
     if (r.view === "home") {
-      swap(buildHome(), { view: "home", accent: "#a9482a", title: "The Shelf · Computer Science, Mansoura" }, mountHome);
+      swap(buildHome(), { view: "home", accent: "#a9482a", title: "The Shelf · Computer Science, Mansoura" }, null);
       window.scrollTo(0, 0);
       return;
     }
 
-    var subject = findSubject(r.slug);
-    if (!subject) { window.location.replace("#/"); return; }
+    var meta = subjectMeta(r.slug);
+    if (!meta) { window.location.replace("#/"); return; }
 
+    var loaded = window.SUBJECTS && window.SUBJECTS[r.slug];
+    if (loaded && Array.isArray(loaded.lectures)) { render(r, loaded, token); return; }
+
+    /* First visit in this page load: draw the frame from the manifest, with the
+       real title, while the book arrives. A slow connection never shows blank. */
+    showPending(r, meta);
+    loadBook(r.slug).then(function (subject) {
+      if (token === navToken) render(r, subject, token);
+    }).catch(function () {
+      if (token === navToken) showFailed(r, meta);
+    });
+  }
+
+  function render(r, subject, token) {
     if (r.view === "contents") {
       swap(buildContents(subject), {
         view: "contents",
@@ -385,6 +794,14 @@
       }
       var set = r.setId ? questionSetById(subject.slug, r.setId) : null;
       if (r.setId && !set) { window.location.replace("#/s/" + encodeURIComponent(subject.slug)); return; }
+      /* The question text lives in its own file: fetch it before drawing a set. */
+      if (set && !(window.QUESTION_BANK && window.QUESTION_BANK[subject.slug])) {
+        showPending(r, subjectMeta(subject.slug));
+        loadQuestions(subject.slug).then(function () {
+          if (token === navToken) render(r, subject, token);
+        });
+        return;
+      }
       swap(buildQuestions(subject, set), {
         view: "questions",
         accent: accentFor(subject),
@@ -392,6 +809,7 @@
           " · " + (subject.title || subject.slug)
       }, null);
       window.scrollTo(0, 0);
+      if (r.qid) jumpTo("q-" + r.qid);
       return;
     }
 
@@ -415,12 +833,58 @@
       if (oldId) { window.location.replace(practiceHref(subject.slug, oldId)); return; }
     }
     if (!lec) { window.location.replace("#/s/" + encodeURIComponent(subject.slug)); return; }
-    var built = buildLecture(subject, r.index);
+    var built = buildLecture(subject, r.index, null, r.anchor);
     swap(built.el, {
       view: "lecture",
       accent: accentFor(subject),
       title: (lec.title || "Lecture " + (r.index + 1)) + " · " + (subject.title || subject.slug)
     }, built.mount);
+  }
+
+  /* The frame of a page whose book is still on its way: the real title, the
+     real breadcrumb, and a quiet note, so nothing jumps when the text lands. */
+  function showPending(r, meta) {
+    meta = meta || {};
+    var onLecture = r.view === "lecture" || r.view === "practice";
+    var title = meta.title || r.slug;
+    var head = (r.view === "lecture" && meta.titles && meta.titles[r.index]) || title;
+    var crumb = r.view === "practice"
+      ? "Practice paper"
+      : "Lecture " + pad((r.index || 0) + 1) + " / " + (meta.lectureCount || 0);
+    var root = h("div", { class: "view view--pending" });
+    var wrap = h("div", { class: "wrap" });
+    wrap.appendChild(h("div", { class: "rail" }, [
+      h("div", { class: "lec-top" }, [
+        h("a", { class: "backlink", href: onLecture ? "#/s/" + encodeURIComponent(meta.slug) : "#/" }, [
+          svgArrow("left"),
+          h("span", { text: onLecture ? title : "Shelf" })
+        ]),
+        onLecture ? h("span", { class: "crumb", text: crumb }) : null
+      ])
+    ]));
+    wrap.appendChild(h("article", { class: "prose pending", "aria-busy": "true" }, [
+      h("p", { class: "lec-head__kicker", text: r.view === "lecture" ? "Lecture " + pad((r.index || 0) + 1) : (meta.kicker || "Subject") }),
+      h("h1", { text: head }),
+      h("p", { class: "pending__note", text: "Opening the book…" }),
+      h("div", { class: "pending__bars", "aria-hidden": "true" }, [h("span"), h("span"), h("span"), h("span")])
+    ]));
+    root.appendChild(wrap);
+    swap(root, { view: r.view, accent: meta.accent || "#a9482a", title: head + " · The Shelf" }, null);
+    window.scrollTo(0, 0);
+  }
+
+  function showFailed(r, meta) {
+    meta = meta || {};
+    var root = h("div", { class: "view view--pending" });
+    var wrap = h("div", { class: "wrap" });
+    wrap.appendChild(h("article", { class: "prose pending" }, [
+      h("p", { class: "lec-head__kicker", text: meta.kicker || "Subject" }),
+      h("h1", { text: meta.title || meta.slug || "The Shelf" }),
+      h("p", { class: "pending__note", text: "This book did not load. Check the connection, then try again." }),
+      h("p", {}, [h("a", { class: "backlink", href: "#/" }, [svgArrow("left"), h("span", { text: "Back to the shelf" })])])
+    ]));
+    root.appendChild(wrap);
+    swap(root, { view: r.view, accent: meta.accent || "#a9482a", title: (meta.title || "The Shelf") + " · The Shelf" }, null);
   }
 
   /* ------------------------------------------------------------------- home */
@@ -460,7 +924,7 @@
       ]));
     } else {
       var grid = h("div", { class: "shelf" });
-      subs.forEach(function (s) { grid.appendChild(buildCard(s)); });
+      subs.forEach(function (s, i) { grid.appendChild(buildCard(s, i)); });
       shelfSec.appendChild(grid);
     }
 
@@ -468,7 +932,7 @@
     return root;
   }
 
-  function buildCard(s) {
+  function buildCard(s, i) {
     var last = store.last[s.slug];
     var cover = h("span", { class: "card__cover" }, [
       s.demo ? h("span", { class: "card__badge", text: "Demo" }) : null,
@@ -482,48 +946,34 @@
       "aria-label": (s.title || s.slug) + ", " + countLabel(s)
     }, [book]);
 
-    var card = h("article", { class: "card", style: "--accent:" + accentFor(s) }, [link]);
+    var card = h("article", { class: "card", style: "--accent:" + accentFor(s) + ";--i:" + (i || 0) }, [link]);
     if (s.subtitle) card.appendChild(h("p", { class: "card__sub", text: s.subtitle }));
+    /* A reader can see, before opening the book, that some lectures also carry
+       an Arabic explanation. */
+    var meta = subjectMeta(s.slug);
+    var arCount = meta && meta.arabic ? meta.arabic.filter(Boolean).length : 0;
+    if (arCount) {
+      card.appendChild(h("p", { class: "card__ar" }, [
+        h("span", { class: "tag-ar", title: "Arabic explanation available", text: "Arabic · " + arCount })
+      ]));
+    }
     Object.keys(s.practice || {}).forEach(function (id) {
       card.appendChild(h("a", { class: "qchip card__practice", href: practiceHref(s.slug, id) }, [
         h("span", { class: "qchip__dot", "aria-hidden": "true" }),
         h("span", { text: s.practice[id].title })
       ]));
     });
-    if (last && typeof last.lecture === "number" && s.lectures.length && last.lecture < s.lectures.length) {
+    var lecTotal = s.lectures ? s.lectures.length : (s.lectureCount || 0);
+    if (last && typeof last.lecture === "number" && lecTotal && last.lecture < lecTotal) {
       card.appendChild(h("p", { class: "card__resume", text: "Continue · Lecture " + (last.lecture + 1) }));
     }
 
-    if (anim) {
-      var enter = function () {
-        gsap.to(book, { rotationY: -7, rotationX: 4, y: -10, scale: 1.015, duration: 0.5, ease: "power3.out", overwrite: "auto" });
-      };
-      var leave = function () {
-        gsap.to(book, { rotationY: 0, rotationX: 0, y: 0, scale: 1, duration: 0.6, ease: "power3.out", overwrite: "auto" });
-      };
-      link.addEventListener("pointerenter", enter);
-      link.addEventListener("pointerleave", leave);
-      link.addEventListener("focus", enter);
-      link.addEventListener("blur", leave);
-    }
+    /* The cover lifts on hover and focus — a CSS transform, no library. The
+       same two events start the book's download. */
+    var warm = function () { prefetch(s.slug); };
+    link.addEventListener("pointerenter", warm, { once: true });
+    link.addEventListener("focus", warm, { once: true });
     return card;
-  }
-
-  function mountHome(root) {
-    if (!anim) return;
-    var cards = root.querySelectorAll(".card__book");
-    var heroBits = root.querySelectorAll(".hero .kicker, .hero h1, .hero__lede, .hero__rule");
-    gsap.from(heroBits, { y: 14, opacity: 0, duration: 0.65, stagger: 0.06, ease: "power3.out" });
-    if (cards.length) {
-      gsap.from(cards, { y: 26, opacity: 0, rotationX: 7, duration: 0.7, stagger: 0.06, delay: 0.1, ease: "power3.out" });
-    }
-    var glows = root.querySelectorAll(".hero__glow");
-    Array.prototype.forEach.call(glows, function (g, i) {
-      gsap.to(g, {
-        x: i ? 26 : -22, y: i ? -18 : 16, scale: 1.08,
-        duration: 16 + i * 4, ease: "sine.inOut", yoyo: true, repeat: -1
-      });
-    });
   }
 
   /* --------------------------------------------------------------- contents */
@@ -544,7 +994,8 @@
       h("h1", { class: "book__title", text: s.title || s.slug }),
       s.description ? h("p", { class: "book__lede", text: s.description })
         : (s.subtitle ? h("p", { class: "book__lede", text: s.subtitle }) : null),
-      h("p", { class: "book__meta", text: countLabel(s) + (lectures.length ? " · " + L.minutes(totalMinutes(lectures)) : "") }),
+      h("p", { class: "book__meta", text: bookMeta(s, lectures, L) }),
+      bookProgress(s, lectures, L),
       s.demo ? h("p", {
         class: "book__note",
         html: "Demo subject, kept short so you can judge the design. To remove it, delete <code>content/" + esc(s.slug) + ".js</code> and its one <code>&lt;script&gt;</code> line in <code>index.html</code>."
@@ -560,12 +1011,16 @@
     lectures.forEach(function (lec, i) {
       var isLast = last && last.lecture === i;
       toc.appendChild(h("li", { class: "toc__item" }, [
-        h("a", { class: "toc__link", href: "#/s/" + encodeURIComponent(s.slug) + "/l/" + i }, [
+        h("a", { class: "toc__link" + (isRead(s.slug, i) ? " is-read" : ""), href: "#/s/" + encodeURIComponent(s.slug) + "/l/" + i }, [
           h("span", { class: "toc__num", text: pad(i + 1) }),
           h("span", { class: "toc__text" }, [
             h("span", { class: "toc__title", text: lec.title || "Lecture " + (i + 1) }),
             lec.summary ? h("span", { class: "toc__sum", text: lec.summary }) : null,
-            isLast ? h("span", { class: "card__resume", text: "Last read" }) : null
+            h("span", { class: "toc__flags" }, [
+              hasArabic(lec) ? h("span", { class: "tag-ar", title: L.arabicHint, text: L.arabicTag }) : null,
+              isRead(s.slug, i) ? h("span", { class: "toc__done" }, [svgTick(), h("span", { class: "sr-only", text: "Read" })]) : null,
+              isLast ? h("span", { class: "card__resume", text: L.lastRead }) : null
+            ])
           ]),
           h("span", { class: "toc__arrow" }, [svgArrow("right")])
         ])
@@ -595,6 +1050,31 @@
   }
 
   function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  /* What the reader has actually done in this book: lectures finished and how
+     the question sets went. Nothing is drawn until there is something to
+     report, so a book nobody has opened looks exactly as it always did. */
+  function bookProgress(s, lectures, L) {
+    var read = 0;
+    lectures.forEach(function (l, i) { if (isRead(s.slug, i)) read++; });
+    var answered = 0, correct = 0;
+    questionSetsFor(s.slug).forEach(function (set) {
+      var sum = scoreSummary(s.slug, set.lectureId);
+      if (sum) { answered += sum.answered; correct += sum.correct; }
+    });
+    if (!read && !answered) return null;
+    var pct = lectures.length ? Math.round((read / lectures.length) * 100) : 0;
+    var bits = [];
+    if (read) bits.push(L.readCount(read, lectures.length));
+    if (answered) bits.push(L.scored(correct, answered));
+    return h("div", { class: "book__progress" }, [
+      h("span", { class: "book__bar", "aria-hidden": "true" }, [
+        h("span", { class: "book__bar-fill", style: "width:" + pct + "%" })
+      ]),
+      h("span", { class: "book__progress-text", text: bits.join(" · ") })
+    ]);
+  }
+
   function totalMinutes(lectures) {
     var n = 0;
     lectures.forEach(function (l) { n += readMinutes(l); });
@@ -604,45 +1084,39 @@
   function mountContents(root) {
     var cover = root.querySelector(".book__cover");
     var inside = root.querySelector(".book__inside");
-    var spread = root.querySelector(".book__spread");
-    var items = root.querySelectorAll(".toc__item");
-    var itemsReveal = null;
+    if (!cover) return;
+    var flipped = false;
+    try { flipped = window.sessionStorage.getItem(FLIP_KEY) === "1"; } catch (e) {}
 
-    if (!anim || narrowMQ.matches || !cover) {
-      if (cover) cover.style.display = "none";
-      if (anim) {
-        gsap.from(spread, { y: 14, opacity: 0, duration: 0.45, ease: "power2.out" });
-        if (items.length) gsap.from(items, { y: 8, opacity: 0, duration: 0.35, stagger: 0.05, delay: 0.1, ease: "power2.out" });
-      }
+    /* The cover opens once per session: the first book you open swings its
+       cover, after that the contents are simply there. Reduced motion and
+       narrow screens never see it. */
+    if (!anim || narrowMQ.matches || flipped) {
+      cover.style.display = "none";
       return;
     }
-
+    var done = false;
+    var finish = function () {
+      if (done) return;
+      done = true;
+      cover.style.display = "none";
+      inside.style.opacity = "";
+      inside.style.transition = "";
+      cover.style.transform = "";
+      cover.style.transition = "";
+    };
+    try { window.sessionStorage.setItem(FLIP_KEY, "1"); } catch (e) {}
     cover.style.display = "block";
-    gsap.set(cover, { rotationY: 0 });
-    gsap.set(inside, { opacity: 0 });
-    itemsReveal = items;
-
-    var hideCover = function () { cover.style.display = "none"; };
-    var tl = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      onComplete: function () {
-        hideCover();
-        gsap.set(inside, { clearProps: "opacity" });
-      }
+    inside.style.opacity = "0";
+    inside.style.transition = "opacity 0.45s ease 0.4s";
+    cover.style.transition = "transform 1s cubic-bezier(0.4, 0, 0.2, 1)";
+    cover.addEventListener("transitionend", finish, { once: true });
+    window.requestAnimationFrame(function () {
+      inside.style.opacity = "1";
+      cover.style.transform = "rotateY(-172deg)";
     });
-    tl.from(spread, { y: 26, scale: 0.97, opacity: 0, duration: 0.5 })
-      .to(cover, { rotationY: -172, duration: 1.0, ease: "power3.inOut", onComplete: hideCover }, "-=0.22")
-      .to(inside, { opacity: 1, duration: 0.5, ease: "power1.out" }, "-=0.72");
-    if (itemsReveal.length) {
-      tl.from(itemsReveal, { y: 9, opacity: 0, duration: 0.32, stagger: 0.05 }, "-=0.62");
-    }
-    /* safety: never leave the inside page hidden if something interrupts the timeline */
-    window.setTimeout(function () {
-      if (inside && getComputedStyle(inside).opacity === "0") {
-        gsap.set(inside, { clearProps: "opacity" });
-        cover.style.display = "none";
-      }
-    }, 2200);
+    /* safety: never leave the inside page hidden if the transition is cut */
+    window.setTimeout(finish, 2200);
   }
 
   /* ---------------------------------------------------------------- arabic */
@@ -652,6 +1126,8 @@
      A lecture without it never shows the switch. */
   var AR = {
     switchLabel: "Lecture language: the original text, or the Arabic explanation (trial version)",
+    announceEn: "Showing the original text.",
+    announceAr: "Arabic explanation shown.",
     original: "Original",
     explanation: "الشرح (نسخة تجريبية)",
     extra: "شرح إضافي"
@@ -778,10 +1254,9 @@
 
   /* ---------------------------------------------------------------- lecture */
 
-  function buildLecture(s, index, paperId) {
+  function buildLecture(s, index, paperId, anchor) {
     var isPaper = !!paperId;
     var lec = isPaper ? practiceFor(s, paperId) : s.lectures[index];
-    var L = labelsFor(s, lec);
     var total = s.lectures.length;
     var root = h("div", { class: "view view--lecture" });
     var wrap = h("div", { class: "wrap" });
@@ -790,24 +1265,43 @@
        Arabic lecture never paints the English text first */
     var hasAr = !isPaper && hasArabic(lec);
     var mode = hasAr ? readMode(s.slug, index) : "en";
+    var L = labelsFor(s, lec);
     var switchCtl = null;
     var fills = [];
+
+    /* Chrome that says something about the reading mode (Lecture 04, the
+       crumb, the questions chip, the pager, "On this page") is built once and
+       then re-labelled in place when the mode changes, so switching language
+       never redraws the page under the reader. */
+    var modeLabels = [];
+    function label(el, get, attr) {
+      modeLabels.push({ el: el, get: get, attr: attr || "textContent" });
+      return el;
+    }
+    function refreshLabels(M) {
+      modeLabels.forEach(function (n) {
+        var v = n.get(M);
+        if (typeof v !== "string") return;
+        if (n.attr === "textContent") n.el.textContent = v;
+        else n.el.setAttribute(n.attr, v);
+      });
+    }
 
     if (hasAr) switchCtl = modeSwitch(mode, function (m) { applyMode(m); });
 
     var qset = isPaper ? questionSetById(s.slug, paperId) : questionSetForIndex(s.slug, index);
-    var kicker = isPaper ? "Practice paper" : L.lectureTag(index + 1);
+    var crumbEl = label(h("span", { class: "crumb" }), function (M) {
+      return (isPaper ? M.practicePaper : M.lectureOf(index + 1, total)) + " · " + M.minutes(readMinutes(lec));
+    });
+    var chipLabel = qset ? label(h("span"), function (M) { return M.questionsChip(qset.counts.total); }) : null;
     wrap.appendChild(h("div", { class: "rail" }, [h("div", { class: "lec-top" }, [
       h("a", { class: "backlink", href: "#/s/" + encodeURIComponent(s.slug) }, [svgArrow("left"), h("span", { text: s.title || s.slug })]),
       h("div", { class: "lec-top__right" }, [
         switchCtl ? switchCtl.el : null,
-        h("span", { class: "crumb", text: (isPaper ? kicker : L.lectureOf(index + 1, total)) + " · " + L.minutes(readMinutes(lec)) }),
-        qset ? h("a", {
-          class: "qchip",
-          href: qHref(s.slug, qset)
-        }, [
+        crumbEl,
+        qset ? h("a", { class: "qchip", href: qHref(s.slug, qset) }, [
           h("span", { class: "qchip__dot", "aria-hidden": "true" }),
-          h("span", { text: L.questionsChip(qset.counts.total) })
+          chipLabel
         ]) : null
       ])
     ])]));
@@ -835,13 +1329,15 @@
 
     if (lec.bigPicture) {
       bigpicEl = h("div", { class: "bigpic", id: "big-picture" }, [
-        h("span", { class: "bigpic__label", text: L.bigPicture })
+        label(h("span", { class: "bigpic__label" }), function (M) { return M.bigPicture; })
       ]);
       fillBigpic(mode);
     }
 
     article.appendChild(h("header", { class: "lec-head" }, [
-      h("p", { class: "lec-head__kicker", text: kicker }),
+      label(h("p", { class: "lec-head__kicker" }), function (M) {
+        return isPaper ? M.practicePaper : M.lectureTag(index + 1);
+      }),
       h("h1", { text: lec.title || "Lecture " + (index + 1) }),
       bigpicEl
     ]));
@@ -875,15 +1371,33 @@
       tocTargets.push({ id: "recap", label: L.recap });
     }
 
+    /* The questions for this lecture, offered where the reading ends: the
+       moment the student has just finished is the one where answering them
+       costs least. Its score line fills in once the set has been tried. */
+    if (!isPaper && qset) {
+      var scored = scoreSummary(s.slug, qset.lectureId);
+      article.appendChild(h("a", { class: "recall", href: qHref(s.slug, qset) }, [
+        h("span", { class: "recall__body" }, [
+          h("span", { class: "recall__label", text: L.checkYourself }),
+          h("span", { class: "recall__title", text: L.questionsOn(qset.counts.total) }),
+          h("span", {
+            class: "recall__note",
+            text: scored ? L.scoreLine(scored.answered, scored.correct, qset.counts.total) : L.checkYourselfNote
+          })
+        ]),
+        h("span", { class: "recall__go", "aria-hidden": "true" }, [svgArrow("right")])
+      ]));
+    }
+
     /* A practice paper stays outside lecture navigation and reading history. */
     if (isPaper) {
       article.appendChild(h("nav", { class: "pager", "aria-label": "Practice paper navigation" }, [
         h("a", { class: "pager__btn", href: "#/s/" + encodeURIComponent(s.slug) }, [
-          h("span", { class: "pager__dir", text: L.backToContents }),
+          label(h("span", { class: "pager__dir" }), function (M) { return M.backToContents; }),
           h("span", { class: "pager__title", text: s.title || s.slug })
         ]),
         qset ? h("a", { class: "pager__btn pager__btn--next", href: qHref(s.slug, qset) }, [
-          h("span", { class: "pager__dir", text: "Try the paper" }),
+          label(h("span", { class: "pager__dir" }), function (M) { return M.tryPaper; }),
           h("span", { class: "pager__title", text: L.questionsChip(qset.counts.total) })
         ]) : null
       ]));
@@ -893,11 +1407,11 @@
       var nextHref = index < total - 1 ? "#/s/" + encodeURIComponent(s.slug) + "/l/" + (index + 1) : "#/s/" + encodeURIComponent(s.slug);
       var pager = h("nav", { class: "pager", "aria-label": "Lecture navigation" }, [
         h("a", { class: "pager__btn", href: prevHref }, [
-          h("span", { class: "pager__dir", text: index > 0 ? L.prevLecture : L.contentsLink }),
+          label(h("span", { class: "pager__dir" }), function (M) { return index > 0 ? M.prevLecture : M.contentsLink; }),
           h("span", { class: "pager__title", text: index > 0 ? (s.lectures[index - 1].title || "Lecture " + index) : (s.title || "All lectures") })
         ]),
         h("a", { class: "pager__btn pager__btn--next", href: nextHref }, [
-          h("span", { class: "pager__dir", text: index < total - 1 ? L.nextLecture : L.backToContents }),
+          label(h("span", { class: "pager__dir" }), function (M) { return index < total - 1 ? M.nextLecture : M.backToContents; }),
           h("span", { class: "pager__title", text: index < total - 1 ? (s.lectures[index + 1].title || "Lecture " + (index + 2)) : (s.title || "All lectures") })
         ])
       ]);
@@ -906,17 +1420,21 @@
 
     /* mini table of contents */
     var miniList = h("ol");
+    var miniLinks = {};
     tocTargets.forEach(function (t) {
-      miniList.appendChild(h("li", {}, [
-        h("a", { href: "#" + t.id, "data-target": t.id, text: t.label })
-      ]));
+      var a = h("a", { href: "#" + t.id, "data-target": t.id, text: t.label });
+      miniLinks[t.id] = a;
+      miniList.appendChild(h("li", {}, [a]));
     });
-    var aside = h("aside", { class: "reader__aside" }, [
-      h("nav", { class: "minitoc", "aria-label": L.onThisPage }, [
-        h("p", { class: "minitoc__label", text: L.onThisPage }),
-        miniList
-      ])
+    if (miniLinks["big-picture"]) {
+      label(miniLinks["big-picture"], function (M) { return M.bigPicture; });
+    }
+    var minitocNav = h("nav", { class: "minitoc" }, [
+      label(h("p", { class: "minitoc__label" }), function (M) { return M.onThisPage; }),
+      miniList
     ]);
+    label(minitocNav, function (M) { return M.onThisPage; }, "aria-label");
+    var aside = h("aside", { class: "reader__aside" }, [minitocNav]);
 
     var dir = lec.dir || s.dir;
     if (dir === "rtl") {
@@ -926,6 +1444,12 @@
 
     wrap.appendChild(h("div", { class: "reader" }, [aside, article]));
     root.appendChild(wrap);
+    var live = null;
+    if (hasAr) {
+      live = h("p", { class: "sr-only", role: "status", "aria-live": "polite" });
+      root.appendChild(live);
+    }
+    refreshLabels(L);
 
     /* ---- switching between the original and the Arabic explanation ---- */
     /* The two versions of a lecture are different lengths, so the page cannot
@@ -951,6 +1475,9 @@
       fillBigpic(mode);
       fills.forEach(function (fill) { fill(mode); });
       if (switchCtl) switchCtl.set(mode);
+      /* Announced, so a screen reader hears that the text under it changed
+         even though the page did not navigate. */
+      if (live) live.textContent = mode === "ar" ? AR.announceAr : AR.announceEn;
 
       /* how far into that section the reader was, kept as a proportion */
       if (anchor) {
@@ -972,26 +1499,28 @@
 
       /* restore the reading position first, so reveals are measured in place */
       var last = store.last[s.slug];
-      var resume = !isPaper && last && last.lecture === index && typeof last.scroll === "number" && last.scroll > 0.02;
+      var resume = !anchor && !isPaper && last && last.lecture === index && typeof last.scroll === "number" && last.scroll > 0.02;
       window.scrollTo(0, 0);
       if (resume) {
         var max = document.documentElement.scrollHeight - window.innerHeight;
         if (max > 0) window.scrollTo(0, Math.round(last.scroll * max));
       }
+      if (anchor) jumpTo(anchor);
       syncReader();
 
-      /* scroll-triggered reveals, only when animation is available */
+      /* Scroll-triggered reveals: a class on approach, a CSS transition doing
+         the work. Nothing is hidden unless this code runs, so a reader with no
+         JavaScript still sees every word. */
       if (anim && window.IntersectionObserver) {
         var blocks = article.querySelectorAll(".sec, .keyterms, .oral, .prof, .recap, .figure");
-        gsap.set(blocks, { opacity: 0, y: 14 });
+        Array.prototype.forEach.call(blocks, function (b) { b.classList.add("reveal-wait"); });
         io = new IntersectionObserver(function (entries) {
-          var show = [];
           entries.forEach(function (en) {
-            if (en.isIntersecting) { show.push(en.target); io.unobserve(en.target); }
+            if (!en.isIntersecting) return;
+            en.target.classList.remove("reveal-wait");
+            en.target.classList.add("reveal-in");
+            io.unobserve(en.target);
           });
-          if (show.length) {
-            gsap.to(show, { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: "power2.out", overwrite: true });
-          }
         }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
         Array.prototype.forEach.call(blocks, function (b) { io.observe(b); });
       }
@@ -1014,6 +1543,8 @@
           e.preventDefault();
           if (t.tagName === "DETAILS") t.open = true;
           t.scrollIntoView({ behavior: reduceMQ.matches ? "auto" : "smooth", block: "start" });
+          if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
+          try { t.focus({ preventScroll: true }); } catch (err) {}
         });
       });
 
@@ -1102,7 +1633,7 @@
         var frame = h("div", { class: "figure__frame" });
         if (b.svg) frame.innerHTML = b.svg;
         else if (b.html) frame.innerHTML = b.html;
-        fitFigures(frame);
+        upgradeFigures(frame);
         return h("figure", { class: "figure" }, [
           frame,
           b.caption ? h("figcaption", { html: inline(b.caption) }) : null
@@ -1442,10 +1973,14 @@
      from the Markdown files by tools/build-questions.mjs. Nothing below knows
      what any question says: this is rendering and interaction only. */
 
+  /* The full bank for a subject, once its file has arrived. Until then the
+     index answers the same questions about shape — which sets exist, what they
+     are called, how many questions each holds — with no question text. */
   function bankFor(slug) {
-    var bank = window.QUESTION_BANK || {};
-    var b = bank[slug];
-    return b && b.lectures ? b : null;
+    var full = (window.QUESTION_BANK || {})[slug];
+    if (full && full.lectures) return full;
+    var index = (window.QUESTION_INDEX || {})[slug];
+    return index && index.lectures ? index : null;
   }
 
   /* Only lectures that actually have questions, in lecture order. */
@@ -1519,7 +2054,7 @@
           h("span", { class: "qlist__num", text: pad((set.index || 0) + 1) }),
           h("span", { class: "qlist__text" }, [
             h("span", { class: "qlist__title", text: set.title || "Lecture " + ((set.index || 0) + 1) }),
-            h("span", { class: "qlist__counts", text: countsLine(set, L) })
+            h("span", { class: "qlist__counts", text: countsLine(set, L) + scoreSuffix(s.slug, set, L) })
           ]),
           h("span", { class: "qlist__arrow" }, [svgArrow("right")])
         ])
@@ -1539,10 +2074,10 @@
       var set = questionSetById(s.slug, id);
       return h("li", { class: "qlist__item" }, [
         h("a", { class: "qlist__link", href: questionsOnly ? qHref(s.slug, set) : practiceHref(s.slug, id) }, [
-          h("span", { class: "qlist__num", text: "Paper" }),
+          h("span", { class: "qlist__num", text: L.paper }),
           h("span", { class: "qlist__text" }, [
             h("span", { class: "qlist__title", text: paper.title }),
-            h("span", { class: "qlist__counts", text: questionsOnly ? countsLine(set, L) : "Scanned paper and answer key" })
+            h("span", { class: "qlist__counts", text: questionsOnly ? countsLine(set, L) + scoreSuffix(s.slug, set, L) : L.scannedPaper })
           ]),
           h("span", { class: "qlist__arrow" }, [svgArrow("right")])
         ]),
@@ -1551,7 +2086,7 @@
     }));
     return h("section", { class: "qsec", id: "practice" }, [
       h("div", { class: "qsec__head" }, [
-        h(questionsOnly ? "h2" : "h3", { class: "qsec__title", text: "Practice papers" })
+        h(questionsOnly ? "h2" : "h3", { class: "qsec__title", text: L.practicePapers })
       ]),
       list
     ]);
@@ -1618,16 +2153,28 @@
     var lec = paper || s.lectures[set.index];
     var root = h("div", { class: "view view--questions" });
     var wrap = h("div", { class: "wrap" });
-    var tag = paper ? "Practice paper" : L.lectureTag(set.index + 1);
+    var tag = paper ? L.practicePaper : L.lectureTag(set.index + 1);
     wrap.appendChild(questionsBackTop(s, L, tag + " · " + L.questions));
+
+    /* The score line fills in as questions are checked, and is there on the
+       next visit, so a set remembers how it went. */
+    var scoreEl = h("p", { class: "qpage__score", hidden: true });
+    var paintScore = function () {
+      var sum = scoreSummary(s.slug, set.lectureId);
+      scoreEl.hidden = !sum;
+      scoreEl.textContent = sum ? L.scoreLine(sum.answered, sum.correct, set.counts.total) : "";
+    };
+    paintScore();
+    var ctx = { slug: s.slug, setId: set.lectureId, paint: paintScore };
 
     var article = h("article", { class: "qpage" });
     article.appendChild(h("header", { class: "qpage__head" }, [
       h("p", { class: "lec-head__kicker", text: L.questions }),
       h("h1", { text: set.title || "Lecture " + ((set.index || 0) + 1) }),
-      h("p", { class: "qpage__lede", text: paper ? "Try the paper with answers hidden until you check or reveal them." : L.questionsLede }),
+      h("p", { class: "qpage__lede", text: paper ? L.paperLede : L.questionsLede }),
       h("p", { class: "qpage__counts", text: countsLine(set, L) }),
-      paper ? h("a", { class: "qchip", href: practiceHref(s.slug, set.lectureId), text: "Paper and answer key" }) : null,
+      scoreEl,
+      paper ? h("a", { class: "qchip", href: practiceHref(s.slug, set.lectureId), text: L.paperAndKey }) : null,
       set.demo ? h("p", { class: "qpage__demo", text: L.demoNote }) : null
     ]));
 
@@ -1663,7 +2210,7 @@
         ])
       ]);
       c.items.forEach(function (q) {
-        sec.appendChild(c.kind === "oral" ? buildOralItem(q, L) : buildChoiceItem(q, c.kind, L));
+        sec.appendChild(c.kind === "oral" ? buildOralItem(q, L) : buildChoiceItem(q, c.kind, L, ctx));
       });
       article.appendChild(sec);
     });
@@ -1733,7 +2280,7 @@
   /* MCQ and True/False share one interaction: pick, check, then see the
      verdict, the correct answer and the explanation. Nothing about the answer
      is in the DOM before the check button is pressed. */
-  function buildChoiceItem(q, kind, L) {
+  function buildChoiceItem(q, kind, L, ctx) {
     var isTf = kind === "tf";
     var options = isTf
       ? [
@@ -1793,9 +2340,17 @@
         if (r.value === correctValue) r.row.classList.add("is-correct");
         if (r.value === picked && !right) r.row.classList.add("is-wrong");
       });
-      check.hidden = true;
+      /* The check button is about to be hidden, so focus moves to the control
+         that replaces it: without this, focus falls to the body and the next
+         Tab starts again at Skip to content. */
       retry.hidden = false;
+      try { retry.focus(); } catch (e) {}
+      check.hidden = true;
       card.classList.add(right ? "is-right" : "is-wrong");
+      if (ctx) {
+        recordAnswer(ctx.slug, ctx.setId, q.id, right);
+        if (ctx.paint) ctx.paint();
+      }
 
       feedback.innerHTML = "";
       feedback.appendChild(h("p", { class: "verdict " + (right ? "verdict--right" : "verdict--wrong") }, [
@@ -1941,6 +2496,254 @@
     });
   }
 
+  /* ----------------------------------------------------------------- search */
+
+  /* A palette over the whole shelf: lecture titles, section headings and the
+     wording of every question. The two index files it needs are fetched the
+     first time it opens and never before, so a page you only read pays nothing
+     for it. */
+
+  var PAL = { open: false, root: null, input: null, list: null, back: null, entries: null };
+
+  var PAL_TXT = {
+    label: "Search the shelf",
+    placeholder: "Search lectures, sections and questions",
+    hint: "↑↓ to move · Enter to open · Esc to close",
+    empty: "Nothing matches that yet.",
+    loading: "Loading the index…",
+    ready: function (l, s, q) {
+      return "Search " + l + " lectures, " + s + " sections and " + q + " questions.";
+    },
+    lectures: "Lectures",
+    sections: "Sections",
+    questions: "Questions",
+    kinds: { mcq: "MCQ", tf: "True / False", oral: "Oral" }
+  };
+
+  /* Folding both sides of the comparison: lower case, no Arabic diacritics, and
+     the letter shapes people actually type. */
+  function fold(text) {
+    return String(text == null ? "" : text)
+      .toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[\u0623\u0625\u0622]/g, "\u0627")
+      .replace(/\u0649/g, "\u064A")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function palLoad() {
+    if (PAL.entries) return Promise.resolve(PAL.entries);
+    var jobs = [];
+    if (!window.SHELF_SEARCH) jobs.push(loadScript("content/search-index.js"));
+    if (!window.QUESTION_SEARCH) jobs.push(loadScript("questions/search-index.js"));
+    return Promise.all(jobs).then(function () {
+      var out = [];
+      (window.SHELF_SEARCH || []).forEach(function (x) {
+        out.push({ kind: x.k, slug: x.s, lecture: x.l, anchor: x.h || null, text: x.x, key: fold(x.x) });
+      });
+      (window.QUESTION_SEARCH || []).forEach(function (x) {
+        out.push({ kind: "question", slug: x.s, set: x.l, lecture: x.i, qid: x.q, qkind: x.k, text: x.x, key: fold(x.x) });
+      });
+      PAL.entries = out;
+      return out;
+    }).catch(function () {
+      PAL.entries = [];
+      return PAL.entries;
+    });
+  }
+
+  function palHref(e) {
+    var enc = encodeURIComponent;
+    if (e.kind === "question") return "#/s/" + enc(e.slug) + "/q/" + enc(e.set) + "/q/" + enc(e.qid);
+    if (e.kind === "section") return "#/s/" + enc(e.slug) + "/l/" + e.lecture + "/s/" + enc(e.anchor);
+    return "#/s/" + enc(e.slug) + "/l/" + e.lecture;
+  }
+
+  function palFind(q) {
+    var words = fold(q).split(" ").filter(Boolean);
+    if (!words.length) return [];
+    var out = [];
+    (PAL.entries || []).forEach(function (e) {
+      var score = 0;
+      for (var i = 0; i < words.length; i++) {
+        var at = e.key.indexOf(words[i]);
+        if (at === -1) return;
+        score += at === 0 ? 100 : (e.key.charAt(at - 1) === " " ? 70 : 40);
+      }
+      if (e.kind === "lecture") score += 30;
+      out.push({ e: e, score: score });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out;
+  }
+
+  function palMark(text, q) {
+    var out = esc(text);
+    var words = String(q || "").trim().split(/\s+/).filter(Boolean).slice(0, 3);
+    words.forEach(function (w) {
+      var safe = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      var re = new RegExp("(" + safe + ")", "i");
+      if (re.test(out)) out = out.replace(re, "<mark>$1</mark>");
+    });
+    return out;
+  }
+
+  function palMeta(e) {
+    var meta = subjectMeta(e.slug);
+    var name = meta ? meta.title : e.slug;
+    var title = meta && meta.titles && meta.titles[e.lecture] ? meta.titles[e.lecture] : "";
+    if (e.kind === "lecture") return name + " · Lecture " + pad(e.lecture + 1);
+    if (e.kind === "section") return name + (title ? " · " + title : "");
+    return name + (title ? " · " + title : "") + " · " + (PAL_TXT.kinds[e.qkind] || "");
+  }
+
+  function palItem(e, q) {
+    return h("li", {}, [
+      h("a", { class: "palette__item", href: palHref(e) }, [
+        h("span", { class: "palette__title", html: palMark(e.text, q) }),
+        h("span", { class: "palette__meta", text: palMeta(e) })
+      ])
+    ]);
+  }
+
+  function palRender(q) {
+    var list = PAL.list;
+    if (!list) return;
+    list.innerHTML = "";
+    if (!PAL.entries) {
+      list.appendChild(h("p", { class: "palette__empty", text: PAL_TXT.loading }));
+      return;
+    }
+    var sections = (window.SHELF_SEARCH || []).filter(function (x) { return x.k === "section"; }).length;
+    if (!String(q).trim()) {
+      list.appendChild(h("p", {
+        class: "palette__empty",
+        text: PAL_TXT.ready((window.SHELF_SEARCH || []).length - sections, sections, (window.QUESTION_SEARCH || []).length)
+      }));
+      return;
+    }
+    var hits = palFind(q);
+    if (!hits.length) {
+      list.appendChild(h("p", { class: "palette__empty", text: PAL_TXT.empty }));
+      return;
+    }
+    var groups = { lecture: [], section: [], question: [] };
+    hits.forEach(function (hit) {
+      var bucket = groups[hit.e.kind];
+      var cap = hit.e.kind === "question" ? 8 : 6;
+      if (bucket.length < cap) bucket.push(hit.e);
+    });
+    [["lecture", PAL_TXT.lectures], ["section", PAL_TXT.sections], ["question", PAL_TXT.questions]].forEach(function (g) {
+      var items = groups[g[0]];
+      if (!items.length) return;
+      var ul = h("ul", { class: "palette__list" });
+      items.forEach(function (e) { ul.appendChild(palItem(e, q)); });
+      list.appendChild(h("div", { class: "palette__group" }, [
+        h("p", { class: "palette__group-label", text: g[1] }),
+        ul
+      ]));
+    });
+  }
+
+  function palLinks() {
+    return PAL.list ? Array.prototype.slice.call(PAL.list.querySelectorAll("a")) : [];
+  }
+
+  function palMove(delta) {
+    var items = palLinks();
+    if (!items.length) return;
+    var at = items.indexOf(document.activeElement);
+    var next = at === -1 ? (delta > 0 ? 0 : items.length - 1) : Math.min(items.length - 1, Math.max(0, at + delta));
+    items[next].focus();
+  }
+
+  function palOpen() {
+    if (PAL.open) return;
+    PAL.open = true;
+    PAL.back = document.activeElement;
+    var input = h("input", {
+      class: "palette__input", type: "search", autocomplete: "off", spellcheck: "false",
+      placeholder: PAL_TXT.placeholder, "aria-label": PAL_TXT.label
+    });
+    var list = h("div", { class: "palette__results", "aria-live": "polite" });
+    var box = h("div", { class: "palette__box", role: "dialog", "aria-modal": "true", "aria-label": PAL_TXT.label }, [
+      h("div", { class: "palette__field" }, [
+        h("span", { class: "palette__icon", "aria-hidden": "true", html: '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.8 12.8 17 17"></path></svg>' }),
+        input,
+        h("kbd", { class: "palette__kbd", text: "Esc" })
+      ]),
+      list,
+      h("p", { class: "palette__hint", text: PAL_TXT.hint })
+    ]);
+    var root = h("div", { class: "palette" }, [box]);
+
+    root.addEventListener("mousedown", function (e) { if (e.target === root) palClose(); });
+    list.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a") : null;
+      if (a) palClose();
+    });
+    /* every key inside the palette stays inside it: the lecture's arrow-key
+       pager listens on the document and must not see these */
+    box.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); palClose(); return; }
+      if (e.key === "ArrowDown") { e.preventDefault(); palMove(1); return; }
+      if (e.key === "ArrowUp") { e.preventDefault(); palMove(-1); return; }
+      if (e.key === "Tab") {
+        var items = palLinks();
+        if (!items.length) { e.preventDefault(); input.focus(); return; }
+        var at = items.indexOf(document.activeElement);
+        if (e.shiftKey && (at === 0 || document.activeElement === input)) { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (!e.shiftKey && at === items.length - 1) { e.preventDefault(); input.focus(); }
+      }
+    });
+    input.addEventListener("input", function () { palRender(input.value); });
+
+    document.body.appendChild(root);
+    document.documentElement.classList.add("palette-open");
+    PAL.root = root;
+    PAL.input = input;
+    PAL.list = list;
+    palRender("");
+    input.focus();
+    palLoad().then(function () { if (PAL.open) palRender(PAL.input.value); });
+  }
+
+  function palClose() {
+    if (!PAL.open) return;
+    PAL.open = false;
+    if (PAL.root && PAL.root.parentNode) PAL.root.parentNode.removeChild(PAL.root);
+    document.documentElement.classList.remove("palette-open");
+    PAL.root = PAL.input = PAL.list = null;
+    if (PAL.back && PAL.back.focus) {
+      try { PAL.back.focus(); } catch (e) {}
+    }
+  }
+
+  function initSearch() {
+    var btn = document.getElementById("search-open");
+    if (btn) {
+      btn.addEventListener("click", function () { palOpen(); });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (PAL.open) return;
+      var t = e.target || {};
+      var tag = (t.tagName || "").toLowerCase();
+      var typing = tag === "input" || tag === "textarea" || tag === "select" || t.isContentEditable;
+      if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        palOpen();
+        return;
+      }
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        palOpen();
+      }
+    });
+  }
+
   /* ------------------------------------------------------------------ theme */
 
   function initTheme() {
@@ -1965,6 +2768,7 @@
 
   function boot() {
     initTheme();
+    initSearch();
     var skip = document.getElementById("skip-link");
     if (skip) {
       skip.addEventListener("click", function (e) {
