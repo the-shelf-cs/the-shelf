@@ -6,23 +6,43 @@
    "lectures": [
     {
      "lecture_id": "lecture-01",
-     "index": 0,
+     "index": 4,
      "title": "Requirements Engineering"
     },
     {
      "lecture_id": "lecture-02",
-     "index": 1,
+     "index": 5,
      "title": "Business models and requirements in context"
     },
     {
      "lecture_id": "lecture-03",
-     "index": 2,
+     "index": 6,
      "title": "Architectural Design"
     },
     {
      "lecture_id": "lecture-04",
-     "index": 3,
+     "index": 7,
      "title": "Software Testing"
+    },
+    {
+     "lecture_id": "lecture-05",
+     "index": 0,
+     "title": "Introduction to Software Engineering"
+    },
+    {
+     "lecture_id": "lecture-06",
+     "index": 1,
+     "title": "Software Processes"
+    },
+    {
+     "lecture_id": "lecture-07",
+     "index": 2,
+     "title": "Agile Software Development"
+    },
+    {
+     "lecture_id": "lecture-08",
+     "index": 3,
+     "title": "Requirements Engineering: Types, Elicitation and Specification"
     }
    ]
   },
@@ -170,6 +190,66 @@
      "lecture_id": "lecture-08",
      "index": 7,
      "title": "Ethernet Technologies: CSMA/CD, Fast Ethernet and Gigabit Ethernet"
+    }
+   ]
+  },
+  "algorithms": {
+   "lectures": [
+    {
+     "lecture_id": "lecture-01",
+     "index": 0,
+     "title": "Introduction to Algorithms - Dr. Elsayed"
+    },
+    {
+     "lecture_id": "lecture-02",
+     "index": 1,
+     "title": "Sorting Algorithms - Dr. Elsayed"
+    },
+    {
+     "lecture_id": "lecture-03",
+     "index": 2,
+     "title": "Growth Functions and Asymptotic Performance - Dr. Elsayed"
+    },
+    {
+     "lecture_id": "lecture-04",
+     "index": 3,
+     "title": "Recurrences and the Master Theorem, with Merge Sort - Dr. Elsayed"
+    },
+    {
+     "lecture_id": "lecture-05",
+     "index": 4,
+     "title": "Quicksort and Selection - Dr. Elsayed"
+    },
+    {
+     "lecture_id": "lecture-06",
+     "index": 5,
+     "title": "Heap Sort - Dr. Amr"
+    },
+    {
+     "lecture_id": "lecture-07",
+     "index": 6,
+     "title": "Linear Time Sorting - Dr. Amr"
+    },
+    {
+     "lecture_id": "lecture-08",
+     "index": 7,
+     "title": "Dynamic Programming and Greedy - Dr. Amr"
+    },
+    {
+     "lecture_id": "lecture-09",
+     "index": 8,
+     "title": "Minimum Spanning Trees - Dr. Amr"
+    },
+    {
+     "lecture_id": "lecture-10",
+     "index": 9,
+     "title": "Huffman Coding - Dr. Amr"
+    }
+   ],
+   "practice": [
+    {
+     "lecture_id": "midterm-2025",
+     "title": "2025 Midterm Paper"
     }
    ]
   }

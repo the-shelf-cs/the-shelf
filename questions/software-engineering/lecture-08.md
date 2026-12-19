@@ -449,7 +449,7 @@ A goal is a general intention of the user, such as ease of use, and it cannot be
 
 ---
 
-### ORAL_004
+### ORAL-004
 
 **Question:**
 What are the ways of writing a system requirements specification, and what is the strength and weakness of each?
@@ -473,7 +473,7 @@ There are four. Natural language is written using numbered sentences in natural 
 
 ---
 
-### ORAL_005
+### ORAL-005
 
 **Question:**
 What is requirements validation, what does it check, and which techniques does it use?
@@ -495,7 +495,7 @@ Requirements validation is concerned with demonstrating that the requirements de
 
 ---
 
-### ORAL_006
+### ORAL-006
 
 **Question:**
 What is requirements management, and why does the lecture insist on links between requirements?

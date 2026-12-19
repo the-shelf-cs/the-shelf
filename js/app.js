@@ -18,7 +18,7 @@
   /* ---------------------------------------------------------------- storage */
 
   var store = (function () {
-    var d = { theme: null, last: {}, read: {} };
+    var d = { theme: null, last: {}, read: {}, mode: {} };
     try {
       var raw = window.localStorage.getItem(STORE_KEY);
       if (raw) {
@@ -27,6 +27,7 @@
           if (v.theme === "light" || v.theme === "dark") d.theme = v.theme;
           if (v.last && typeof v.last === "object") d.last = v.last;
           if (v.read && typeof v.read === "object") d.read = v.read;
+          if (v.mode && typeof v.mode === "object") d.mode = v.mode;
         }
       }
     } catch (e) { /* storage blocked: run without memory */ }
@@ -53,6 +54,17 @@
       store.read[slug].push(i);
       persist(true);
     }
+  }
+
+  /* Which language a lecture is read in: "en" for the original, "ar" for the
+     Arabic explanation. Kept per lecture, so switching one leaves the rest. */
+  function modeKey(slug, i) { return slug + ":" + i; }
+  function readMode(slug, i) {
+    return store.mode[modeKey(slug, i)] === "ar" ? "ar" : "en";
+  }
+  function writeMode(slug, i, mode) {
+    store.mode[modeKey(slug, i)] = mode;
+    persist(true);
   }
 
   /* ------------------------------------------------------------------ utils */
@@ -299,6 +311,14 @@
 
   /* ---------------------------------------------------------------- routing */
 
+  function practiceHref(slug, id) {
+    return "#/s/" + encodeURIComponent(slug) + "/practice/" + encodeURIComponent(id);
+  }
+
+  function practiceFor(s, id) {
+    return s.practice && Object.prototype.hasOwnProperty.call(s.practice, id) ? s.practice[id] : null;
+  }
+
   function parseHash() {
     var raw = (window.location.hash || "").replace(/^#/, "");
     var m = /^\/s\/([^/]+)(?:\/l\/(\d+))?\/?$/.exec(raw);
@@ -306,8 +326,10 @@
       var idx = m[2] ? parseInt(m[2], 10) : 0;
       return { view: m[2] === undefined ? "contents" : "lecture", slug: decodeURIComponent(m[1]), index: isNaN(idx) ? 0 : idx };
     }
-    /* #/s/<slug>/q            → every lecture of the subject that has questions
-       #/s/<slug>/q/<lecture>  → that lecture's questions */
+    m = /^\/s\/([^/]+)\/practice\/([^/]+)\/?$/.exec(raw);
+    if (m) return { view: "practice", slug: decodeURIComponent(m[1]), paperId: decodeURIComponent(m[2]) };
+    /* #/s/<slug>/q        → all the subject's question sets
+       #/s/<slug>/q/<id>   → one lecture or practice question set */
     m = /^\/s\/([^/]+)\/q(?:\/([^/]+))?\/?$/.exec(raw);
     if (m) {
       return { view: "questions", slug: decodeURIComponent(m[1]), setId: m[2] ? decodeURIComponent(m[2]) : null };
@@ -356,7 +378,7 @@
     }
 
     if (r.view === "questions") {
-      var sets = questionSetsFor(subject.slug);
+      var sets = questionSetsFor(subject.slug).concat(practiceSetsFor(subject.slug));
       if (!r.setId && sets.length === 1) {
         window.location.replace("#/s/" + encodeURIComponent(subject.slug) + "/q/" + encodeURIComponent(sets[0].lectureId));
         return;
@@ -373,7 +395,25 @@
       return;
     }
 
+    if (r.view === "practice") {
+      var paper = practiceFor(subject, r.paperId);
+      if (!paper) { window.location.replace("#/s/" + encodeURIComponent(subject.slug)); return; }
+      var practice = buildLecture(subject, null, r.paperId);
+      swap(practice.el, {
+        view: "practice",
+        accent: accentFor(subject),
+        title: paper.title + " · " + (subject.title || subject.slug)
+      }, practice.mount);
+      return;
+    }
+
     var lec = subject.lectures[r.index];
+    if (!lec && subject.practice) {
+      var oldId = Object.keys(subject.practice).find(function (id) {
+        return subject.practice[id].legacyLectureIndex === r.index;
+      });
+      if (oldId) { window.location.replace(practiceHref(subject.slug, oldId)); return; }
+    }
     if (!lec) { window.location.replace("#/s/" + encodeURIComponent(subject.slug)); return; }
     var built = buildLecture(subject, r.index);
     swap(built.el, {
@@ -444,6 +484,12 @@
 
     var card = h("article", { class: "card", style: "--accent:" + accentFor(s) }, [link]);
     if (s.subtitle) card.appendChild(h("p", { class: "card__sub", text: s.subtitle }));
+    Object.keys(s.practice || {}).forEach(function (id) {
+      card.appendChild(h("a", { class: "qchip card__practice", href: practiceHref(s.slug, id) }, [
+        h("span", { class: "qchip__dot", "aria-hidden": "true" }),
+        h("span", { text: s.practice[id].title })
+      ]));
+    });
     if (last && typeof last.lecture === "number" && s.lectures.length && last.lecture < s.lectures.length) {
       card.appendChild(h("p", { class: "card__resume", text: "Continue · Lecture " + (last.lecture + 1) }));
     }
@@ -529,6 +575,7 @@
     var page = h("div", { class: "book__page" }, [
       h("h2", { class: "book__page-title", text: L.contents }),
       toc,
+      buildPracticeSection(s),
       buildQuestionsSection(s)
     ]);
 
@@ -598,23 +645,166 @@
     }, 2200);
   }
 
+  /* ---------------------------------------------------------------- arabic */
+
+  /* A lecture can carry an Egyptian-Arabic explanation of itself: `arabic`
+     holds the Big Picture and one entry per section, matched by section id.
+     A lecture without it never shows the switch. */
+  var AR = {
+    switchLabel: "Lecture language: the original text, or the Arabic explanation (trial version)",
+    original: "Original",
+    explanation: "الشرح (نسخة تجريبية)",
+    extra: "شرح إضافي"
+  };
+
+  function arabicEntry(lec, i) {
+    var a = lec && lec.arabic;
+    if (!a || !Array.isArray(a.sections)) return null;
+    var id = "s-" + (i + 1);
+    for (var k = 0; k < a.sections.length; k++) {
+      if (a.sections[k] && a.sections[k].id === id) return a.sections[k];
+    }
+    /* no ids given at all: the entries are taken in section order */
+    var anyId = false;
+    for (var j = 0; j < a.sections.length; j++) if (a.sections[j] && a.sections[j].id) anyId = true;
+    return anyId ? null : (a.sections[i] || null);
+  }
+  function arabicParagraphs(entry) {
+    if (!entry) return [];
+    var t = entry.paragraphs != null ? entry.paragraphs : entry.text;
+    if (typeof t === "string") {
+      return t.split(/\n{2,}/).filter(function (s) { return s.trim(); });
+    }
+    if (Array.isArray(t)) {
+      return t.filter(function (s) { return typeof s === "string" && s.trim(); });
+    }
+    return [];
+  }
+  function hasArabic(lec) {
+    var secs = (lec && lec.sections) || [];
+    if (!secs.length || !lec.arabic || typeof lec.arabic !== "object") return false;
+    for (var i = 0; i < secs.length; i++) {
+      if (!arabicParagraphs(arabicEntry(lec, i)).length) return false;
+    }
+    return true;
+  }
+
+  var LATIN_RUN = /[A-Za-z0-9][A-Za-z0-9 \t._:,\/+#@%^()&'-]*[A-Za-z0-9%]|[A-Za-z0-9]/g;
+  /* Latin words inside Arabic text take the site's own sans stack, so a
+     register name or an instruction does not look like a different typeface.
+     A whole Latin phrase is wrapped together: word by word, a phrase like
+     "machine language" would be laid out backwards inside Arabic. */
+  function wrapLatin(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+      if (c.nodeType === 3) {
+        var t = c.nodeValue || "";
+        LATIN_RUN.lastIndex = 0;
+        if (!LATIN_RUN.test(t)) return;
+        LATIN_RUN.lastIndex = 0;
+        var frag = document.createDocumentFragment();
+        var last = 0, m;
+        while ((m = LATIN_RUN.exec(t))) {
+          if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+          frag.appendChild(h("span", { class: "ar-latin", text: m[0] }));
+          last = m.index + m[0].length;
+        }
+        if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+        node.replaceChild(frag, c);
+      } else if (c.nodeType === 1 && !/^(CODE|PRE|SCRIPT|STYLE)$/.test(c.tagName)) {
+        wrapLatin(c);
+      }
+    });
+  }
+
+  /* One Arabic passage: right to left, paragraphs as written, and an optional
+     note the writer added beyond the lecture, labelled so it is never mistaken
+     for the professor's own words. */
+  function arabicProse(entry) {
+    var box = h("div", { class: "ar", dir: "rtl", lang: "ar" });
+    arabicParagraphs(entry).forEach(function (p) {
+      box.appendChild(h("p", { html: inline(p) }));
+    });
+    if (entry && typeof entry.extra === "string" && entry.extra.trim()) {
+      box.appendChild(h("div", { class: "ar__extra" }, [
+        h("span", { class: "ar__extra-label", text: AR.extra }),
+        h("div", { class: "ar__extra-text", html: inline(entry.extra) })
+      ]));
+    }
+    wrapLatin(box);
+    return box;
+  }
+
+  /* The two-state control at the top of the lecture. Arrow keys move between
+     the states and are kept away from the lecture pager. */
+  function modeSwitch(initial, onChange) {
+    var opts = [
+      { mode: "en", label: AR.original, cls: "modesw__opt" },
+      { mode: "ar", label: AR.explanation, cls: "modesw__opt modesw__opt--ar" }
+    ];
+    var btns = [];
+    var box = h("div", { class: "modesw", role: "group", "aria-label": AR.switchLabel }, opts.map(function (o) {
+      var b = h("button", {
+        class: o.cls,
+        type: "button",
+        "aria-pressed": o.mode === initial ? "true" : "false",
+        "data-mode": o.mode,
+        lang: o.mode === "ar" ? "ar" : "en",
+        dir: o.mode === "ar" ? "rtl" : "ltr"
+      }, [h("span", { text: o.label })]);
+      b.addEventListener("click", function () {
+        if (b.getAttribute("aria-pressed") !== "true") onChange(o.mode);
+      });
+      btns.push(b);
+      return b;
+    }));
+    box.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k !== "ArrowLeft" && k !== "ArrowRight" && k !== "ArrowUp" && k !== "ArrowDown") return;
+      e.preventDefault();
+      var at = btns.indexOf(document.activeElement);
+      if (at === -1) at = 0;
+      var next = (k === "ArrowLeft" || k === "ArrowUp") ? Math.max(0, at - 1) : Math.min(btns.length - 1, at + 1);
+      btns[next].focus();
+    });
+    return {
+      el: box,
+      set: function (mode) {
+        btns.forEach(function (b, i) {
+          b.setAttribute("aria-pressed", opts[i].mode === mode ? "true" : "false");
+        });
+      }
+    };
+  }
+
   /* ---------------------------------------------------------------- lecture */
 
-  function buildLecture(s, index) {
-    var lec = s.lectures[index];
+  function buildLecture(s, index, paperId) {
+    var isPaper = !!paperId;
+    var lec = isPaper ? practiceFor(s, paperId) : s.lectures[index];
     var L = labelsFor(s, lec);
     var total = s.lectures.length;
     var root = h("div", { class: "view view--lecture" });
     var wrap = h("div", { class: "wrap" });
 
-    var qset = questionSetForIndex(s.slug, index);
+    /* the lecture is drawn in the language it was last read in, so a remembered
+       Arabic lecture never paints the English text first */
+    var hasAr = !isPaper && hasArabic(lec);
+    var mode = hasAr ? readMode(s.slug, index) : "en";
+    var switchCtl = null;
+    var fills = [];
+
+    if (hasAr) switchCtl = modeSwitch(mode, function (m) { applyMode(m); });
+
+    var qset = isPaper ? questionSetById(s.slug, paperId) : questionSetForIndex(s.slug, index);
+    var kicker = isPaper ? "Practice paper" : L.lectureTag(index + 1);
     wrap.appendChild(h("div", { class: "rail" }, [h("div", { class: "lec-top" }, [
       h("a", { class: "backlink", href: "#/s/" + encodeURIComponent(s.slug) }, [svgArrow("left"), h("span", { text: s.title || s.slug })]),
       h("div", { class: "lec-top__right" }, [
-        h("span", { class: "crumb", text: L.lectureOf(index + 1, total) + " · " + L.minutes(readMinutes(lec)) }),
+        switchCtl ? switchCtl.el : null,
+        h("span", { class: "crumb", text: (isPaper ? kicker : L.lectureOf(index + 1, total)) + " · " + L.minutes(readMinutes(lec)) }),
         qset ? h("a", {
           class: "qchip",
-          href: "#/s/" + encodeURIComponent(s.slug) + "/q/" + encodeURIComponent(qset.lectureId)
+          href: qHref(s.slug, qset)
         }, [
           h("span", { class: "qchip__dot", "aria-hidden": "true" }),
           h("span", { text: L.questionsChip(qset.counts.total) })
@@ -625,19 +815,43 @@
     var article = h("article", { class: "prose" });
     var tocTargets = [];
 
+    var bigpicEl = null;
+    var bigpicLead = null;
+    function fillBigpic(m) {
+      if (!bigpicEl) return;
+      var entry = m === "ar" && lec.arabic && lec.arabic.bigPicture ? { paragraphs: lec.arabic.bigPicture } : null;
+      var node;
+      if (entry) {
+        node = arabicProse(entry);
+        bigpicEl.setAttribute("dir", "rtl");
+      } else {
+        node = h("p", { html: inline(lec.bigPicture) });
+        bigpicEl.removeAttribute("dir");
+      }
+      if (bigpicLead && bigpicLead.parentNode === bigpicEl) bigpicEl.removeChild(bigpicLead);
+      bigpicLead = node;
+      bigpicEl.appendChild(node);
+    }
+
+    if (lec.bigPicture) {
+      bigpicEl = h("div", { class: "bigpic", id: "big-picture" }, [
+        h("span", { class: "bigpic__label", text: L.bigPicture })
+      ]);
+      fillBigpic(mode);
+    }
+
     article.appendChild(h("header", { class: "lec-head" }, [
-      h("p", { class: "lec-head__kicker", text: L.lectureTag(index + 1) }),
+      h("p", { class: "lec-head__kicker", text: kicker }),
       h("h1", { text: lec.title || "Lecture " + (index + 1) }),
-      lec.bigPicture ? h("div", { class: "bigpic", id: "big-picture" }, [
-        h("span", { class: "bigpic__label", text: L.bigPicture }),
-        h("p", { html: inline(lec.bigPicture) })
-      ]) : null
+      bigpicEl
     ]));
     if (lec.bigPicture) tocTargets.push({ id: "big-picture", label: L.bigPicture });
 
     (lec.sections || []).forEach(function (sec, i) {
       var id = "s-" + (i + 1);
-      article.appendChild(buildSection(sec, i, id, L));
+      var built = buildSection(sec, i, id, L, arabicEntry(lec, i), mode);
+      article.appendChild(built.el);
+      fills.push(built.fill);
       tocTargets.push({ id: id, label: sec.heading || "Section " + (i + 1) });
     });
 
@@ -661,20 +875,34 @@
       tocTargets.push({ id: "recap", label: L.recap });
     }
 
-    /* pager */
-    var prevHref = index > 0 ? "#/s/" + encodeURIComponent(s.slug) + "/l/" + (index - 1) : "#/s/" + encodeURIComponent(s.slug);
-    var nextHref = index < total - 1 ? "#/s/" + encodeURIComponent(s.slug) + "/l/" + (index + 1) : "#/s/" + encodeURIComponent(s.slug);
-    var pager = h("nav", { class: "pager", "aria-label": "Lecture navigation" }, [
-      h("a", { class: "pager__btn", href: prevHref }, [
-        h("span", { class: "pager__dir", text: index > 0 ? L.prevLecture : L.contentsLink }),
-        h("span", { class: "pager__title", text: index > 0 ? (s.lectures[index - 1].title || "Lecture " + index) : (s.title || "All lectures") })
-      ]),
-      h("a", { class: "pager__btn pager__btn--next", href: nextHref }, [
-        h("span", { class: "pager__dir", text: index < total - 1 ? L.nextLecture : L.backToContents }),
-        h("span", { class: "pager__title", text: index < total - 1 ? (s.lectures[index + 1].title || "Lecture " + (index + 2)) : (s.title || "All lectures") })
-      ])
-    ]);
-    article.appendChild(pager);
+    /* A practice paper stays outside lecture navigation and reading history. */
+    if (isPaper) {
+      article.appendChild(h("nav", { class: "pager", "aria-label": "Practice paper navigation" }, [
+        h("a", { class: "pager__btn", href: "#/s/" + encodeURIComponent(s.slug) }, [
+          h("span", { class: "pager__dir", text: L.backToContents }),
+          h("span", { class: "pager__title", text: s.title || s.slug })
+        ]),
+        qset ? h("a", { class: "pager__btn pager__btn--next", href: qHref(s.slug, qset) }, [
+          h("span", { class: "pager__dir", text: "Try the paper" }),
+          h("span", { class: "pager__title", text: L.questionsChip(qset.counts.total) })
+        ]) : null
+      ]));
+    } else {
+      /* Lecture pager */
+      var prevHref = index > 0 ? "#/s/" + encodeURIComponent(s.slug) + "/l/" + (index - 1) : "#/s/" + encodeURIComponent(s.slug);
+      var nextHref = index < total - 1 ? "#/s/" + encodeURIComponent(s.slug) + "/l/" + (index + 1) : "#/s/" + encodeURIComponent(s.slug);
+      var pager = h("nav", { class: "pager", "aria-label": "Lecture navigation" }, [
+        h("a", { class: "pager__btn", href: prevHref }, [
+          h("span", { class: "pager__dir", text: index > 0 ? L.prevLecture : L.contentsLink }),
+          h("span", { class: "pager__title", text: index > 0 ? (s.lectures[index - 1].title || "Lecture " + index) : (s.title || "All lectures") })
+        ]),
+        h("a", { class: "pager__btn pager__btn--next", href: nextHref }, [
+          h("span", { class: "pager__dir", text: index < total - 1 ? L.nextLecture : L.backToContents }),
+          h("span", { class: "pager__title", text: index < total - 1 ? (s.lectures[index + 1].title || "Lecture " + (index + 2)) : (s.title || "All lectures") })
+        ])
+      ]);
+      article.appendChild(pager);
+    }
 
     /* mini table of contents */
     var miniList = h("ol");
@@ -699,6 +927,41 @@
     wrap.appendChild(h("div", { class: "reader" }, [aside, article]));
     root.appendChild(wrap);
 
+    /* ---- switching between the original and the Arabic explanation ---- */
+    /* The two versions of a lecture are different lengths, so the page cannot
+       keep a raw scroll offset. The reader's place is held by the section at
+       the top of the viewport, and that section is put back at the same offset
+       once the text has been replaced. */
+    function applyMode(next) {
+      if (!hasAr || next === mode) return;
+      var y0 = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var anchor = null;
+      if (y0 > 1) {
+        for (var i = 0; i < tocTargets.length; i++) {
+          var el = document.getElementById(tocTargets[i].id);
+          if (!el) continue;
+          var r = el.getBoundingClientRect();
+          if (r.top <= 8) anchor = { el: el, top: r.top, height: Math.max(1, r.height) };
+          else break;
+        }
+      }
+
+      mode = next;
+      writeMode(s.slug, index, next);
+      fillBigpic(mode);
+      fills.forEach(function (fill) { fill(mode); });
+      if (switchCtl) switchCtl.set(mode);
+
+      /* how far into that section the reader was, kept as a proportion */
+      if (anchor) {
+        var r2 = anchor.el.getBoundingClientRect();
+        var into = Math.min(1, Math.max(0, -anchor.top / anchor.height));
+        var shift = (r2.top - anchor.top) + into * (Math.max(1, r2.height) - anchor.height);
+        if (Math.abs(shift) > 0.5) window.scrollTo(0, Math.max(0, y0 + shift));
+      }
+      syncReader();
+    }
+
     /* ---- mounting: reveals, scroll memory, active section, keyboard ---- */
     function mount(node) {
       var targets = tocTargets.map(function (t) { return document.getElementById(t.id); }).filter(Boolean);
@@ -709,7 +972,7 @@
 
       /* restore the reading position first, so reveals are measured in place */
       var last = store.last[s.slug];
-      var resume = last && last.lecture === index && typeof last.scroll === "number" && last.scroll > 0.02;
+      var resume = !isPaper && last && last.lecture === index && typeof last.scroll === "number" && last.scroll > 0.02;
       window.scrollTo(0, 0);
       if (resume) {
         var max = document.documentElement.scrollHeight - window.innerHeight;
@@ -735,7 +998,7 @@
 
       /* keyboard: left/right between lectures */
       var onKey = function (e) {
-        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (isPaper || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
         var tag = (e.target && e.target.tagName) || "";
         if (tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable)) return;
         if (e.key === "ArrowRight" && index < total - 1) { window.location.hash = "#/s/" + encodeURIComponent(s.slug) + "/l/" + (index + 1); }
@@ -764,15 +1027,32 @@
     return { el: root, mount: mount, cleanup: null };
   }
 
-  function buildSection(sec, i, id, L) {
+  function buildSection(sec, i, id, L, entry, mode) {
     L = L || labelsFor(null);
     var body = h("div", { class: "sec__body" });
-    if (sec.define) body.appendChild(field(L.define, sec.define));
-    if (sec.explain) body.appendChild(field(L.explain, sec.explain));
-    if (sec.example) body.appendChild(field(L.example, sec.example, "field--example"));
-    if (sec.connect) body.appendChild(field(L.connect, sec.connect, "field--connect"));
+
+    /* The four labelled fields, or one Arabic passage. The figures, tables,
+       formulas and code under them belong to the lecture itself and stay in
+       both versions, so only the leading text is ever replaced. */
+    var lead = [];
+    function fill(m) {
+      lead.forEach(function (n) { if (n.parentNode === body) body.removeChild(n); });
+      lead = (m === "ar" && entry)
+        ? [arabicProse(entry)]
+        : [
+            sec.define ? field(L.define, sec.define) : null,
+            sec.explain ? field(L.explain, sec.explain) : null,
+            sec.example ? field(L.example, sec.example, "field--example") : null,
+            sec.connect ? field(L.connect, sec.connect, "field--connect") : null
+          ].filter(Boolean);
+      var frag = document.createDocumentFragment();
+      lead.forEach(function (n) { frag.appendChild(n); });
+      body.insertBefore(frag, body.firstChild);
+    }
+    fill(mode);
+
     (sec.blocks || []).forEach(function (b) { body.appendChild(renderBlock(b, L)); });
-    return h("section", { class: "sec", id: id }, [
+    var el = h("section", { class: "sec", id: id }, [
       h("div", { class: "sec__head" }, [
         h("span", { class: "sec__num", text: pad(i + 1) }),
         h("h2", { text: sec.heading || "Section " + (i + 1) })
@@ -780,6 +1060,7 @@
       sec.source ? sourceChip(sec.source, sec.sourceNote, L) : null,
       body
     ]);
+    return { el: el, fill: fill };
   }
 
   function field(label, text, extra) {
@@ -1180,10 +1461,18 @@
     return out;
   }
 
+  function practiceSetsFor(slug) {
+    var b = bankFor(slug);
+    var papers = b && b.practice ? b.practice : {};
+    return Object.keys(papers).map(function (id) { return papers[id]; }).filter(function (set) {
+      return set && set.counts && set.counts.total > 0;
+    });
+  }
+
   function questionSetById(slug, id) {
     var b = bankFor(slug);
     if (!b || !id) return null;
-    var set = b.lectures[id];
+    var set = b.lectures[id] || (b.practice && b.practice[id]);
     return set && set.counts && set.counts.total > 0 ? set : null;
   }
 
@@ -1239,6 +1528,35 @@
     return ol;
   }
 
+  function buildPracticeSection(s, questionsOnly) {
+    var ids = Object.keys(s.practice || {}).filter(function (id) {
+      return !questionsOnly || !!questionSetById(s.slug, id);
+    });
+    if (!ids.length) return null;
+    var L = labelsFor(s);
+    var list = h("ul", { class: "qlist" }, ids.map(function (id) {
+      var paper = practiceFor(s, id);
+      var set = questionSetById(s.slug, id);
+      return h("li", { class: "qlist__item" }, [
+        h("a", { class: "qlist__link", href: questionsOnly ? qHref(s.slug, set) : practiceHref(s.slug, id) }, [
+          h("span", { class: "qlist__num", text: "Paper" }),
+          h("span", { class: "qlist__text" }, [
+            h("span", { class: "qlist__title", text: paper.title }),
+            h("span", { class: "qlist__counts", text: questionsOnly ? countsLine(set, L) : "Scanned paper and answer key" })
+          ]),
+          h("span", { class: "qlist__arrow" }, [svgArrow("right")])
+        ]),
+        !questionsOnly && set ? h("a", { class: "qchip", href: qHref(s.slug, set), text: L.questionsChip(set.counts.total) }) : null
+      ]);
+    }));
+    return h("section", { class: "qsec", id: "practice" }, [
+      h("div", { class: "qsec__head" }, [
+        h(questionsOnly ? "h2" : "h3", { class: "qsec__title", text: "Practice papers" })
+      ]),
+      list
+    ]);
+  }
+
   /* The Questions block on a subject's contents page. */
   function buildQuestionsSection(s) {
     var L = labelsFor(s);
@@ -1281,8 +1599,10 @@
       h("h1", { text: L.questions }),
       h("p", { class: "qpage__lede", text: L.questionsLede })
     ]));
-    if (!sets.length) article.appendChild(h("p", { class: "qsec__empty", text: L.noQuestions }));
-    else article.appendChild(buildQuestionList(s, sets, L));
+    var papers = buildPracticeSection(s, true);
+    if (sets.length) article.appendChild(buildQuestionList(s, sets, L));
+    if (papers) article.appendChild(papers);
+    if (!sets.length && !papers) article.appendChild(h("p", { class: "qsec__empty", text: L.noQuestions }));
 
     wrap.appendChild(article);
     if (s.dir === "rtl") wrap.setAttribute("dir", "rtl");
@@ -1294,17 +1614,20 @@
     if (!set) return buildQuestionsIndex(s);
 
     var L = labelsFor(s);
-    var lec = s.lectures[set.index];
+    var paper = typeof set.index !== "number" ? practiceFor(s, set.lectureId) : null;
+    var lec = paper || s.lectures[set.index];
     var root = h("div", { class: "view view--questions" });
     var wrap = h("div", { class: "wrap" });
-    wrap.appendChild(questionsBackTop(s, L, L.lectureTag((set.index || 0) + 1) + " · " + L.questions));
+    var tag = paper ? "Practice paper" : L.lectureTag(set.index + 1);
+    wrap.appendChild(questionsBackTop(s, L, tag + " · " + L.questions));
 
     var article = h("article", { class: "qpage" });
     article.appendChild(h("header", { class: "qpage__head" }, [
       h("p", { class: "lec-head__kicker", text: L.questions }),
       h("h1", { text: set.title || "Lecture " + ((set.index || 0) + 1) }),
-      h("p", { class: "qpage__lede", text: L.questionsLede }),
+      h("p", { class: "qpage__lede", text: paper ? "Try the paper with answers hidden until you check or reveal them." : L.questionsLede }),
       h("p", { class: "qpage__counts", text: countsLine(set, L) }),
+      paper ? h("a", { class: "qchip", href: practiceHref(s.slug, set.lectureId), text: "Paper and answer key" }) : null,
       set.demo ? h("p", { class: "qpage__demo", text: L.demoNote }) : null
     ]));
 
@@ -1586,12 +1909,14 @@
     var fill = document.getElementById("readmeter-fill");
     if (fill) fill.style.width = (frac * 100).toFixed(1) + "%";
 
-    var prev = store.last[reader.slug];
-    if (!prev || prev.lecture !== reader.index || Math.abs((prev.scroll || 0) - frac) > 0.002) {
-      store.last[reader.slug] = { lecture: reader.index, scroll: frac, at: Date.now() };
-      persist(false);
+    if (reader.index !== null) {
+      var prev = store.last[reader.slug];
+      if (!prev || prev.lecture !== reader.index || Math.abs((prev.scroll || 0) - frac) > 0.002) {
+        store.last[reader.slug] = { lecture: reader.index, scroll: frac, at: Date.now() };
+        persist(false);
+      }
+      if (frac > 0.9) markRead(reader.slug, reader.index);
     }
-    if (frac > 0.9) markRead(reader.slug, reader.index);
 
     var active = null;
     for (var i = 0; i < reader.targets.length; i++) {

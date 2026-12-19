@@ -76,6 +76,7 @@ function loadSubjects() {
         lectures: (Array.isArray(s.lectures) ? s.lectures : []).map((l) => ({
           title: (l && l.title) || ""
         })),
+        practice: s.practice || {},
         file: rel(file)
       };
     }
@@ -84,6 +85,10 @@ function loadSubjects() {
 }
 
 /* -------------------------------------------------------------- manifest */
+
+function paperFor(subject, id) {
+  return Object.hasOwn(subject.practice, id) ? subject.practice[id] : null;
+}
 
 function loadManifest() {
   if (!existsSync(MANIFEST_PATH)) {
@@ -300,16 +305,19 @@ function parseFile(source, subjects, manifest) {
     if (!subjManifest) {
       note(errors, where, `subject "${slug}" has no entry in questions/manifest.json. Add its lectures there first.`);
     } else {
-      entry = (subjManifest.lectures || []).find((l) => l.lecture_id === lectureId) || null;
+      const lectureEntry = (subjManifest.lectures || []).find((l) => l.lecture_id === lectureId);
+      const paperEntry = (subjManifest.practice || []).find((l) => l.lecture_id === lectureId);
+      entry = lectureEntry || paperEntry || null;
+      const target = lectureEntry ? subject.lectures[lectureEntry.index] : paperFor(subject, lectureId);
       if (!entry) {
         note(errors, where, `lecture_id "${lectureId}" is not in the manifest for "${slug}".`);
-      } else if (typeof entry.index !== "number" || !subject.lectures[entry.index]) {
-        note(errors, where, `manifest index ${entry.index} for "${lectureId}" points at no lecture in ${subject.file}.`);
+      } else if (!target) {
+        note(errors, where, `manifest entry "${lectureId}" points at no ${lectureEntry ? "lecture" : "practice paper"} in ${subject.file}.`);
         entry = null;
       } else {
-        const realTitle = subject.lectures[entry.index].title || "";
+        const realTitle = target.title || "";
         if (entry.title && realTitle && entry.title !== realTitle) {
-          note(warnings, where, `manifest title "${entry.title}" differs from the lecture title "${realTitle}". The index still wins; update the manifest if the lecture moved.`);
+          note(warnings, where, `manifest title "${entry.title}" differs from the lecture title "${realTitle}". Update the manifest to match the content.`);
         }
         if (meta.lecture_title && realTitle && meta.lecture_title !== realTitle) {
           note(warnings, where, `lecture_title "${meta.lecture_title}" differs from the lecture title "${realTitle}".`);
@@ -456,7 +464,12 @@ function main() {
         note(errors, "questions/manifest.json", `${slug} / ${l.lecture_id}: index ${l.index} points at no lecture.`);
       }
     });
-    const ids = (subj.lectures || []).map((l) => l.lecture_id);
+    (subj.practice || []).forEach((paper) => {
+      if (Object.hasOwn(paper, "index") || !paperFor(subjects[slug], paper.lecture_id)) {
+        note(errors, "questions/manifest.json", `${slug} / ${paper.lecture_id}: practice entry must point at a practice paper and have no lecture index.`);
+      }
+    });
+    const ids = [...(subj.lectures || []), ...(subj.practice || [])].map((l) => l.lecture_id);
     if (new Set(ids).size !== ids.length) {
       note(errors, "questions/manifest.json", `${slug}: a lecture_id is used twice.`);
     }
@@ -489,13 +502,16 @@ function main() {
     if (!sets.length) continue;
     const subject = subjects[slug] || { title: slug };
     const lectures = {};
+    const practice = {};
     sets
       .slice()
       .sort((a, b) => (a.entry.index || 0) - (b.entry.index || 0))
       .forEach((p) => {
-        lectures[p.lectureId] = {
+        const isLecture = typeof p.entry.index === "number";
+        const group = isLecture ? lectures : practice;
+        group[p.lectureId] = {
           lectureId: p.lectureId,
-          index: p.entry.index,
+          ...(isLecture ? { index: p.entry.index } : {}),
           title: (p.entry && p.entry.title) || p.meta.lecture_title || "",
           demo: !!(subjManifest.demo || (p.entry && p.entry.demo)),
           source: p.where,
@@ -510,7 +526,8 @@ function main() {
       code: (sets[0] && sets[0].meta.subject_code) || subject.code || "",
       name: (sets[0] && sets[0].meta.subject_name) || subject.title || slug,
       demo: !!subjManifest.demo,
-      lectures
+      lectures,
+      ...(Object.keys(practice).length ? { practice } : {})
     };
   }
 
@@ -522,7 +539,7 @@ function main() {
   for (const p of parsed) {
     lines.push(`  ${p.where}`);
     if (p.slug && p.lectureId && p.entry) {
-      lines.push(`    ${p.slug} / ${p.lectureId} (index ${p.entry.index}) · "${p.entry.title || ""}"`);
+      lines.push(`    ${p.slug} / ${p.lectureId} ${typeof p.entry.index === "number" ? `(index ${p.entry.index})` : "(practice)"} · "${p.entry.title || ""}"`);
       lines.push(`    ${p.counts.mcq} MCQ · ${p.counts.tf} True/False · ${p.counts.oral} Oral  (${p.counts.total} total)`);
     }
     if (p.notes.length) {
@@ -541,10 +558,13 @@ function main() {
 
   const subjectCount = Object.keys(bank).length;
   const lectureCount = Object.keys(bank).reduce((n, s) => n + Object.keys(bank[s].lectures).length, 0);
-  const questionCount = Object.keys(bank).reduce(
-    (n, s) => n + Object.keys(bank[s].lectures).reduce((m, l) => m + bank[s].lectures[l].counts.total, 0),
+  const practiceCount = Object.values(bank).reduce((n, s) => n + Object.keys(s.practice || {}).length, 0);
+  const questionCount = Object.values(bank).reduce(
+    (n, s) => n + [...Object.values(s.lectures), ...Object.values(s.practice || {})]
+      .reduce((m, set) => m + set.counts.total, 0),
     0
   );
+  const totals = `${subjectCount} subject(s), ${lectureCount} lecture set(s), ${practiceCount} practice set(s), ${questionCount} question(s)`;
 
   if (errors.length) {
     lines.push("", `not written: ${errors.length} error(s). Fix them and run again.`);
@@ -577,10 +597,10 @@ function main() {
     ");\n";
 
   if (CHECK_ONLY) {
-    lines.push("", `check passed: ${subjectCount} subject(s), ${lectureCount} lecture(s), ${questionCount} question(s). Nothing written (--check).`);
+    lines.push("", `check passed: ${totals}. Nothing written (--check).`);
   } else {
     writeFileSync(OUT_PATH, header + body, "utf8");
-    lines.push("", `wrote questions/questions-data.js · ${subjectCount} subject(s), ${lectureCount} lecture(s), ${questionCount} question(s).`);
+    lines.push("", `wrote questions/questions-data.js · ${totals}.`);
   }
   process.stdout.write(lines.join("\n") + "\n");
 }

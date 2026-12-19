@@ -428,10 +428,38 @@ Written by the site, not part of the spec. The field names and a full template a
 | 11 | Complete coverage | Not a field. The inventory check covers it. |
 | 12 | Source fidelity | `source` on any block: `"lecture"`, `"interpretation"` or `"extra"`, plus an optional `sourceNote` |
 | 14 | Language | `dir: "rtl"` for Arabic lectures; the section labels follow the language |
+| — | Arabic explanation | `arabic` on a lecture: `bigPicture` and one `sections[]` entry per section, see below |
 | 15 | Quick Revision | `recap[]`, 5 to 8 points |
 | 16 | Long lectures | One part is one lecture: split into `lectures[]` and keep the order |
 | 17 | Final quality control | Not a field. Run the check before you call the lecture done. |
 | Modes | Lecture and discussion | Lecture mode produces a content file; discussion mode is conversation, not a rewrite |
+
+## The Arabic explanation
+
+A lecture can carry an Egyptian-Arabic explanation of itself. When it does, the lecture page shows a two-state switch beside the "Lecture 1 / 8" line: **Original** and **الشرح (نسخة تجريبية)**. A lecture without the field shows no switch at all, and the choice is remembered per lecture.
+
+```js
+{
+  title: "...",
+  sections: [ ... ],
+  arabic: {
+    bigPicture: ["...", "..."],
+    sections: [
+      { id: "s-1", paragraphs: ["...", "..."] },
+      { id: "s-2", paragraphs: ["..."], extra: "..." }
+    ]
+  }
+}
+```
+
+Rules:
+
+- One entry per section, matched by `id` (`s-1`, `s-2`, ... in section order). If no entry carries an `id`, the entries are taken in order. The switch appears only when every section has a non-empty entry, so a half-written explanation is never shown.
+- The Arabic is an explanation, not a translation. Egyptian Arabic, the way a strong instructor explains: the idea in one line, then how it works, then why it matters, then the example, then the line back to what came before.
+- Section headings stay exactly as they are, in English, and every technical term, register name, instruction, formula and code fragment stays in English and inline. Explain the term in Arabic around it.
+- The figures, tables, formulas and code blocks of a section appear in both languages. They are the lecture itself; the Arabic replaces only the four labelled fields above them.
+- `extra` is for anything the writer added beyond the lecture. It prints as a box labelled **شرح إضافي**. If a slide is wrong or unclear, say so in the Arabic text instead of quietly correcting it.
+- `paragraphs` may also be a single string, with a blank line between paragraphs.
 
 ## Three things the site does for you
 
