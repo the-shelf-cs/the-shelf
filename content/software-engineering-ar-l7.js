@@ -133,7 +133,18 @@
       "define": "في الـ **pipe and filter** architecture، الـ functional transformations بتعالج مدخلاتها وتطلع مخرجات: كل processing component (واسمها **filter**) منفصلة وبتعمل نوع واحد من تحويل البيانات، والبيانات بتجري في **pipe** من component لcomponent عشان تتعالج.",
       "explain": "وممكن يتسمى pipe and filter model، زي ما هو الحال في UNIX shell. والـ variants من الطريقة دي شائعة جداً، ولما تكون التحويلات متتالية يبقى ده **batch sequential** model، وده مستخدم بكثرة في data processing systems. وهو شائع في data processing applications، سواء batch أو transaction، حيث المدخلات بتتعالج على مراحل منفصلة تطلع مخرجات مرتبطة بيها. وهو مش مناسب فعلاً للأنظمة التفاعلية.",
       "example": "مثال السلايدات هو payments system: اقرا الـ invoices الصادرة وحدد المدفوعات، وبعدين إما طلّع receipts أو حدد المدفوعات المستحقة وطلّع payment reminder. كل صندوق بيعمل تحويل واحد، والأسهم بتنقل البيانات.",
-      "connect": "ده الـ pattern الخاص بالمعالجة مش بالتخزين ولا بالخدمة. الـ repository بتحتفظ بالبيانات في مكان واحد، والـ client-server بتوزّع الخدمات على شبكة، أما الـ pipe and filter فبتحرّك البيانات في سلسلة خطوات، وعشان كده أنظمة الـ transaction processing في آخر المحاضرة متظمة بالطريقة دي."
+      "connect": "ده الـ pattern الخاص بالمعالجة مش بالتخزين ولا بالخدمة. الـ repository بتحتفظ بالبيانات في مكان واحد، والـ client-server بتوزّع الخدمات على شبكة، أما الـ pipe and filter فبتحرّك البيانات في سلسلة خطوات، وعشان كده أنظمة الـ transaction processing في آخر المحاضرة متظمة بالطريقة دي.",
+      "codeAr": [
+        {
+          "purpose": "ده مثال السلايد على أسلوب pipe and filter في سطر واحد: كل أمر هنا filter، والـ pipe بينقل ناتج أمر لللي بعده.",
+          "keyPoints": [
+            "بيعرض محتويات الفولدر: الفلتر ده هو اللي بيولّد البيانات.",
+            "بيشيل السطور اللي بتطابق النمط: الفلتر ده بيعدّل البيانات.",
+            "بيعرض النتيجة صفحة صفحة: الفلتر ده بيستهلك البيانات."
+          ],
+          "caption": "السلايد بيدي كمان مثال أطول: cat access.log | grep 404 | awk ... | sort | uniq -c، وبيوصفه بأنه بيعدّ عدد مرات ظهور خطأ 404 في سجل السيرفر لكل IP address."
+        }
+      ]
     },
     {
       "heading": "الـ application architectures",

@@ -865,6 +865,10 @@ main { flex: 1 0 auto; width: 100%; }
 [dir="rtl"] .codecard__trace li::before,
 [dir="rtl"] .prof__list li::before { text-align: right; }
 [dir="rtl"] .codecard__keys { padding-inline-start: 1.05rem; }
+/* a code card's trace is the lecture's own English walk-through of the code:
+   the whole line stays a left-to-right block inside the Arabic page */
+[dir="rtl"] .codecard__trace li { direction: ltr; text-align: left; }
+[dir="rtl"] .codecard__trace li::before { text-align: left; }
 [dir="rtl"] .src { justify-content: flex-start; }
 /* code, formulas and traces stay left-to-right inside a right-to-left lecture */
 [dir="rtl"] .prose pre,

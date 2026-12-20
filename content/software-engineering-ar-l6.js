@@ -176,6 +176,10 @@
       "connect": "الـ revenue streams هي المقابل على اليمين للـ cost structure اللي تحت على الشمال. الـ canvas بيتقري كميزان: اللي بيدخل هنا لازم يغطي اللي بيطلع هناك.",
       "blocks": [
         {
+          "type": "p",
+          "text": "فيه نوعين من الإيراد. الـ **Transaction revenues** بتيجي من دفعة عميل لمرة واحدة، والـ **Recurring revenues** بتيجي من دفعات متكررة، إما مقابل تقديم value proposition للعميل بشكل مستمر أو دعم بعد البيع."
+        },
+        {
           "type": "table",
           "head": [
             "Revenue stream",

@@ -311,6 +311,11 @@
             "Requirements validation.",
             "Requirements management."
           ]
+        },
+        {
+          "type": "note",
+          "title": "لافتات على حرف السلايد",
+          "text": "في السلايد 28 لافتة System requirements document متقطوعة من حد السلايد، ولافتة Requirements specification مغطّاة جزئياً بشريط العنوان. والرسمة بتتعرض زي ما السلايد بيرسمها، من غير تعديل."
         }
       ]
     },

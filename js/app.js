@@ -292,6 +292,7 @@
       minutes: function (n) { return n + " دقيقة"; },
       lectureOf: function (i, n) { return "المحاضرة " + i + " من " + n; },
       lectureTag: function (i) { return "المحاضرة " + pad(i); },
+      lecNav: "التنقل بين المحاضرات",
       noLectures: "لا توجد محاضرات في هذه المادة بعد."
     }
   };
@@ -301,6 +302,32 @@
     var out = {};
     Object.keys(LABELS.ar).forEach(function (k) { out[k] = LABELS.ar[k]; });
     return out;
+  }
+
+  /* Chrome labels follow the switch. Every label node carries the key it
+     renders, so the same node can be re-labelled in place when the reader
+     moves between Original and the Arabic explanation, without rebuilding
+     the page. */
+  function applyChrome(root, L) {
+    if (!root || !L || !root.querySelectorAll) return;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-lk]"), function (el) {
+      var key = el.getAttribute("data-lk");
+      var val = L[key];
+      if (typeof val === "function") {
+        var args = [];
+        var raw = el.getAttribute("data-la");
+        if (raw) { try { args = JSON.parse(raw); } catch (e) { args = []; } }
+        val = val.apply(null, args);
+      }
+      if (typeof val !== "string") return;
+      el.textContent = val + (el.getAttribute("data-sfx") || "");
+      if (/[\u0600-\u06FF]/.test(val)) el.setAttribute("dir", "auto");
+      else el.removeAttribute("dir");
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-lka]"), function (el) {
+      var val = L[el.getAttribute("data-lka")];
+      if (typeof val === "string") el.setAttribute("aria-label", val);
+    });
   }
 
   function labelsFor(s, lec) {
@@ -705,13 +732,17 @@
     wrap.appendChild(h("div", { class: "rail" }, [h("div", { class: "lec-top" }, [
       h("a", { class: "backlink", href: "#/s/" + encodeURIComponent(s.slug) }, [svgArrow("left"), h("span", { text: s.title || s.slug })]),
       h("div", { class: "lec-top__right" }, [
-        h("span", { class: "crumb", text: L.lectureOf(index + 1, total) + " · " + L.minutes(readMinutes(lec)) }),
+        h("span", { class: "crumb" }, [
+          h("span", { "data-lk": "lectureOf", "data-la": JSON.stringify([index + 1, total]), text: L.lectureOf(index + 1, total) }),
+          h("span", { text: " · " }),
+          h("span", { "data-lk": "minutes", "data-la": JSON.stringify([readMinutes(lec)]), text: L.minutes(readMinutes(lec)) })
+        ]),
         qset ? h("a", {
           class: "qchip",
           href: "#/s/" + encodeURIComponent(s.slug) + "/q/" + encodeURIComponent(qset.lectureId)
         }, [
           h("span", { class: "qchip__dot", "aria-hidden": "true" }),
-          h("span", { text: L.questionsChip(qset.counts.total) })
+          h("span", { "data-lk": "questionsChip", "data-la": JSON.stringify([qset.counts.total]), text: L.questionsChip(qset.counts.total) })
         ]) : null
       ])
     ])]));
@@ -720,7 +751,7 @@
     var tocTargets = [];
 
     article.appendChild(h("header", { class: "lec-head" }, [
-      h("p", { class: "lec-head__kicker", text: L.lectureTag(index + 1) }),
+      h("p", { class: "lec-head__kicker", "data-lk": "lectureTag", "data-la": JSON.stringify([index + 1]), text: L.lectureTag(index + 1) }),
       h("h1", { text: lec.title || "Lecture " + (index + 1) })
     ]));
 
@@ -788,9 +819,33 @@
         var enSec = (lec.sections || [])[i] || {};
         var merged = {};
         Object.keys(sec).forEach(function (k) { merged[k] = sec[k]; });
-        merged.blocks = (sec.blocks || []).filter(function (b) { return b && b.type !== "figure"; }).concat(
-          (enSec.blocks || []).filter(function (b) { return b && b.type === "figure"; })
-        );
+        /* Figures and code cards come from the original lecture as they are:
+           the same card, the same listing, the same title, in the same place.
+           Only the explanation around them is Arabic, and it comes from the
+           section's own codeAr list, one entry per code card. */
+        var codeNotes = sec.codeAr || [];
+        var codeSeen = 0;
+        var carried = (enSec.blocks || []).filter(function (b) {
+          return b && (b.type === "figure" || b.type === "code");
+        }).map(function (b) {
+          if (b.type !== "code") return b;
+          var note = codeNotes[codeSeen++] || null;
+          if (!note) return b;
+          var copy = {};
+          Object.keys(b).forEach(function (k) { copy[k] = b[k]; });
+          if (note.purpose) copy.purpose = note.purpose;
+          if (note.caption) copy.caption = note.caption;
+          if (note.keyPoints && b.keyPoints) {
+            copy.keyPoints = b.keyPoints.map(function (kp, i) {
+              var ar = note.keyPoints[i];
+              return ar ? { code: kp.code, text: ar } : kp;
+            });
+          }
+          return copy;
+        });
+        merged.blocks = (sec.blocks || []).filter(function (b) {
+          return b && b.type !== "figure" && b.type !== "code";
+        }).concat(carried);
         bodyAr.appendChild(buildSection(merged, i, id, arL));
         arTargets.push({ id: id, label: sec.heading || arL.lectures(1) });
       });
@@ -842,13 +897,15 @@
     /* pager */
     var prevHref = index > 0 ? "#/s/" + encodeURIComponent(s.slug) + "/l/" + (index - 1) : "#/s/" + encodeURIComponent(s.slug);
     var nextHref = index < total - 1 ? "#/s/" + encodeURIComponent(s.slug) + "/l/" + (index + 1) : "#/s/" + encodeURIComponent(s.slug);
-    var pager = h("nav", { class: "pager", "aria-label": "Lecture navigation" }, [
+    var prevDirKey = index > 0 ? "prevLecture" : "contentsLink";
+    var nextDirKey = index < total - 1 ? "nextLecture" : "backToContents";
+    var pager = h("nav", { class: "pager", "aria-label": "Lecture navigation", "data-lka": "lecNav" }, [
       h("a", { class: "pager__btn", href: prevHref }, [
-        h("span", { class: "pager__dir", text: index > 0 ? L.prevLecture : L.contentsLink }),
+        h("span", { class: "pager__dir", "data-lk": prevDirKey, text: L[prevDirKey] }),
         h("span", { class: "pager__title", text: index > 0 ? (s.lectures[index - 1].title || "Lecture " + index) : (s.title || "All lectures") })
       ]),
       h("a", { class: "pager__btn pager__btn--next", href: nextHref }, [
-        h("span", { class: "pager__dir", text: index < total - 1 ? L.nextLecture : L.backToContents }),
+        h("span", { class: "pager__dir", "data-lk": nextDirKey, text: L[nextDirKey] }),
         h("span", { class: "pager__title", text: index < total - 1 ? (s.lectures[index + 1].title || "Lecture " + (index + 2)) : (s.title || "All lectures") })
       ])
     ]);
@@ -883,6 +940,7 @@
         var nodes = list.map(function (t) { return document.getElementById(t.id); }).filter(Boolean);
         reader.rebind(nodes, links);
       }
+      applyChrome(wrap, isAr ? arL : L);
       try { window.scrollTo(0, 0); } catch (e) {}
     }
     if (switchEl) {
@@ -891,8 +949,8 @@
       });
     }
     var aside = h("aside", { class: "reader__aside" }, [
-      h("nav", { class: "minitoc", "aria-label": L.onThisPage }, [
-        h("p", { class: "minitoc__label", text: L.onThisPage }),
+      h("nav", { class: "minitoc", "aria-label": L.onThisPage, "data-lka": "onThisPage" }, [
+        h("p", { class: "minitoc__label", "data-lk": "onThisPage", text: L.onThisPage }),
         miniList
       ])
     ]);
@@ -1536,9 +1594,9 @@
 
     var article = h("article", { class: "qpage" });
     article.appendChild(h("header", { class: "qpage__head" }, [
-      h("p", { class: "lec-head__kicker", text: L.questions }),
-      h("h1", { text: L.questions }),
-      h("p", { class: "qpage__lede", text: L.questionsLede })
+      h("p", { class: "lec-head__kicker", "data-lk": "questions", text: L.questions }),
+      h("h1", { "data-lk": "questions", text: L.questions }),
+      h("p", { class: "qpage__lede", "data-lk": "questionsLede", text: L.questionsLede })
     ]));
     if (!sets.length) article.appendChild(h("p", { class: "qsec__empty", text: L.noQuestions }));
     else article.appendChild(buildQuestionList(s, sets, L));
@@ -1561,13 +1619,18 @@
 
     var article = h("article", { class: "qpage" });
     article.appendChild(h("header", { class: "qpage__head" }, [
-      h("p", { class: "lec-head__kicker", text: L.questions }),
+      h("p", { class: "lec-head__kicker", "data-lk": "questions", text: L.questions }),
       h("h1", { text: set.title || "Lecture " + ((set.index || 0) + 1) }),
-      h("p", { class: "qpage__lede", text: set.lede || L.questionsLede }),
+      set.lede
+        ? h("p", { class: "qpage__lede", text: set.lede })
+        : h("p", { class: "qpage__lede", "data-lk": "questionsLede", text: L.questionsLede }),
       h("p", { class: "qpage__counts", text: countsLine(set, L) }),
-      set.demo ? h("p", { class: "qpage__demo", text: L.demoNote }) : null
+      set.demo ? h("p", { class: "qpage__demo", "data-lk": "demoNote", text: L.demoNote }) : null
     ]));
 
+    var catKey = { mcq: "catMcq", tf: "catTf", oral: "catOral" };
+    var Ls = { cur: L };
+    var Lp = new Proxy({}, { get: function (t, k) { return Ls.cur[k]; } });
     var cats = [
       { id: "cat-mcq", kind: "mcq", label: L.catMcq, items: set.mcq || [] },
       { id: "cat-tf", kind: "tf", label: L.catTf, items: set.tf || [] },
@@ -1578,7 +1641,7 @@
       var nav = h("nav", { class: "qnav", "aria-label": L.questions });
       cats.forEach(function (c) {
         var a = h("a", { class: "qnav__chip", href: "#" + c.id, "data-target": c.id }, [
-          h("span", { text: c.label }),
+          h("span", { "data-lk": catKey[c.kind], text: c.label }),
           h("span", { class: "qnav__n", text: String(c.items.length) })
         ]);
         a.addEventListener("click", function (e) {
@@ -1595,7 +1658,7 @@
     cats.forEach(function (c) {
       var sec = h("section", { class: "qcat", id: c.id }, [
         h("div", { class: "qcat__head" }, [
-          h("h2", { class: "qcat__title", text: c.label }),
+          h("h2", { class: "qcat__title", "data-lk": catKey[c.kind], text: c.label }),
           h("span", { class: "qcat__n", text: String(c.items.length) })
         ])
       ]);
@@ -1607,7 +1670,7 @@
           sec.appendChild(h("h3", { class: "qgroup", text: q.group }));
           lastGroup = q.group;
         }
-        sec.appendChild(c.kind === "oral" ? buildOralItem(q, L) : buildChoiceItem(q, c.kind, L));
+        sec.appendChild(c.kind === "oral" ? buildOralItem(q, Lp) : buildChoiceItem(q, c.kind, Lp));
       });
       article.appendChild(sec);
     });
@@ -1635,12 +1698,17 @@
       ]);
       var qHead = article.querySelector(".qpage__head");
       if (qHead) qHead.appendChild(arSwitch);
+      var arQ = arLabels();
+      var countsEl = article.querySelector(".qpage__counts");
       var setArMode = function (mode, remember) {
         var isAr = mode === "ar";
         Array.prototype.forEach.call(article.querySelectorAll(".q__ar"), function (n) { n.hidden = !isAr; });
         Array.prototype.forEach.call(arSwitch.querySelectorAll("button"), function (b) {
           b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false");
         });
+        Ls.cur = isAr ? arQ : L;
+        applyChrome(wrap, isAr ? arQ : L);
+        if (countsEl) countsEl.textContent = countsLine(set, isAr ? arQ : L);
       };
       Array.prototype.forEach.call(arSwitch.querySelectorAll("button"), function (b) {
         b.addEventListener("click", function () { setArMode(b.getAttribute("data-mode"), true); });
@@ -1660,13 +1728,13 @@
       var right = next || null;
       pager.appendChild(left
         ? h("a", { class: "pager__btn", href: qHref(s.slug, left) }, [
-          h("span", { class: "pager__dir", text: L.prevQuestions }),
+          h("span", { class: "pager__dir", "data-lk": "prevQuestions", text: L.prevQuestions }),
           h("span", { class: "pager__title", text: left.title || "" })
         ])
         : h("a", { class: "pager__btn pager__btn--empty", href: "#/s/" + encodeURIComponent(s.slug), "aria-hidden": "true", tabindex: "-1" }, []));
       pager.appendChild(right
         ? h("a", { class: "pager__btn pager__btn--next", href: qHref(s.slug, right) }, [
-          h("span", { class: "pager__dir", text: L.nextQuestions }),
+          h("span", { class: "pager__dir", "data-lk": "nextQuestions", text: L.nextQuestions }),
           h("span", { class: "pager__title", text: right.title || "" })
         ])
         : h("a", { class: "pager__btn pager__btn--empty", href: "#/s/" + encodeURIComponent(s.slug), "aria-hidden": "true", tabindex: "-1" }, []));
@@ -1675,7 +1743,7 @@
       article.appendChild(h("div", { class: "qpage__back" }, [
         h("a", { class: "backlink", href: "#/s/" + encodeURIComponent(s.slug) }, [
           svgArrow("left"),
-          h("span", { text: L.qBack })
+          h("span", { "data-lk": "qBack", text: L.qBack })
         ])
       ]));
     }
@@ -1695,14 +1763,14 @@
 
   function qMeta(q, L) {
     var bits = [];
-    if (hasText(q.difficulty)) bits.push([L.difficulty, q.difficulty]);
-    if (hasText(q.topic)) bits.push([L.topic, q.topic]);
-    if (hasText(q.source)) bits.push([L.source, q.source]);
+    if (hasText(q.difficulty)) bits.push([L.difficulty, q.difficulty, "difficulty"]);
+    if (hasText(q.topic)) bits.push([L.topic, q.topic, "topic"]);
+    if (hasText(q.source)) bits.push([L.source, q.source, "source"]);
     if (!bits.length) return null;
     var p = h("p", { class: "qmeta" });
     bits.forEach(function (b) {
       p.appendChild(h("span", { class: "qmeta__item" }, [
-        h("span", { class: "qmeta__k", text: b[0] + ": " }),
+        h("span", { class: "qmeta__k", "data-lk": b[2], "data-sfx": ": ", text: b[0] + ": " }),
         h("span", { dir: "auto", text: b[1] })
       ]));
     });
@@ -1732,7 +1800,7 @@
     card.appendChild(h("div", { class: "q__prompt", dir: "auto", html: rich(isTf ? q.statement : q.question) }));
 
     var fs = h("fieldset", { class: "q__opts" });
-    fs.appendChild(h("legend", { class: "q__legend", text: isTf ? L.chooseTf : L.chooseOne }));
+    fs.appendChild(h("legend", { class: "q__legend", "data-lk": isTf ? "chooseTf" : "chooseOne", text: isTf ? L.chooseTf : L.chooseOne }));
     var name = "q-" + q.id + "-pick";
     var rows = [];
     options.forEach(function (o) {
@@ -1741,15 +1809,17 @@
       var row = h("label", { class: "opt", for: inputId }, [
         input,
         h("span", { class: "opt__mark", "aria-hidden": "true", text: o.label }),
-        h("span", { class: "opt__text", dir: "auto", html: rich(o.text) })
+        isTf
+          ? h("span", { class: "opt__text", "data-lk": o.value === "true" ? "trueLabel" : "falseLabel", dir: "auto", text: o.text })
+          : h("span", { class: "opt__text", dir: "auto", html: rich(o.text) })
       ]);
       rows.push({ input: input, row: row, value: o.value });
       fs.appendChild(row);
     });
     card.appendChild(fs);
 
-    var check = h("button", { class: "btn btn--primary", type: "button", text: L.check, disabled: true });
-    var retry = h("button", { class: "btn btn--ghost", type: "button", text: L.retry, hidden: true });
+    var check = h("button", { class: "btn btn--primary", type: "button", "data-lk": "check", text: L.check, disabled: true });
+    var retry = h("button", { class: "btn btn--ghost", type: "button", "data-lk": "retry", text: L.retry, hidden: true });
     card.appendChild(h("div", { class: "q__foot" }, [check, retry]));
 
     var feedback = h("div", { class: "q__feedback", "aria-live": "polite" });
@@ -1782,18 +1852,18 @@
         h("span", { class: "verdict__text", text: right ? L.correct : L.incorrect })
       ]));
       feedback.appendChild(h("p", { class: "q__answer" }, [
-        h("span", { class: "q__answer-label", text: L.answerLabel + ": " }),
+        h("span", { class: "q__answer-label", "data-lk": "answerLabel", "data-sfx": ": ", text: L.answerLabel + ": " }),
         h("span", { class: "q__answer-value", dir: "auto", text: correctText })
       ]));
       if (isTf && q.answer === false && hasText(q.correction)) {
         feedback.appendChild(h("div", { class: "q__note q__note--correction" }, [
-          h("span", { class: "q__sub-label", text: L.correction }),
+          h("span", { class: "q__sub-label", "data-lk": "correction", text: L.correction }),
           h("div", { dir: "auto", html: rich(q.correction) })
         ]));
       }
       if (hasText(q.explanation)) {
         feedback.appendChild(h("div", { class: "q__note" }, [
-          h("span", { class: "q__sub-label", text: L.explanation }),
+          h("span", { class: "q__sub-label", "data-lk": "explanation", text: L.explanation }),
           h("div", { dir: "auto", html: rich(q.explanation) })
         ]));
       }
@@ -1830,7 +1900,7 @@
     if (hasAnswer || keys.length) {
       var regionId = "q-" + q.id + "-model";
       var btn = h("button", {
-        class: "btn btn--primary", type: "button", text: L.reveal,
+        class: "btn btn--primary", type: "button", "data-lk": "reveal", text: L.reveal,
         "aria-expanded": "false", "aria-controls": regionId
       });
       var region = h("div", { class: "q__model", id: regionId, hidden: true });
@@ -1839,17 +1909,18 @@
         if (!region.hasAttribute("hidden")) {
           region.setAttribute("hidden", "");
           btn.textContent = L.reveal;
+          btn.setAttribute("data-lk", "reveal");
           btn.setAttribute("aria-expanded", "false");
           card.classList.remove("is-open");
           return;
         }
         if (!region.firstChild) {
           if (hasAnswer) {
-            region.appendChild(h("span", { class: "q__sub-label", text: L.modelAnswer }));
+            region.appendChild(h("span", { class: "q__sub-label", "data-lk": "modelAnswer", text: L.modelAnswer }));
             region.appendChild(h("div", { class: "q__answer-body", dir: "auto", html: rich(q.modelAnswer) }));
           }
           if (keys.length) {
-            region.appendChild(h("span", { class: "q__sub-label", text: L.keyPoints }));
+            region.appendChild(h("span", { class: "q__sub-label", "data-lk": "keyPoints", text: L.keyPoints }));
             var ul = h("ul", { class: "q__keys", dir: "auto" });
             keys.forEach(function (k) { ul.appendChild(h("li", { html: inline(k) })); });
             region.appendChild(ul);
@@ -1857,6 +1928,7 @@
         }
         region.removeAttribute("hidden");
         btn.textContent = L.hide;
+        btn.setAttribute("data-lk", "hide");
         btn.setAttribute("aria-expanded", "true");
         card.classList.add("is-open");
       });
@@ -1864,7 +1936,7 @@
       card.appendChild(h("div", { class: "q__foot" }, [btn]));
       card.appendChild(region);
     } else {
-      card.appendChild(h("p", { class: "q__none", text: L.noModel }));
+      card.appendChild(h("p", { class: "q__none", "data-lk": "noModel", text: L.noModel }));
     }
 
     var meta = qMeta(q, L);
