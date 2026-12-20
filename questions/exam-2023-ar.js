@@ -10,7 +10,7 @@
    explanation of each answer lives in `explanationAr` and is only shown when
    the reader picks شرح عربي on the page.
 
-   Where the four lectures on this site do not cover a question, the model
+   Where the lectures on this site do not cover a question, the model
    answer says so instead of inventing a justification.
    ========================================================================== */
 (function () {
@@ -20,7 +20,7 @@
 
   S.lectures["exam-2023"] = {
     lectureId: "exam-2023",
-    index: 4,
+    index: 8,
     title: "2023 Oral Exam",
     crumb: "2023 exam",
     lede: "The 2023 oral exam paper, every question as it is printed, with a model answer for each. Choose the Arabic explanation to read it in Arabic.",
@@ -43,26 +43,26 @@
         ],
         difficulty: "Easy",
         topic: "Software process activities",
-        source: "Lecture 4, Where testing sits in the software process",
+        source: "Lecture 8, Where testing sits in the software process",
         explanationAr:
-          "المحاضرة 4 بتعرّف الـ software process كأربع أنشطة: specification، design and implementation، validation، evolution. والـ evolution بتتعرّف حرفياً كده: changing the system in response to changing customer needs. والـ specification هي تعريف النظام المفروض يعمل إيه، والـ validation هي التأكد إنه بيعمل اللي العميل عايزه، والـ verification إنه مبني صح حسب الـ specification."
+          "المحاضرة 8 بتعرّف الـ software process كأربع أنشطة: specification، design and implementation، validation، evolution. والـ evolution بتتعرّف حرفياً كده: changing the system in response to changing customer needs. والـ specification هي تعريف النظام المفروض يعمل إيه، والـ validation هي التأكد إنه بيعمل اللي العميل عايزه، والـ verification إنه مبني صح حسب الـ specification."
       },
       {
         id: "ORAL-2023-02",
         question:
           "Which one of the following Requirements Elicitation Techniques allows people to suggest and explore ideas in an atmosphere free of criticism or judgment?\na. Brainstorming\nb. Interview\nc. Questionnaires\nd. Ethnography",
         modelAnswer:
-          "a. Brainstorming. A brainstorming session is run so that ideas are produced freely, with no criticism or judgement of them while they are being generated; evaluation comes afterwards. An interview is a structured conversation with one person, questionnaires are written questions answered by many people, and ethnography is observation of people at work. Note: the four lectures on this site do not cover the elicitation techniques, so this answer is the standard one for the course rather than one quoted from the material here.",
+          "a. Brainstorming. A brainstorming session is run so that ideas are produced freely, with no criticism or judgement of them while they are being generated; evaluation comes afterwards. An interview is a structured conversation with one person, questionnaires are written questions answered by many people, and ethnography is observation of people at work. Lecture 4 covers the elicitation techniques in sections of its own: brainstorming is defined there as a simple group technique for generating ideas that allows people to suggest and explore ideas in an atmosphere free of criticism or judgment, with the Storm generating ideas and the Calm consolidating them, and interviewing, ethnography, questionnaires and reviewing documentation each have a section as well.",
         keyPoints: [
           "Brainstorming separates idea generation from evaluation.",
           "Interview, questionnaires and ethnography are the other three techniques named.",
-          "Not covered by the four lectures on this site."
+          "Grounded in Lecture 4, Brainstorming."
         ],
         difficulty: "Medium",
         topic: "Requirements elicitation",
-        source: "Not in the four lectures on this site — earlier weeks of the course",
+        source: "Lecture 4, Brainstorming",
         explanationAr:
-          "تحذير: المحاضرات الأربعة اللي في الموقع مش بتغطي تقنيات الـ requirements elicitation (brainstorming، interviews، questionnaires، ethnography)؛ دي من أسابيع سابقة في المنهج. الإجابة المتعارف عليها في المنهج هي brainstorming، لأنها الجلسة اللي هدفها توليد أكبر عدد أفكار من غير نقد أو حكم على الأفكار. لكن الإجابة دي مش متحققة من محاضرات الموقع، فراجعها على سلايدات أسبوع الـ elicitation."
+          "المحاضرة 4 فيها قسم كامل عن الـ brainstorming، وبيقول حرفياً إنها تقنية جماعية بسيطة لتوليد الأفكار، وبتسمح للناس يقترحوا ويستكشفوا أفكار في جو من غير نقد أو حكم — ودي نفس صياغة السؤال. والجلسة فيها نشاطين: الـ Storm اللي بيولّد أكبر عدد أفكار، والـ Calm (consolidation) اللي بيفلتر الأفكار ويحتفظ بأحسنها. وinterviews و questionnaires و ethnography و reviewing documentation كلهم أقسام في نفس المحاضرة. فالإجابة brainstorming ومتحققة من المحاضرة 4."
       },
       {
         id: "ORAL-2023-03",
@@ -77,9 +77,9 @@
         ],
         difficulty: "Easy",
         topic: "Testing terminology",
-        source: "Lecture 4, Terminology: test case, test data, test scenario, test suite",
+        source: "Lecture 8, Terminology: test case, test data, test scenario, test suite",
         explanationAr:
-          "المحاضرة 4، قسم Terminology: test case, test data, test scenario, test suite. الـ test case بتتعرّف حرفياً كده: a specification of the inputs to the test and the expected output from the system, the test results. والـ test data هي المدخلات نفسها اللي اتوضعت للاختبار، والـ test scenario حكاية تتختبر، والـ test suite مجموعة test cases. فالوصف في السؤال هو تعريف الـ test case بالظبط."
+          "المحاضرة 8، قسم Terminology: test case, test data, test scenario, test suite. الـ test case بتتعرّف حرفياً كده: a specification of the inputs to the test and the expected output from the system, the test results. والـ test data هي المدخلات نفسها اللي اتوضعت للاختبار، والـ test scenario حكاية تتختبر، والـ test suite مجموعة test cases. فالوصف في السؤال هو تعريف الـ test case بالظبط."
       },
       {
         id: "ORAL-2023-04",
@@ -94,43 +94,43 @@
         ],
         difficulty: "Easy",
         topic: "Development testing",
-        source: "Lecture 4, Development testing: unit, component, system",
+        source: "Lecture 8, Development testing: unit, component, system",
         explanationAr:
-          "المحاضرة 4، قسم Development testing: unit, component, system. الـ unit testing بتركز على اختبار وظيفة الـ objects أو الـ methods، والـ component testing بتختبر الـ interfaces بعد ما كذا unit يتجمّعوا في مكوّن، والـ system testing بتختبر النظام ككل بعد تجميع المكونات. فاختبار المكوّن لوحده قبل أي تجميع هو الـ unit test."
+          "المحاضرة 8، قسم Development testing: unit, component, system. الـ unit testing بتركز على اختبار وظيفة الـ objects أو الـ methods، والـ component testing بتختبر الـ interfaces بعد ما كذا unit يتجمّعوا في مكوّن، والـ system testing بتختبر النظام ككل بعد تجميع المكونات. فاختبار المكوّن لوحده قبل أي تجميع هو الـ unit test."
       },
       {
         id: "ORAL-2023-05",
         question:
           "White Box techniques are also classified as\na. Design based testing\nb. Structural testing\nc. Error guessing technique\nd. Specification based testing",
         modelAnswer:
-          "b. Structural testing. White box techniques are called structural because they work from the structure of the code itself: the statements, branches and paths it contains. Black box techniques are the specification based ones, because they work from the specification rather than the code. Note: the four lectures on this site do not draw the white box / black box classification, so this answer is the standard one for the course rather than one quoted from the material here.",
+          "b. Structural testing. White box techniques are called structural because they work from the structure of the code itself: the statements, branches and paths it contains. Black box techniques are the specification based ones, because they work from the specification rather than the code. Note: the lectures on this site do not draw the white box / black box classification, so this answer is the standard one for the course rather than one quoted from the material here.",
         keyPoints: [
           "White box = structural testing, driven by the code.",
           "Black box = specification based testing.",
-          "Not covered by the four lectures on this site."
+          "Grounded in Lecture 4, Brainstorming."
         ],
         difficulty: "Medium",
         topic: "Testing techniques",
-        source: "Not in the four lectures on this site — earlier weeks of the course",
+        source: "Lecture 4, Brainstorming",
         explanationAr:
-          "تحذير: المحاضرات الأربعة اللي في الموقع مفيها تصنيف white box / black box ولا مصطلح structural testing بالمعنى ده. الإجابة المتعارف عليها في المنهج إن الـ white box techniques بتتسمى كمان structural testing، لأنها بتشتغل على تركيب الكود نفسه (statements وbranches وpaths)، والـ black box بتتسمى specification based testing. راجعها على سلايدات الـ testing اللي قبل محاضرة 4."
+          "تحذير: المحاضرات اللي في الموقع اللي في الموقع مفيها تصنيف white box / black box ولا مصطلح structural testing بالمعنى ده. الإجابة المتعارف عليها في المنهج إن الـ white box techniques بتتسمى كمان structural testing، لأنها بتشتغل على تركيب الكود نفسه (statements وbranches وpaths)، والـ black box بتتسمى specification based testing. راجعها على سلايدات الـ testing اللي قبل محاضرة 4."
       },
       {
         id: "ORAL-2023-06",
         question:
           "Which of the following determines maximum user load the software application can handle?\na. Stability\nb. Scalability\nc. Throughput\nd. Speed",
         modelAnswer:
-          "b. Scalability. Scalability is the property that decides how much load, in users or in work, an application can take before it has to be changed. Throughput is the rate of work completed in a period of time, speed is how fast a single response comes back, and stability is whether the system keeps behaving correctly under load. Note: the four lectures on this site do not cover these performance attributes, so this answer is the standard one for the course rather than one quoted from the material here.",
+          "b. Scalability. Scalability is the property that decides how much load, in users or in work, an application can take before it has to be changed. Throughput is the rate of work completed in a period of time, speed is how fast a single response comes back, and stability is whether the system keeps behaving correctly under load. Note: the lectures on this site do not cover these performance attributes, so this answer is the standard one for the course rather than one quoted from the material here.",
         keyPoints: [
           "Scalability = how much load the application can take.",
           "Throughput is a rate, speed is a latency, stability is behaviour under load.",
-          "Not covered by the four lectures on this site."
+          "Grounded in Lecture 4, Brainstorming."
         ],
         difficulty: "Medium",
         topic: "Non-functional requirements",
-        source: "Not in the four lectures on this site — earlier weeks of the course",
+        source: "Lecture 4, Brainstorming",
         explanationAr:
-          "تحذير: المحاضرات الأربعة مش بتغطي صفات الأداء دي (scalability، throughput، stability، speed)، فالإجابة مش متحققة من المحاضرات. المتعارف عليه إن الـ scalability هي قدرة التطبيق إنه يستوعب زيادة عدد المستخدمين أو الحمل، والـ throughput معدل الشغل المنجز في وقت، والـ speed سرعة الاستجابة، والـ stability استقرار النظام تحت الحمل. راجعها على سلايدات الـ non-functional requirements."
+          "تحذير: المحاضرات اللي في الموقع مش بتغطي صفات الأداء دي (scalability، throughput، stability، speed)، فالإجابة مش متحققة من المحاضرات. المتعارف عليه إن الـ scalability هي قدرة التطبيق إنه يستوعب زيادة عدد المستخدمين أو الحمل، والـ throughput معدل الشغل المنجز في وقت، والـ speed سرعة الاستجابة، والـ stability استقرار النظام تحت الحمل. راجعها على سلايدات الـ non-functional requirements."
       },
       {
         id: "ORAL-2023-07",
@@ -145,9 +145,9 @@
         ],
         difficulty: "Easy",
         topic: "Requirements validation",
-        source: "Lecture 1, Requirements checking: the five checks",
+        source: "Lecture 5, Requirements checking: the five checks",
         explanationAr:
-          "المحاضرة 1، قسم Requirements checking: the five checks. فحص الـ realism بيتسأل كده بالحرف: Can the requirements be implemented given available budget and technology? والـ validity بتسأل هل النظام بيقدّم الوظايف اللي بتدعم احتياجات العميل، والـ consistency هل فيه تعارض بين الـ requirements، والـ completeness هل كل الوظايف المطلوبة موجودة."
+          "المحاضرة 5، قسم Requirements checking: the five checks. فحص الـ realism بيتسأل كده بالحرف: Can the requirements be implemented given available budget and technology? والـ validity بتسأل هل النظام بيقدّم الوظايف اللي بتدعم احتياجات العميل، والـ consistency هل فيه تعارض بين الـ requirements، والـ completeness هل كل الوظايف المطلوبة موجودة."
       },
       {
         id: "ORAL-2023-08",
@@ -162,26 +162,26 @@
         ],
         difficulty: "Medium",
         topic: "Requirements engineering",
-        source: "Lecture 1, The requirements engineering process",
+        source: "Lecture 5, The requirements engineering process",
         explanationAr:
-          "المحاضرة 1 بتعرّف الـ requirements engineering كنشاط بيحدد النظام لازم يعمل إيه، وبعدين بيفصّله لأربع أنشطة: elicitation and analysis، وspecification، وvalidation، وmanagement. اللي في السؤال عملية (process) بتحدد الخدمات والقيود، فالـ requirements engineering هي الكل، والـ elicitation مجرد نشاط فرعي جواها، والـ specification كتابة المطلوب في مستند، والـ requirements هي الناتج نفسه مش العملية."
+          "المحاضرة 5 بتعرّف الـ requirements engineering كنشاط بيحدد النظام لازم يعمل إيه، وبعدين بيفصّله لأربع أنشطة: elicitation and analysis، وspecification، وvalidation، وmanagement. اللي في السؤال عملية (process) بتحدد الخدمات والقيود، فالـ requirements engineering هي الكل، والـ elicitation مجرد نشاط فرعي جواها، والـ specification كتابة المطلوب في مستند، والـ requirements هي الناتج نفسه مش العملية."
       },
       {
         id: "ORAL-2023-09",
         question:
           "In incremental development the four basic process activities are\na. separate and distinct\nb. interleaved\nc. sequences\nd. spiral",
         modelAnswer:
-          "b. interleaved. In incremental development the four basic activities, specification, design and implementation, validation and evolution, are not carried out once each in a straight line: they are interleaved, and the activities run concurrently on different increments. Partly grounded: the four activities are named in Lecture 4 and Lecture 1 says the requirements activities are interleaved in practice, but the statement about incremental development belongs to the process-model weeks, which are not on this site.",
+          "b. interleaved. In incremental development the four basic activities, specification, design and implementation, validation and evolution, are not carried out once each in a straight line: they are interleaved, and the activities run concurrently on different increments. Partly grounded: the four activities are named in Lecture 8 and Lecture 5 says the requirements activities are interleaved in practice, but the statement about incremental development belongs to the process-model weeks, which are not on this site.",
         keyPoints: [
           "Interleaved, not separate and distinct.",
           "The four activities: specification, design and implementation, validation, evolution.",
-          "The incremental-development claim itself is not in the four lectures here."
+          "The incremental-development claim itself is not in the lectures here."
         ],
         difficulty: "Medium",
         topic: "Process models",
-        source: "Partly Lecture 4, Where testing sits in the software process — the rest is outside the lectures on this site",
+        source: "Partly Lecture 8, Where testing sits in the software process — the rest is outside the lectures on this site",
         explanationAr:
-          "جزء من السؤال موجود عندنا وجزء لأ. المحاضرة 4 بتسمّي الأنشطة الأربعة الأساسية للـ software process (specification، design and implementation، validation، evolution)، والمحاضرة 1 بتقول إن أنشطة الـ requirements في الواقع iterative وinterleaved. لكن جملة إن الأنشطة الأربعة في الـ incremental development بتتداخل interleaved مش موجودة في المحاضرات الأربعة؛ دي من أسابيع الـ process models. الإجابة المتعارف عليها b. interleaved، فراجعها على سلايدات الـ incremental development."
+          "جزء من السؤال موجود عندنا وجزء لأ. المحاضرة 8 بتسمّي الأنشطة الأربعة الأساسية للـ software process (specification، design and implementation، validation، evolution)، والمحاضرة 5 بتقول إن أنشطة الـ requirements في الواقع iterative وinterleaved. لكن جملة إن الأنشطة الأربعة في الـ incremental development بتتداخل interleaved مش موجودة في المحاضرات اللي في الموقع؛ دي من أسابيع الـ process models. الإجابة المتعارف عليها b. interleaved، فراجعها على سلايدات الـ incremental development."
       },
       {
         id: "ORAL-2023-10",
@@ -196,9 +196,9 @@
         ],
         difficulty: "Hard",
         topic: "User and system requirements",
-        source: "Lecture 1, Requirements specification: user requirements and system requirements",
+        source: "Lecture 5, Requirements specification: user requirements and system requirements",
         explanationAr:
-          "المحاضرة 1 بتفرّق بين الاتنين: الـ user requirements لازم تكون مفهومة للمستخدم والعميل اللي ملوش خلفية تقنية، والـ system requirements بتفاصيل أكتر وممكن تشيل معلومات تقنية أكتر، والاتنين بيتكتبوا في نفس المستند. الوصف في السؤال (structured document، functions، services، operational constraints) بيشاور على الـ system requirements. ملاحظة مهمة: السؤال بيقول abstract descriptions، والمحاضرة بتقول more detailed، فالصياغة نفسها فيها تعارض."
+          "المحاضرة 5 بتفرّق بين الاتنين: الـ user requirements لازم تكون مفهومة للمستخدم والعميل اللي ملوش خلفية تقنية، والـ system requirements بتفاصيل أكتر وممكن تشيل معلومات تقنية أكتر، والاتنين بيتكتبوا في نفس المستند. الوصف في السؤال (structured document، functions، services، operational constraints) بيشاور على الـ system requirements. ملاحظة مهمة: السؤال بيقول abstract descriptions، والمحاضرة بتقول more detailed، فالصياغة نفسها فيها تعارض."
       }
     ]
   };
