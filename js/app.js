@@ -238,6 +238,8 @@
       prevQuestions: "Previous questions", nextQuestions: "Next questions", qBack: "All questions",
       demoNote: "Demo questions, written to test this system. To remove them, delete the questions/demo-networks/ folder and run node tools/build-questions.mjs.",
 
+      practice: "Practice",
+      practiceTag: "Practice paper",
       lectures: function (n) { return n + (n === 1 ? " lecture" : " lectures"); },
       minutes: function (n) { return n + " min"; },
       lectureOf: function (i, n) { return "Lecture " + i + " / " + n; },
@@ -288,6 +290,8 @@
       prevQuestions: "الأسئلة السابقة", nextQuestions: "الأسئلة التالية", qBack: "كل الأسئلة",
       demoNote: "أسئلة تجريبية، مكتوبة لتجربة النظام. عشان تشيلها، امسح فولدر الأسئلة التجريبي وأعد بناء الحزمة. الطريقة كاملة في README.",
 
+      practice: "تدريب",
+      practiceTag: "ورقة تدريب",
       lectures: function (n) { return n === 1 ? "محاضرة واحدة" : n + " محاضرات"; },
       minutes: function (n) { return n + " دقيقة"; },
       lectureOf: function (i, n) { return "المحاضرة " + i + " من " + n; },
@@ -425,6 +429,11 @@
       var idx = m[2] ? parseInt(m[2], 10) : 0;
       return { view: m[2] === undefined ? "contents" : "lecture", slug: decodeURIComponent(m[1]), index: isNaN(idx) ? 0 : idx };
     }
+    /* #/s/<slug>/p/<id>       → a practice paper kept beside the lectures */
+    m = /^\/s\/([^/]+)\/p\/([^/]+)\/?$/.exec(raw);
+    if (m) {
+      return { view: "practice", slug: decodeURIComponent(m[1]), practiceId: decodeURIComponent(m[2]) };
+    }
     /* #/s/<slug>/q            → every lecture of the subject that has questions
        #/s/<slug>/q/<lecture>  → that lecture's questions */
     m = /^\/s\/([^/]+)\/q(?:\/([^/]+))?\/?$/.exec(raw);
@@ -487,6 +496,18 @@
         accent: accentFor(subject),
         title: (set ? (set.title || "Lecture " + ((set.index || 0) + 1)) : labelsFor(subject).questions) +
           " · " + (subject.title || subject.slug)
+      }, null);
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (r.view === "practice") {
+      var paper = (subject.practice || {})[r.practiceId];
+      if (!paper) { window.location.replace("#/s/" + encodeURIComponent(subject.slug)); return; }
+      swap(buildPractice(subject, r.practiceId, paper), {
+        view: "practice",
+        accent: accentFor(subject),
+        title: (paper.title || labelsFor(subject).practice) + " · " + (subject.title || subject.slug)
       }, null);
       window.scrollTo(0, 0);
       return;
@@ -646,9 +667,36 @@
       ]));
     });
 
+    var practice = s.practice || {};
+    var practiceIds = Object.keys(practice).filter(function (id) {
+      return practice[id] && (practice[id].title || practice[id].summary);
+    });
+    var practiceBlock = null;
+    if (practiceIds.length) {
+      var pList = h("ol", { class: "toc toc--practice" });
+      practiceIds.forEach(function (id) {
+        var paper = practice[id];
+        pList.appendChild(h("li", { class: "toc__item" }, [
+          h("a", { class: "toc__link", href: "#/s/" + encodeURIComponent(s.slug) + "/p/" + encodeURIComponent(id) }, [
+            h("span", { class: "toc__num", text: "P" }),
+            h("span", { class: "toc__text" }, [
+              h("span", { class: "toc__title", text: paper.title || id }),
+              paper.summary ? h("span", { class: "toc__sum", text: paper.summary }) : null
+            ]),
+            h("span", { class: "toc__arrow" }, [svgArrow("right")])
+          ])
+        ]));
+      });
+      practiceBlock = h("section", { class: "practice-block", id: "practice" }, [
+        h("h3", { class: "book__page-title", text: L.practice }),
+        pList
+      ]);
+    }
+
     var page = h("div", { class: "book__page" }, [
       h("h2", { class: "book__page-title", text: L.contents }),
       toc,
+      practiceBlock,
       buildQuestionsSection(s)
     ]);
 
@@ -1493,13 +1541,18 @@
       if (set && set.counts && set.counts.total > 0) out.push(set);
     });
     out.sort(function (x, y) { return (x.index || 0) - (y.index || 0); });
+    /* practice papers are sets too, kept after the lectures */
+    Object.keys(b.practice || {}).forEach(function (id) {
+      var set = b.practice[id];
+      if (set && set.counts && set.counts.total > 0) out.push(set);
+    });
     return out;
   }
 
   function questionSetById(slug, id) {
     var b = bankFor(slug);
     if (!b || !id) return null;
-    var set = b.lectures[id];
+    var set = b.lectures[id] || (b.practice || {})[id];
     return set && set.counts && set.counts.total > 0 ? set : null;
   }
 
@@ -1543,7 +1596,7 @@
     sets.forEach(function (set) {
       ol.appendChild(h("li", { class: "qlist__item" }, [
         h("a", { class: "qlist__link", href: qHref(s.slug, set) }, [
-          h("span", { class: "qlist__num", text: pad((set.index || 0) + 1) }),
+          h("span", { class: "qlist__num", text: set.index === undefined ? "P" : pad((set.index || 0) + 1) }),
           h("span", { class: "qlist__text" }, [
             h("span", { class: "qlist__title", text: set.title || "Lecture " + ((set.index || 0) + 1) }),
             h("span", { class: "qlist__counts", text: countsLine(set, L) })
@@ -1615,7 +1668,8 @@
     var root = h("div", { class: "view view--questions" });
     var wrap = h("div", { class: "wrap" });
     mountNotice(s, wrap);
-    wrap.appendChild(questionsBackTop(s, L, (set.crumb || L.lectureTag((set.index || 0) + 1)) + " · " + L.questions));
+    var setCrumb = set.crumb || (set.index === undefined ? (set.title || L.practiceTag) : L.lectureTag((set.index || 0) + 1));
+    wrap.appendChild(questionsBackTop(s, L, setCrumb + " · " + L.questions));
 
     var article = h("article", { class: "qpage" });
     article.appendChild(h("header", { class: "qpage__head" }, [
@@ -1751,6 +1805,127 @@
     wrap.appendChild(article);
     var dir = (lec && lec.dir) || s.dir;
     if (dir === "rtl") { wrap.setAttribute("dir", "rtl"); isolateBidi(wrap); }
+    root.appendChild(wrap);
+    return root;
+  }
+
+  /* A practice paper is a page kept beside the lectures: it is written in the
+     same shape as a lecture (sections, key terms, oral answers, recap) but it
+     is not one, so it has its own route and no lecture numbering. */
+  function buildPractice(s, id, paper) {
+    var L = labelsFor(s);
+    var root = h("div", { class: "view view--lecture" });
+    var wrap = h("div", { class: "wrap" });
+    mountNotice(s, wrap);
+
+    var qset = questionSetById(s.slug, id);
+    wrap.appendChild(h("div", { class: "rail" }, [
+      h("div", { class: "lec-top" }, [
+        h("a", { class: "backlink", href: "#/s/" + encodeURIComponent(s.slug) }, [
+          svgArrow("left"), h("span", { text: s.title || s.slug })
+        ]),
+        h("div", { class: "lec-top__right" }, [
+          h("span", { class: "crumb", text: L.practiceTag }),
+          qset ? h("a", {
+            class: "qchip",
+            href: "#/s/" + encodeURIComponent(s.slug) + "/q/" + encodeURIComponent(qset.lectureId)
+          }, [
+            h("span", { class: "qchip__dot", "aria-hidden": "true" }),
+            h("span", { text: L.questionsChip(qset.counts.total) })
+          ]) : null
+        ])
+      ])
+    ]));
+
+    var article = h("article", { class: "prose" });
+    var tocTargets = [];
+
+    article.appendChild(h("header", { class: "lec-head" }, [
+      h("p", { class: "lec-head__kicker", text: L.practiceTag }),
+      h("h1", { text: paper.title || L.practice })
+    ]));
+    if (paper.summary) {
+      article.appendChild(h("p", { class: "book__lede", text: paper.summary }));
+    }
+    if (paper.bigPicture) {
+      article.appendChild(h("div", { class: "bigpic", id: "p-big-picture" }, [
+        h("span", { class: "bigpic__label", text: L.bigPicture }),
+        h("p", { html: inline(paper.bigPicture) })
+      ]));
+      tocTargets.push({ id: "p-big-picture", label: L.bigPicture });
+    }
+
+    (paper.sections || []).forEach(function (sec, i) {
+      var secId = "p-s-" + (i + 1);
+      article.appendChild(buildSection(sec, i, secId, L));
+      tocTargets.push({ id: secId, label: sec.heading || "Section " + (i + 1) });
+    });
+    if (paper.keyTerms && paper.keyTerms.length) {
+      var kt = buildKeyTerms(paper.keyTerms, L);
+      kt.id = "p-key-terms";
+      article.appendChild(kt);
+      tocTargets.push({ id: "p-key-terms", label: L.keyTerms });
+    }
+    if (paper.oral && paper.oral.length) {
+      var or = buildOral(paper.oral, L);
+      or.id = "p-oral";
+      article.appendChild(or);
+      tocTargets.push({ id: "p-oral", label: L.oral });
+    }
+    if (paper.professorQuestions && paper.professorQuestions.length) {
+      var pq = buildProfessor(paper.professorQuestions, paper.professorNote, L);
+      pq.id = "p-professor";
+      article.appendChild(pq);
+      tocTargets.push({ id: "p-professor", label: L.professor });
+    }
+    if (hasNeeds(paper.needsChecking)) {
+      var nd = buildNeeds(paper.needsChecking, L);
+      nd.id = "p-needs-checking";
+      article.appendChild(nd);
+      tocTargets.push({ id: "p-needs-checking", label: L.needs });
+    }
+    if (paper.recap && paper.recap.length) {
+      var rc = buildRecap(paper.recap, L);
+      rc.id = "p-recap";
+      article.appendChild(rc);
+      tocTargets.push({ id: "p-recap", label: L.recap });
+    }
+
+    article.appendChild(h("nav", { class: "pager", "aria-label": L.practice }, [
+      h("a", { class: "pager__btn", href: "#/s/" + encodeURIComponent(s.slug) }, [
+        h("span", { class: "pager__dir", text: L.backToContents }),
+        h("span", { class: "pager__title", text: s.title || "All lectures" })
+      ]),
+      qset ? h("a", { class: "pager__btn pager__btn--next", href: "#/s/" + encodeURIComponent(s.slug) + "/q/" + encodeURIComponent(qset.lectureId) }, [
+        h("span", { class: "pager__dir", text: L.questions }),
+        h("span", { class: "pager__title", text: paper.title || L.practice })
+      ]) : h("a", { class: "pager__btn pager__btn--empty", href: "#/s/" + encodeURIComponent(s.slug), "aria-hidden": "true", tabindex: "-1" }, [])
+    ]));
+
+    var miniList = h("ol");
+    tocTargets.forEach(function (t) {
+      miniList.appendChild(h("li", {}, [h("a", { href: "#" + t.id, text: t.label })]));
+    });
+    Array.prototype.forEach.call(miniList.querySelectorAll("a"), function (a) {
+      a.addEventListener("click", function (e) {
+        var t = document.getElementById(a.getAttribute("href").slice(1));
+        if (!t) return;
+        e.preventDefault();
+        t.scrollIntoView({ behavior: reduceMQ.matches ? "auto" : "smooth", block: "start" });
+      });
+    });
+
+    var aside = h("aside", { class: "reader__aside" }, [
+      h("nav", { class: "minitoc", "aria-label": L.onThisPage }, [
+        h("p", { class: "minitoc__label", text: L.onThisPage }),
+        miniList
+      ])
+    ]);
+
+    var dir = s.dir;
+    if (dir === "rtl") { wrap.setAttribute("dir", "rtl"); article.setAttribute("dir", "rtl"); isolateBidi(article); }
+
+    wrap.appendChild(h("div", { class: "reader" }, [aside, article]));
     root.appendChild(wrap);
     return root;
   }
