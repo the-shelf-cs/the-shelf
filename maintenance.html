@@ -1,73 +1,187 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f1e8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121110">
 <title>The Shelf · Under maintenance</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5f1e8'/%3E%3Crect x='7' y='4.5' width='18' height='23' rx='2.5' fill='%23a9482a'/%3E%3Cpath d='M11 4.5h2.2v23H11z' fill='%23742c15'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  /* Same theme bootstrap the site uses, so the page matches the visitor's choice. */
+  (function () {
+    var theme = null;
+    try {
+      var raw = localStorage.getItem("study-shelf:v1");
+      if (raw) theme = (JSON.parse(raw) || {}).theme || null;
+    } catch (e) {}
+    if (theme !== "light" && theme !== "dark") {
+      theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
 <style>
-  :root{
-    --bg:#0e0f10; --ink:#f4f1ea; --dim:#8b8b85; --line:#26282a; --accent:#c8ff3d;
+  /* Tokens copied from css/style.css so this page reads as part of the site. */
+  :root {
+    --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    --bg: #f5f1e8;
+    --surface: #fffdf7;
+    --ink: #1d1b17;
+    --ink-2: #57514a;
+    --ink-3: #6f685c;
+    --line: rgba(29, 27, 23, 0.13);
+    --line-strong: rgba(29, 27, 23, 0.26);
+    --shadow-card: 0 1px 2px rgba(29, 27, 23, 0.07), 0 18px 30px -24px rgba(29, 27, 23, 0.55);
+    --accent: #a9482a;
+
+    --radius: 16px;
+    --gutter: clamp(1rem, 4vw, 2.6rem);
+    --t-micro: 0.66rem;
+    --track-kicker: 0.16em;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Arial,sans-serif;
-    display:grid; place-items:center; padding:32px;
-    -webkit-font-smoothing:antialiased;
-    overflow:hidden;
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121110;
+    --surface: #1a1916;
+    --ink: #ece5d8;
+    --ink-2: #b6ad9f;
+    --ink-3: #918a7c;
+    --line: rgba(236, 229, 216, 0.14);
+    --line-strong: rgba(236, 229, 216, 0.3);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 22px 36px -26px rgba(0, 0, 0, 0.9);
   }
-  body::before{
-    content:""; position:fixed; inset:0; pointer-events:none;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:64px 64px; opacity:.35;
-    mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 78%);
-    -webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 78%);
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.25rem, 6vw, 3.5rem) var(--gutter);
+    overflow-x: hidden;
   }
-  .wrap{position:relative;max-width:760px;width:100%;text-align:center}
-  .tag{
-    display:inline-flex;align-items:center;gap:10px;
-    font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
-    letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
-    border:1px solid var(--line);border-radius:999px;padding:9px 16px;
-    margin-bottom:38px;
+
+  main { width: 100%; }
+
+  .card {
+    max-width: 620px;
+    margin-inline: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: clamp(1.6rem, 5vw, 3rem);
   }
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(200,255,61,.6);animation:pulse 2.4s ease-out infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,255,61,.55)}70%{box-shadow:0 0 0 12px rgba(200,255,61,0)}100%{box-shadow:0 0 0 0 rgba(200,255,61,0)}}
-  h1{
-    font-size:clamp(38px,7.2vw,76px); line-height:.98; letter-spacing:-.035em; font-weight:800;
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    line-height: 1;
+    letter-spacing: var(--track-kicker);
+    text-transform: uppercase;
+    color: var(--ink-3);
   }
-  h1 em{font-style:normal;color:var(--accent)}
-  .rule{height:1px;background:var(--line);margin:34px auto;max-width:420px}
-  p.lead{
-    font-size:clamp(15px,1.7vw,18px); line-height:1.65; color:#cfcbc2; max-width:52ch; margin:0 auto;
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(169, 72, 42, 0.5);
+    animation: pulse 2.6s ease-out infinite;
   }
-  p.ar{
-    margin-top:22px; font-size:clamp(15px,1.8vw,19px); line-height:1.9; color:var(--dim);
-    direction:rtl;
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(169, 72, 42, 0.45); }
+    70%  { box-shadow: 0 0 0 9px rgba(169, 72, 42, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(169, 72, 42, 0); }
   }
-  .foot{
-    margin-top:46px; font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
-    letter-spacing:.16em; text-transform:uppercase; color:#5f6062;
+
+  h1 {
+    margin: 1.5rem 0 0;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    font-size: clamp(1.9rem, 5.4vw, 2.9rem);
+    text-wrap: balance;
   }
-  .bar{position:fixed;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55;animation:sweep 3.2s linear infinite}
-  @keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-  @media (prefers-reduced-motion:reduce){.dot,.bar{animation:none}}
+
+  h1 em { font-style: normal; color: var(--accent); }
+
+  .rule {
+    height: 1px;
+    background: var(--line);
+    margin: 1.8rem 0;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 42ch;
+    color: var(--ink-2);
+  }
+
+  .ar {
+    margin: 1.1rem 0 0;
+    font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.95;
+    color: var(--ink-3);
+  }
+
+  .foot {
+    margin: 2.2rem 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    line-height: 1;
+    letter-spacing: var(--track-kicker);
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot { animation: none; }
+  }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="tag"><span class="dot"></span>Status · Maintenance</div>
-    <h1>The Shelf is<br><em>being rebuilt.</em></h1>
-    <div class="rule"></div>
-    <p class="lead">
-      I am finishing the final version. Everything that was here is safe and will come back with it.
-      Check back soon.
-    </p>
-    <p class="ar">الموقع تحت الصيانة. شغّال على النسخة النهائية، وكل اللي كان هنا محفوظ وهيرجع معاها.</p>
-    <div class="foot">Stay tuned · The final is coming</div>
-  </div>
-  <div class="bar"></div>
+  <main>
+    <div class="card">
+      <p class="pill"><span class="dot"></span>Status · Maintenance</p>
+      <h1>The Shelf is <em>under maintenance.</em></h1>
+      <div class="rule"></div>
+      <p class="lead">I am working on the next version. Please check back soon.</p>
+      <p class="ar" dir="rtl" lang="ar">الموقع تحت الصيانة مؤقتًا. شغّال على النسخة الجديدة، والرجاء المحاولة لاحقًا.</p>
+      <p class="foot">Back soon</p>
+    </div>
+  </main>
 </body>
 </html>
