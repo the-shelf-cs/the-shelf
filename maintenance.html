@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Shelf · Under maintenance</title>
+<style>
+  :root{
+    --bg:#0e0f10; --ink:#f4f1ea; --dim:#8b8b85; --line:#26282a; --accent:#c8ff3d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Arial,sans-serif;
+    display:grid; place-items:center; padding:32px;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px; opacity:.35;
+    mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 78%);
+  }
+  .wrap{position:relative;max-width:760px;width:100%;text-align:center}
+  .tag{
+    display:inline-flex;align-items:center;gap:10px;
+    font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:9px 16px;
+    margin-bottom:38px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(200,255,61,.6);animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,255,61,.55)}70%{box-shadow:0 0 0 12px rgba(200,255,61,0)}100%{box-shadow:0 0 0 0 rgba(200,255,61,0)}}
+  h1{
+    font-size:clamp(38px,7.2vw,76px); line-height:.98; letter-spacing:-.035em; font-weight:800;
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  .rule{height:1px;background:var(--line);margin:34px auto;max-width:420px}
+  p.lead{
+    font-size:clamp(15px,1.7vw,18px); line-height:1.65; color:#cfcbc2; max-width:52ch; margin:0 auto;
+  }
+  p.ar{
+    margin-top:22px; font-size:clamp(15px,1.8vw,19px); line-height:1.9; color:var(--dim);
+    direction:rtl;
+  }
+  .foot{
+    margin-top:46px; font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.16em; text-transform:uppercase; color:#5f6062;
+  }
+  .bar{position:fixed;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55;animation:sweep 3.2s linear infinite}
+  @keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  @media (prefers-reduced-motion:reduce){.dot,.bar{animation:none}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tag"><span class="dot"></span>Status · Maintenance</div>
+    <h1>The Shelf is<br><em>being rebuilt.</em></h1>
+    <div class="rule"></div>
+    <p class="lead">
+      I am finishing the final version. Everything that was here is safe and will come back with it.
+      Check back soon.
+    </p>
+    <p class="ar">الموقع تحت الصيانة. شغّال على النسخة النهائية، وكل اللي كان هنا محفوظ وهيرجع معاها.</p>
+    <div class="foot">Stay tuned · The final is coming</div>
+  </div>
+  <div class="bar"></div>
+</body>
+</html>
